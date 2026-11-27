@@ -14,7 +14,8 @@ The source and the release builds are on [GitHub](https://github.com/henrikekbla
 
 ## Pair with Home Assistant
 
-You need the SpotNav integration in Home Assistant with at least one charger. See the
+You need the SpotNav integration in Home Assistant with at least one charger or, from SpotNav 3.0, a home (site) with
+or without chargers. See the
 [SpotNav documentation](https://spotnav.sensnology.se) for the Home Assistant setup.
 
 ![The Home Assistant card in Settings with a six-digit pairing code](../images/app-pairing-code.png)
@@ -24,8 +25,8 @@ You need the SpotNav integration in Home Assistant with at least one charger. Se
 3. The app shows a six-digit code. Home Assistant shows the same code under **Settings → Devices & services** and
    asks you to approve the phone. Approve it there.
 
-Every charger on that Home Assistant is paired at once. The app gets one webhook ID per charger. It never gets a
-Home Assistant password or token.
+Every home and charger on that Home Assistant is paired at once. The app gets one webhook ID per home and per
+charger. It never gets a Home Assistant password or token.
 
 ### Pair again
 
@@ -40,8 +41,8 @@ With Home Assistant paired, the main screen has up to three pages:
 
 | Page | Shown when |
 | --- | --- |
-| [Charger](charger.md) | Always. |
-| [House](house.md) | The charger is on a site, and SpotNav in Home Assistant is version 3.0 or newer. |
+| [Charger](charger.md) | The home has a charger (always with SpotNav before 3.0). |
+| [House](house.md) | SpotNav in Home Assistant is version 3.0 or newer, and the charger is on a home (site) or the home has no charger. |
 | [Heat](heat.md) | As for the house, and the heating has something to show (a heat pump, a meter or indoor sensors). |
 
 With two or more pages, a row of icons at the top switches between them. You can also swipe sideways on a heading

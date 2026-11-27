@@ -26,14 +26,16 @@ can take a while.
 
 ## I see only the charger page. Where are the house and the heat?
 
-The house and heat pages need SpotNav 3.0 or newer in Home Assistant, and a charger that is on a site. The heat page
+The house and heat pages need SpotNav 3.0 or newer in Home Assistant, and a home (site) in SpotNav. The heat page
 also needs the heating to have something to show: a heat pump, a heat pump meter or indoor sensors. With an older
 SpotNav, the app shows the charger page alone. Update the integration in Home Assistant, then tap **Refresh** in
 **Settings → Home Assistant**, or reopen the app.
 
 ## Can I use the app with a battery or heat pump but no charger?
 
-Not yet. The app pairs through a charger. A home with no charger in SpotNav cannot pair the app.
+Yes, with SpotNav 3.0 or newer in Home Assistant. Pairing hands over every home (site) in SpotNav, with or without
+chargers. A home without a charger gets its house and heat pages and its price; there is no charger page. With an older
+SpotNav the app pairs through a charger only.
 
 ## Does the app control my battery or heat pump?
 
