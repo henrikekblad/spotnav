@@ -24,8 +24,13 @@ class HaPriceProviderTextTest {
         assertEquals(R.string.ha_price_provider_octopus, HaPriceProviderText.line(provider("octopus")))
         assertEquals(R.string.ha_price_provider_zonneplan, HaPriceProviderText.line(provider("zonneplan")))
         assertEquals(R.string.ha_price_provider_relay, HaPriceProviderText.line(provider("relay")))
+        assertEquals(R.string.ha_price_provider_omie, HaPriceProviderText.line(provider("omie")))
+        assertEquals(R.string.ha_price_provider_energyzero, HaPriceProviderText.line(provider("energyzero")))
+        assertEquals(R.string.ha_price_provider_easyenergy, HaPriceProviderText.line(provider("easyenergy")))
+        assertEquals(R.string.ha_price_provider_tibber, HaPriceProviderText.line(provider("tibber")))
+        assertEquals(R.string.ha_price_provider_price_sensor, HaPriceProviderText.line(provider("price_sensor")))
         assertNull("no source at all", HaPriceProviderText.line(provider(null)))
-        assertNull("a source this app has no words for", HaPriceProviderText.line(provider("tibber")))
+        assertNull("a source this app has no words for", HaPriceProviderText.line(provider("acme")))
         assertNull(HaPriceProviderText.line(null))
     }
 

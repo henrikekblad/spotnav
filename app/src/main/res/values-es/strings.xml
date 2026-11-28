@@ -2143,4 +2143,9 @@
   <string name="card_house_period_line_open" formatted="false">Abrir los detalles de {period}</string>
   <string name="card_battery_need_integration_update" formatted="false">Actualiza la integración {integration} a {version} o posterior: las versiones anteriores tienen un problema conocido con el control de esta batería.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">El control de esta batería espera a la integración {integration} {version} o posterior: las versiones anteriores rompen los ajustes que SpotNav escribe. SpotNav sigue leyendo la batería y muestra lo que haría.</string>
+  <string name="ha_price_provider_omie">Precios de OMIE (a través de Home Assistant)</string>
+  <string name="ha_price_provider_energyzero">Precios de EnergyZero (a través de Home Assistant)</string>
+  <string name="ha_price_provider_easyenergy">Precios de easyEnergy (tu tarifa, impuesto e IVA incluidos)</string>
+  <string name="ha_price_provider_tibber">Precios de Tibber (tu tarifa, impuesto e IVA incluidos)</string>
+  <string name="ha_price_provider_price_sensor">Precios de un sensor que elegiste en Home Assistant</string>
 </resources>

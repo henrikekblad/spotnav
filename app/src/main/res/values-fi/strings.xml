@@ -2135,4 +2135,9 @@
   <string name="card_house_period_line_open" formatted="false">Avaa tiedot: {period}</string>
   <string name="card_battery_need_integration_update" formatted="false">Päivitä integraatio {integration} versioon {version} tai uudempaan: aiemmissa versioissa on tunnettu ongelma tämän akun ohjauksessa.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">Tämän akun ohjaus odottaa integraation {integration} versiota {version} tai uudempaa: aiemmat versiot rikkovat asetukset, joita SpotNav kirjoittaa. SpotNav lukee akkua edelleen ja näyttää, mitä se tekisi.</string>
+  <string name="ha_price_provider_omie">Hinnat OMIE:ltä (Home Assistantin kautta)</string>
+  <string name="ha_price_provider_energyzero">Hinnat EnergyZerolta (Home Assistantin kautta)</string>
+  <string name="ha_price_provider_easyenergy">Hinnat easyEnergyltä (oma tariffisi, vero ja ALV sisältyvät)</string>
+  <string name="ha_price_provider_tibber">Hinnat Tibberiltä (oma tariffisi, vero ja ALV sisältyvät)</string>
+  <string name="ha_price_provider_price_sensor">Hinnat Home Assistantissa valitsemaltasi anturilta</string>
 </resources>

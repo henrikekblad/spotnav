@@ -2135,4 +2135,9 @@
   <string name="card_house_period_line_open" formatted="false">Details für {period} öffnen</string>
   <string name="card_battery_need_integration_update" formatted="false">Aktualisiere die Integration {integration} auf {version} oder neuer: frühere Versionen haben ein bekanntes Problem mit der Steuerung dieses Speichers.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">Die Steuerung dieses Speichers wartet auf die Integration {integration} {version} oder neuer: frühere Versionen machen die Einstellungen unbrauchbar, die SpotNav schreibt. SpotNav liest den Speicher weiterhin und zeigt, was es tun würde.</string>
+  <string name="ha_price_provider_omie">Preise von OMIE (über Home Assistant)</string>
+  <string name="ha_price_provider_energyzero">Preise von EnergyZero (über Home Assistant)</string>
+  <string name="ha_price_provider_easyenergy">Preise von easyEnergy (dein Tarif, Steuer und MwSt. enthalten)</string>
+  <string name="ha_price_provider_tibber">Preise von Tibber (dein Tarif, Steuer und MwSt. enthalten)</string>
+  <string name="ha_price_provider_price_sensor">Preise von einem Sensor, den du in Home Assistant gewählt hast</string>
 </resources>
