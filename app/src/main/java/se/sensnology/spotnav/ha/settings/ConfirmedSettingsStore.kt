@@ -127,7 +127,7 @@ internal class ConfirmedSettingsStore(
         private const val TAG = "SpotNavSettings"
 
         /** The preference file this cache lives in. */
-        internal const val PREFS = "spotnav_confirmed_settings"
+        private const val PREFS = "spotnav_confirmed_settings"
         private const val SCHEMA_VERSION = 1
         private const val KEY_PREFIX = "confirmed."
 
