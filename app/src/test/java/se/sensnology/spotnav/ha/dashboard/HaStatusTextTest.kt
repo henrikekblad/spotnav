@@ -1,9 +1,12 @@
 package se.sensnology.spotnav.ha.dashboard
 
+import org.json.JSONArray
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import se.sensnology.spotnav.ha.client.WebhookReads
 import se.sensnology.spotnav.testing.HaFixtures
 import java.time.Instant
 import java.time.ZoneId
@@ -112,6 +115,48 @@ class HaStatusTextTest {
             "The car ended the charge; waiting for the car's level",
             worded("en", mapOf("soc_percent" to null, "estimated" to false))
         )
+    }
+
+    @Test fun aCarThatStoppedTheChargeByItselfDecodesWithWhenThePlanChargesItAgain() {
+        // The codes fixture declares the line with its one param, `until` (Home Assistant 3.0.0b9).
+        assertEquals(listOf("until") to "normal", HaFixtures.statusCodes().getValue("car_ended_done"))
+        val json = HaFixtures.json("dashboard/start_idle.json")
+        json.put("status", JSONObject().put("tone", "normal").put("lines", JSONArray().put(
+            JSONObject().put("code", "car_ended_done").put("params", JSONObject().put("until", "2026-09-22T22:00:00+00:00"))
+        )))
+        val status = Dashboard.parse(json).status
+        assertEquals(listOf(StatusLine("car_ended_done", mapOf("until" to "2026-09-22T22:00:00+00:00"))), status.lines)
+        assertEquals(
+            "The car stopped charging by itself. The plan charges it again after midnight or once its level shows room; press Start to charge now.",
+            HaStatusText.render(status, format("en"), now)
+        )
+    }
+
+    @Test fun aCarThatStoppedTheChargeByItselfIsWordedAsTheCardInEveryLanguage() {
+        val card = mapOf(
+            "en" to "The car stopped charging by itself. The plan charges it again after midnight or once its level shows room; press Start to charge now.",
+            "sv" to "Bilen slutade ladda av sig själv. Planen laddar den igen efter midnatt eller när bilens nivå visar att det finns plats; tryck Starta för att ladda nu.",
+            "da" to "Bilen stoppede opladningen af sig selv. Planen lader den igen efter midnat, eller når bilens niveau viser, at der er plads; tryk på Start for at lade nu.",
+            "nb" to "Bilen stoppet ladingen av seg selv. Planen lader den igjen etter midnatt eller når bilens nivå viser at det er plass; trykk på Start for å lade nå.",
+            "fi" to "Auto lopetti latauksen itse. Suunnitelma lataa sen taas puolenyön jälkeen tai kun auton varaustaso näyttää, että tilaa on; paina Aloita, niin lataus alkaa nyt.",
+            "de" to "Das Auto hat das Laden von selbst beendet. Der Plan lädt es nach Mitternacht wieder oder sobald sein Ladestand Platz zeigt; tippe auf Starten, um jetzt zu laden.",
+            "nl" to "De auto stopte zelf met laden. Het plan laadt hem weer na middernacht of zodra zijn niveau ruimte toont; tik op Starten om nu te laden.",
+            "es" to "El coche dejó de cargar por sí mismo. El plan lo vuelve a cargar después de medianoche o cuando su nivel muestre que hay sitio; pulsa Iniciar para cargar ahora.",
+            "fr" to "La voiture a arrêté la charge d'elle-même. Le plan la recharge après minuit ou dès que son niveau montre de la place ; appuyez sur Démarrer pour charger maintenant."
+        )
+        assertEquals(HaStatusWording.LANGUAGES.toSet(), card.keys)
+        for ((language, text) in card) {
+            assertEquals(language, text, HaStatusText.line(StatusLine("car_ended_done", mapOf("until" to "2026-09-22T22:00:00+00:00")), format(language), now))
+        }
+    }
+
+    @Test fun anOlderHomeAssistantSaysTheWaitForTheCarsLevelInItsPlace() {
+        // Without the line (2.x, or a request that does not read it) Home Assistant sends waiting_for_vehicle_update.
+        assertEquals(
+            "Väntar på att bilen rapporterar sin nya laddnivå efter laddningen.",
+            HaStatusText.line(StatusLine("waiting_for_vehicle_update", emptyMap()), format("sv"), now)
+        )
+        assertTrue("car_ended_done" in WebhookReads.FIELDS)
     }
 
     @Test fun aCarThatTakesNoCurrentSaysItsLevelTheTargetAndWhatToDo() {
