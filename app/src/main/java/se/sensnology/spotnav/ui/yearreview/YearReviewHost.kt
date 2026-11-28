@@ -18,7 +18,6 @@ import se.sensnology.spotnav.ha.yearreview.YearReviewRead
 import se.sensnology.spotnav.ha.yearreview.YearReviewSeen
 import se.sensnology.spotnav.notify.AppIdentity
 import se.sensnology.spotnav.ui.common.ViewScope
-import se.sensnology.spotnav.ui.common.card
 import se.sensnology.spotnav.ui.common.cardWords
 
 /**
@@ -234,50 +233,5 @@ internal class YearReviewBand(private val scope: ViewScope, private val session:
         view.addView(band, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
             bottomMargin = dp(12)
         })
-    }
-}
-
-/**
- * Settings → Support: the row "Året med SpotNav 2026" that opens the story while the review's answer says `row`. The
- * card is drawn only while there is a row (the app's Support holds nothing else yet), so it is never empty.
- */
-internal class YearReviewSupportCard(
-    private val scope: ViewScope,
-    parent: LinearLayout,
-    private val session: HaSession,
-    private val door: String
-) {
-    private val card = scope.card(parent, scope.cardWords().say("settings.section.support"), se.sensnology.spotnav.R.drawable.ic_help)
-    private val row = TextView(scope.context).apply {
-        textSize = 15f
-        setTextColor(scope.accent)
-        minHeight = scope.dp(44)
-        gravity = Gravity.CENTER_VERTICAL
-        isClickable = true
-        isFocusable = true
-        setPadding(0, scope.dp(6), 0, scope.dp(6))
-        setOnClickListener { YearReviewHost.open(scope, session, door) }
-    }
-    private val listener: () -> Unit = { render() }
-
-    init {
-        card.body.addView(row, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
-        card.body.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
-            override fun onViewAttachedToWindow(v: View) {
-                YearReviewHost.listen(door, listener)
-                render()
-                YearReviewHost.load(scope.context, session, door)
-            }
-
-            override fun onViewDetachedFromWindow(v: View) = YearReviewHost.unlisten(door, listener)
-        })
-        render()
-    }
-
-    private fun render() {
-        val label = YearReviewHost.rowLabel(scope, door)
-        card.body.visibility = if (label == null) View.GONE else View.VISIBLE
-        row.text = label?.let { "$it  ›" }
-        row.contentDescription = label
     }
 }

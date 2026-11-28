@@ -138,4 +138,10 @@ Which events notify which phones, through the Home Assistant app or this app. Se
 The paired Home Assistant, with **Refresh** (ask again; a charger added since is offered for pairing), **Remove**,
 and **Pair again** when Home Assistant no longer knows the phone. See [Getting started](getting-started.md).
 
-At the bottom: the app's version, **Report an issue** and **Terms of service**.
+## Support
+
+- **The year with SpotNav**: opens your year's story, while Home Assistant offers it.
+- **Documentation**: these pages, in the browser.
+- **Report an issue**: SpotNav's issues on GitHub, in the browser.
+
+At the bottom: the app's version and **Terms of service**.
