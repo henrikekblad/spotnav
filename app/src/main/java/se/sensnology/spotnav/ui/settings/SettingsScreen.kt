@@ -65,7 +65,6 @@ import se.sensnology.spotnav.prices.PriceUnitPreference
 import se.sensnology.spotnav.notify.LocalNotificationStore
 import se.sensnology.spotnav.notify.LocalNotifications
 import se.sensnology.spotnav.vehicles.ChargeLimit
-import se.sensnology.spotnav.testmode.TestMode
 import se.sensnology.spotnav.ui.ScreenPart
 import se.sensnology.spotnav.ui.ScreenShell
 import se.sensnology.spotnav.ui.common.HEADER_CONTROL_GAP_DP
@@ -525,10 +524,6 @@ internal class SettingsScreen(shell: ScreenShell) : ScreenPart(shell) {
         val support = SupportCard(this, content)
         if (settingsProfile != null) support.addYearReview(shell.haSession(settingsProfile), settingsProfile.localId)
         else if (shownSite != null) support.addYearReview(shell.siteSession(shownSite), MainSubject.pagesKey(shownSite))
-
-        // Debug builds only, and last but one: a developer tool, below everything a user actually
-        // came here for. A release build compiles the no-op twin.
-        TestMode.addSettingsSection(context, content)
         addAppFooter()
     }
 

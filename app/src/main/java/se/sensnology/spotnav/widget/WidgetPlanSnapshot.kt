@@ -373,8 +373,8 @@ internal class WidgetPlanSnapshotStore(
 
         private const val UNNAMED_STORAGE = "key-value-store"
 
-        /** The preference file of this cache; internal so `TestModeSnapshot` can name it. */
-        internal const val PREFS = "spotnav_widget_plan"
+        /** The preference file of this cache. */
+        private const val PREFS = "spotnav_widget_plan"
 
         private const val SCHEMA_VERSION = 1
         private const val KEY_PREFIX = "plan."

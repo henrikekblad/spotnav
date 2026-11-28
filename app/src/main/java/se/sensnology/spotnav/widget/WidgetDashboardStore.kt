@@ -58,7 +58,7 @@ internal class WidgetDashboardStore(
 
     companion object {
         private const val TAG = "SpotNavWidgetDashboard"
-        internal const val PREFS = "spotnav_widget_dashboard"
+        private const val PREFS = "spotnav_widget_dashboard"
         private const val KEY_PREFIX = "dashboard."
         private val lock = Any()
 

@@ -41,7 +41,6 @@ import se.sensnology.spotnav.prices.PriceDays
 import se.sensnology.spotnav.prices.PriceMarkets
 import se.sensnology.spotnav.prices.PriceRepository
 import se.sensnology.spotnav.prices.PriceSubject
-import se.sensnology.spotnav.testmode.TestMode
 import se.sensnology.spotnav.ui.Screen
 import se.sensnology.spotnav.ui.ScreenPart
 import se.sensnology.spotnav.ui.ScreenShell
@@ -175,9 +174,6 @@ internal class ChargingScreen(
         // The top row, above the pages and still while they scroll: the mark, the page icons and the Settings gear.
         // The page itself begins with its cards; the charger's name and status are its card's own heading.
         shell.pages.showTop { showScreen(Screen.SETTINGS) }
-        // Debug builds only, and only while test mode is on: the screen must never look like the
-        // real thing while it is showing mocked chargers.
-        TestMode.addBanner(context, content)
         // The paired-offline presentation, first under the header and above every Home Assistant-
         // owned control:
         offlineNotice = pairedOfflineNotice()
