@@ -74,21 +74,52 @@ internal class GridTariffText(private val words: CardWords, private val numbers:
         return rows
     }
 
+    /** One supplier figure's row: [key] says which, [help] is the one plain line the editor shows (how VAT is handled). */
+    data class SupplierRow(val key: Supplier, val label: String, val value: String, val help: String)
+
+    enum class Supplier { MARKUP, SELL_ADJUSTMENT, SELL_FIXED }
+
     /**
-     * The electricity supplier's two figures (Home Assistant 3.0), read-only here: the markup on each bought kWh, and
-     * what a sold kWh earns beyond spot where something is sold or the figure is in use (see
-     * [DashboardGridTariff.sellAdjustmentShown]). No rows from an older Home Assistant.
+     * The electricity supplier's figures (Home Assistant 3.0), the card's `supplierRows`: the markup on each bought kWh,
+     * what a sold kWh earns beyond spot and a fixed price for sold power (3.0.0b10), the last two where something is
+     * sold or the figure is in use (see [DashboardGridTariff.sellAdjustmentShown]). No rows from an older Home Assistant.
      */
-    fun supplierRows(block: DashboardGridTariff?): List<Pair<String, String>> = listOfNotNull(
-        block?.supplierMarkup?.let { words.say("supplier.markup") to feeText(it) },
-        block?.sellAdjustment?.takeIf { block.sellAdjustmentShown }?.let { words.say("supplier.sell") to feeText(it) }
+    fun supplierRows(block: DashboardGridTariff?): List<SupplierRow> = listOfNotNull(
+        block?.supplierMarkup?.let { SupplierRow(Supplier.MARKUP, words.say("supplier.markup"), feeText(it), words.say("supplier.markup.help")) },
+        block?.sellAdjustment?.takeIf { block.sellAdjustmentShown }
+            ?.let { SupplierRow(Supplier.SELL_ADJUSTMENT, words.say("supplier.sell"), feeText(it), words.say("supplier.sell.help")) },
+        block?.sellFixed?.takeIf { block.sellFixedShown }
+            ?.let { SupplierRow(Supplier.SELL_FIXED, words.say("supplier.sellFixed"), feeText(it), words.say("supplier.sellFixed.help")) }
     )
+
+    /**
+     * The grid fee's time bands, one read-only row each ("HT · Every day 17:00–20:45, Oct–Mar: 14 cent/kWh"), in the
+     * order they are tried; none while the price already includes the grid fee or there are no bands.
+     */
+    fun feeBandRows(block: DashboardGridTariff?): List<Pair<String, String>> {
+        val bands = block?.feeBands ?: return emptyList()
+        if (block.included) return emptyList()
+        val unit = block.transferHigh.unit
+        return bands.map { band ->
+            val months = monthsText(HighLoadWindow("all", band.fromMonth, band.toMonth, 0, 24))
+            val fee = figure(band.fee)
+            val label = words.say("gridFee.band").let { if (band.name.isEmpty()) it else "$it ${band.name}" }
+            label to words.say(
+                "gridFee.band.line",
+                "days" to daysText(band.days), "hours" to "${band.start}–${band.end}", "months" to months,
+                "fee" to (if (unit == null) fee else "$fee $unit")
+            )
+        }
+    }
 
     companion object {
         val DAY_KEYS: Map<String, String> = mapOf(
             "all" to "gridFee.window.everyDay",
             "weekdays" to "gridFee.window.weekdays",
-            "mon_sat" to "gridFee.window.monSat"
+            "mon_sat" to "gridFee.window.monSat",
+            "weekends" to "gridFee.band.weekends",
+            "saturday" to "gridFee.band.saturday",
+            "sunday" to "gridFee.band.sunday"
         )
     }
 }
