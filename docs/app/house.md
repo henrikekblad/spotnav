@@ -96,6 +96,9 @@ where it is the plan). It is shown where the site has a battery or prices.
 The **i** in the heading opens the details for the period chosen in the picker:
 
 - **Money**: the electricity cost, and what the battery and the sun saved, against the same days without them.
+  Where the site has solar but no battery, it shows *The sun saved* (the sun's value) instead, over its own number of
+  days where fewer than the period's days could be valued, and a note when some of those days are estimated from the
+  hourly statistics.
 - **SpotNav saved**: in total, and for the battery, the car and the heat (estimated). A part SpotNav did not control
   is left out.
 - **The battery's ways against self-consumption**: each battery mode planned on the same measured load and sun,

@@ -2134,6 +2134,27 @@
   <string name="card_house_period_line_open" formatted="false">Details für {period} öffnen</string>
   <string name="card_battery_need_integration_update" formatted="false">Aktualisiere die Integration {integration} auf {version} oder neuer: frühere Versionen haben ein bekanntes Problem mit der Steuerung dieses Speichers.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">Die Steuerung dieses Speichers wartet auf die Integration {integration} {version} oder neuer: frühere Versionen machen die Einstellungen unbrauchbar, die SpotNav schreibt. SpotNav liest den Speicher weiterhin und zeigt, was es tun würde.</string>
+  <string name="card_house_sun_estimated" formatted="false">Tage ohne die nächtliche Viertelstundenprüfung sind aus der Stundenstatistik geschätzt: Innerhalb einer Stunde gleichen sich gekaufte und verkaufte Energie aus.</string>
+  <string name="card_battery_need_no_battery_control" formatted="false">SpotNav kann Speicher dieser Marke noch nicht steuern.</string>
+  <string name="card_battery_need_firmware_unknown" formatted="false">Aktiviere den Firmware-Sensor des Speichers in Home Assistant.</string>
+  <string name="card_battery_need_control_not_found" formatted="false">Die Steuerung {role} des Speichers fehlt in Home Assistant.</string>
+  <string name="card_battery_need_needs_hacs" formatted="false">Die Steuerung des Speichers braucht die HACS-Integration ({repo}); der eingebauten Integration von Home Assistant fehlt sie.</string>
+  <string name="card_battery_need_outside_control" formatted="false">Gerade steuert etwas anderes den Speicher, daher steuert SpotNav nichts.</string>
+  <string name="card_battery_need_ai_takeover_ack" formatted="false">Bestätige, dass SpotNav den KI-Modus des Speichers ablöst.</string>
+  <string name="card_battery_need_strategy_ack" formatted="false">Bestätige, dass die Befehle von SpotNav Vorrang vor der Strategie haben, die der Speicher in seiner eigenen Cloud fährt.</string>
+  <string name="card_battery_need_hardware_test_first" formatted="false">Führe zuerst den Hardwaretest aus (Home Assistant → Support → Hardwaretest ausführen): Bis er einmal mit diesem Speicher bestanden ist, zeigt SpotNav nur, was es tun würde. Nach einem Update prüft SpotNav den Speicher selbst.</string>
+  <string name="card_battery_need_hardware_test_again" formatted="false">Führe den Hardwaretest erneut aus (Home Assistant → Support → Hardwaretest ausführen): Die Prüfung des Speichers nach einem Update ist nicht bestanden, daher zeigt SpotNav nur, was es tun würde, bis der Test bestanden ist.</string>
+  <string name="card_battery_need_recipe_blocked" formatted="false">SpotNav hat die Steuerung dieses Speichers mit seiner aktuellen Firmware wegen eines bekannten Problems pausiert und zeigt nur, was es tun würde. Ein SpotNav-Update, das es behebt, nimmt die Steuerung wieder auf.</string>
+  <string name="card_battery_need_tester_signup" formatted="false">Die Steuerung dieser Speichermarke wird noch gemeinsam mit Nutzern getestet. Werde Tester (oben), um den Hardwaretest auszuführen.</string>
+  <string name="card_battery_need_control_code" formatted="false">Der Hardwaretest ist bestanden. Die Steuerung startet, sobald du den Steuercode eingibst, den du per E-Mail bekommst, wenn der Entwickler das Ergebnis gelesen hat (Home Assistant → Support → Hardwaretest).</string>
+  <string name="card_battery_need_restore_by_hand" formatted="false">SpotNav konnte den Speicher nicht zurückgeben. Stellen Sie diese von Hand ein, in dieser Reihenfolge: {list}. Die Zeile verschwindet, sobald sie so anzeigen.</string>
+  <string name="card_battery_need_self_managed" formatted="false">Der Speicher läuft mit seiner eigenen Optimierung. Stelle in der App des Speichers auf Eigenverbrauch, wenn SpotNav ihn steuern soll.</string>
+  <string name="card_battery_need_inverter_power_zero" formatted="false">\"Max inverter power\" steht im Victron GX auf 0, daher entlädt sich die Batterie nie, und SpotNav kann keine Entladung ausführen. Stelle sie in den ESS-Einstellungen des GX auf -1 (keine Grenze) oder eine Leistung, wenn die Batterie das Haus versorgen soll.</string>
+  <string name="card_battery_need_grid_setpoint_selling" formatted="false">Der Netz-Sollwert (Grid setpoint) des Victron GX liegt weit unter 0, daher speist die Batterie weiter ins Netz ein, egal was SpotNav plant. Setze ihn in den ESS-Einstellungen wieder auf einen kleinen Wert (Standard des GX: 50 W), wenn du das nicht willst; SpotNav ändert ihn nicht.</string>
+  <string name="card_battery_needs_heading_one" formatted="false">Noch eine Sache, bevor SpotNav den Speicher steuern kann</string>
+  <string name="card_battery_needs_heading_other" formatted="false">Noch {countWord} Dinge, bevor SpotNav den Speicher steuern kann</string>
+  <string name="card_battery_need_controls_disabled_one" formatted="false">Aktiviere die deaktivierte Einstellung {names} am Gerät des Speichers in Home Assistant.</string>
+  <string name="card_battery_need_controls_disabled_other" formatted="false">Aktiviere {countWord} deaktivierte Einstellungen am Gerät des Speichers in Home Assistant: {names}.</string>
   <string name="ha_price_provider_omie">Preise von OMIE (über Home Assistant)</string>
   <string name="ha_price_provider_energyzero">Preise von EnergyZero (über Home Assistant)</string>
   <string name="ha_price_provider_easyenergy">Preise von easyEnergy (dein Tarif, Steuer und MwSt. enthalten)</string>

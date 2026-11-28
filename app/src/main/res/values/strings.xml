@@ -2147,6 +2147,27 @@
   <string name="card_house_period_line_open" formatted="false">Open the details for {period}</string>
   <string name="card_battery_need_integration_update" formatted="false">Update the {integration} integration to {version} or newer: earlier releases have a known problem with this battery\'s control.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">Control of this battery waits for the {integration} integration {version} or newer: earlier releases break the settings SpotNav writes. SpotNav still reads the battery and shows what it would do.</string>
+  <string name="card_house_sun_estimated" formatted="false">Days without the nightly quarter-hour review are estimated from the hourly statistics: within an hour, the energy bought and the energy sold net against each other.</string>
+  <string name="card_battery_need_no_battery_control" formatted="false">SpotNav cannot run this brand of battery yet.</string>
+  <string name="card_battery_need_firmware_unknown" formatted="false">Enable the battery\'s firmware sensor in Home Assistant.</string>
+  <string name="card_battery_need_control_not_found" formatted="false">The battery\'s control {role} is not found in Home Assistant.</string>
+  <string name="card_battery_need_needs_hacs" formatted="false">This battery\'s control needs the HACS integration ({repo}); Home Assistant\'s built-in integration lacks it.</string>
+  <string name="card_battery_need_outside_control" formatted="false">Something else runs the battery now, so SpotNav controls nothing.</string>
+  <string name="card_battery_need_ai_takeover_ack" formatted="false">Accept that SpotNav takes over from the battery\'s AI mode.</string>
+  <string name="card_battery_need_strategy_ack" formatted="false">Accept that SpotNav\'s commands override the strategy the battery runs in its own cloud.</string>
+  <string name="card_battery_need_hardware_test_first" formatted="false">Run the hardware test (Home Assistant → Support → Run hardware test) first: until it has passed once on this battery, SpotNav only shows what it would do. After an update SpotNav checks the battery by itself.</string>
+  <string name="card_battery_need_hardware_test_again" formatted="false">Run the hardware test again (Home Assistant → Support → Run hardware test): the battery\'s check after an update did not pass, so SpotNav only shows what it would do until the test passes.</string>
+  <string name="card_battery_need_recipe_blocked" formatted="false">SpotNav has paused control of this battery on its present firmware because of a known problem, and only shows what it would do. A SpotNav update that fixes it resumes control.</string>
+  <string name="card_battery_need_tester_signup" formatted="false">Control of this battery brand is still being tested together with users. Become a tester (above) to run the hardware test.</string>
+  <string name="card_battery_need_control_code" formatted="false">The hardware test passed. Control starts once you enter the control code you get by e-mail after the developer has read the result (Home Assistant → Support → Hardware test).</string>
+  <string name="card_battery_need_restore_by_hand" formatted="false">SpotNav could not hand the battery back. Set these by hand, in this order: {list}. This line goes away once they read so.</string>
+  <string name="card_battery_need_self_managed" formatted="false">The battery runs its own optimiser. Switch it to self-consumption in the battery\'s app if SpotNav is to run it.</string>
+  <string name="card_battery_need_inverter_power_zero" formatted="false">\"Max inverter power\" is 0 on the Victron GX, so the battery never discharges and SpotNav cannot run a discharge. Set it to -1 (no limit) or a power in the GX\'s ESS settings if the battery is to cover the house.</string>
+  <string name="card_battery_need_grid_setpoint_selling" formatted="false">The Victron GX\'s grid setpoint is far below 0, so the battery keeps selling to the grid whatever SpotNav plans. Set it back to a small value (the GX\'s default is 50 W) in its ESS settings if that is not what you want; SpotNav does not change it.</string>
+  <string name="card_battery_needs_heading_one" formatted="false">One thing left before SpotNav can control the battery</string>
+  <string name="card_battery_needs_heading_other" formatted="false">{countWord} things left before SpotNav can control the battery</string>
+  <string name="card_battery_need_controls_disabled_one" formatted="false">Turn on the disabled setting {names} on the battery\'s device in Home Assistant.</string>
+  <string name="card_battery_need_controls_disabled_other" formatted="false">Turn on {countWord} disabled settings on the battery\'s device in Home Assistant: {names}.</string>
   <string name="ha_price_provider_omie">Prices from OMIE (via Home Assistant)</string>
   <string name="ha_price_provider_energyzero">Prices from EnergyZero (via Home Assistant)</string>
   <string name="ha_price_provider_easyenergy">Prices from easyEnergy (your tariff, tax and VAT included)</string>

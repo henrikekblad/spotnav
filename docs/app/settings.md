@@ -108,6 +108,12 @@ Shown where Home Assistant offers battery control (SpotNav 3.0 or newer).
   house page.
 - **The grid-charge cap**, for example *At most 6 kW from the grid, so the fuse holds even if Home Assistant stops
   (learned per phase)*. While the house's peaks are being learned, the battery does not charge from the grid.
+- **What is left before control**: the card's lines, in its words. First what nobody can act on (SpotNav cannot run
+  this brand, the battery is read through another Home Assistant, something else runs it), then *N things left before
+  SpotNav can control the battery* as a numbered list: disabled settings to turn on, the AI-mode takeover to accept,
+  the hardware test, the control code, an integration to update. The hardware test, the control
+  code and the tester sign-up are done in Home Assistant, and so is accepting the takeover, by an administrator: the
+  app only tells what is needed. A need the app does not know is left out.
 
 ## Heating
 

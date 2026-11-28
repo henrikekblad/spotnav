@@ -223,6 +223,17 @@ internal object HouseDetails {
             }
         }
         val reviewed = answer.review
+        val sun = answer.sun
+        if (reviewed == null && sun != null) {
+            // A site without a battery: the sun's value of its own, over the days valued.
+            val figure = amount(sun.gave)
+            blocks += DetailBlock.Figure(
+                words.say("hist.house.saved.sun"),
+                if (sun.days < sun.periodDays) words.say("hist.house.savedDays.${text.form(sun.days)}", "figure" to figure, "days" to sun.days.toString()) else figure
+            )
+            if (sun.estimatedDays > 0) blocks += DetailBlock.Note(words.say("house.sun.estimated"))
+            return HouseDetailSection("money", words.say("hist.house.money"), blocks)
+        }
         if (reviewed == null) {
             blocks += DetailBlock.Note(words.say("hist.house.noReview"))
             return HouseDetailSection("money", words.say("hist.house.money"), blocks)
