@@ -216,6 +216,8 @@ internal object NotificationRules {
     private val EXCUSED = setOf(
         "paused", "target_reached", "hybrid_satisfied", "nothing_to_charge", "waiting_for_vehicle_update",
         "car_ended_waiting", "load_balancing_limited", "balancing_paused", "sun_past_target",
+        // The car stopped the plan's charge by itself and nothing shows it has room: no window starts it again.
+        "car_ended_done",
         // The car ends a charge to its own limit itself: one that stops there is full, not a fault.
         "charging_to_vehicle_limit", "topping_off", "not_reached_after_departure"
     )
