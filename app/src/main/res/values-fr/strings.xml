@@ -119,7 +119,6 @@
   <string name="instance_refreshing">Recherche…</string>
   <string name="instance_connected">Connecté à %1$s</string>
   <string name="instance_connected_nothing">Connecté, mais SpotNav dans Home Assistant n\'a encore ni borne ni maison. Ajoutez-en une dans Home Assistant, ou mettez-y SpotNav à jour vers la 3.0.</string>
-  <string name="site_home_title">Maison : %1$s</string>
   <string name="site_home_chargers">Bornes : %1$s</string>
   <string name="site_home_no_charger">Aucune borne : les pages maison et chauffage</string>
   <string name="site_show">Afficher</string>

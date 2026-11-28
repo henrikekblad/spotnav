@@ -119,7 +119,6 @@
   <string name="instance_refreshing">Buscando…</string>
   <string name="instance_connected">Conectado a %1$s</string>
   <string name="instance_connected_nothing">Conectado, pero SpotNav en Home Assistant aún no tiene cargador ni hogar. Añade uno en Home Assistant o actualiza allí SpotNav a la 3.0.</string>
-  <string name="site_home_title">Hogar: %1$s</string>
   <string name="site_home_chargers">Cargadores: %1$s</string>
   <string name="site_home_no_charger">Sin cargador: las páginas de casa y calefacción</string>
   <string name="site_show">Mostrar</string>

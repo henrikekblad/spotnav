@@ -17,6 +17,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import se.sensnology.spotnav.R
@@ -43,7 +44,9 @@ import se.sensnology.spotnav.sites.SiteProfile
 import se.sensnology.spotnav.sites.SiteProfileStore
 import se.sensnology.spotnav.ui.ScreenPart
 import se.sensnology.spotnav.ui.ScreenShell
+import se.sensnology.spotnav.ui.common.Spin
 import se.sensnology.spotnav.ui.common.chargerName
+import se.sensnology.spotnav.ui.common.iconAction
 import se.sensnology.spotnav.ui.common.pairAgainNotice
 import se.sensnology.spotnav.ui.common.weight
 import se.sensnology.spotnav.app.LauncherActivity
@@ -99,8 +102,9 @@ internal class HomeAssistantSection(
     }
 
     fun add(parent: LinearLayout) {
-        // Where the other half of this comes from.
-        parent.addView(homeAssistantIntro())
+        // What to pair with and where it comes from; said only until an instance is paired.
+        val intro = homeAssistantIntro()
+        parent.addView(intro)
         val body = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
         parent.addView(body)
 
@@ -111,6 +115,8 @@ internal class HomeAssistantSection(
         var code: String? = null
         var pairing = false
         var statusLine = ""
+        // Questions still out to the paired instance: its refresh icon spins meanwhile.
+        var asking = 0
         var choices: List<InstanceDiscovery.Found> = emptyList()
         var askForAddress = false
         // What the person typed, kept across redraws so a wrong address can be corrected, not retyped.
@@ -136,14 +142,6 @@ internal class HomeAssistantSection(
             })
         }
 
-        fun row(vararg views: android.view.View) {
-            body.addView(LinearLayout(context).apply {
-                orientation = LinearLayout.HORIZONTAL
-                gravity = Gravity.CENTER_VERTICAL
-                views.forEach { addView(it) }
-            })
-        }
-
         fun button(label: String, onClick: () -> Unit) = Button(context).apply {
             text = label
             isAllCaps = false
@@ -156,16 +154,20 @@ internal class HomeAssistantSection(
             // A charger whose webhook is known to be gone is asked only when nothing else can be:
             // The homes are asked too (`get_site`): a charger added to one appears, a gone webhook is marked.
             val siteStore = SiteProfileStore.forContext(applicationContext)
+            if (asking > 0) return
+            asking = 1
+            statusLine = ""
             ioExecutor.execute {
                 val upkeep = se.sensnology.spotnav.sites.SiteUpkeep(profileStore, siteStore)
                 siteStore.list().filter { it.baseUrl == baseUrl }.forEach { upkeep.refresh(it.localId) }
-                runOnUiThread { if (!pairing) redraw() }
+                runOnUiThread { asking--; if (!pairing) redraw() }
             }
             val asked = profileStore.listProfiles()
                 .filter { it.baseUrl == baseUrl && it.configured }
-                .minByOrNull { if (it.needsPairing) 1 else 0 } ?: return
-            statusLine = t(R.string.instance_refreshing)
+                .minByOrNull { if (it.needsPairing) 1 else 0 }
+            if (asked != null) asking++
             redraw()
+            if (asked == null) return
             ioExecutor.execute {
                 val read = runCatching { HomeAssistantClient.dashboard(asked.toHomeAssistantSettings()) }
                 // Asked by hand: the answer also says whether that webhook is (still) recognised.
@@ -175,6 +177,7 @@ internal class HomeAssistantSection(
                     ChargerReconciliation.reconcile(profileStore.listProfiles(), baseUrl, it.chargers)
                 }
                 runOnUiThread {
+                    asking--
                     report = reconciled
                     // What changes is what Home Assistant owns:
                     reconciled?.updates?.forEach { profileStore.upsertProfile(it) }
@@ -394,34 +397,24 @@ internal class HomeAssistantSection(
         redraw = {
             body.removeAllViews()
             val baseUrl = instanceStore.baseUrl()
+            intro.visibility = if (baseUrl == null) View.VISIBLE else View.GONE
             when {
                 // Pairing again with the instance already held shows the code too, not the instance.
                 pairing -> showPairingCode()
                 baseUrl != null -> {
-                    // The name discovery heard, with the address under it: the name is what a
-                    // person recognises, and the address is still what tells two instances apart.
-                    val instanceName = instanceStore.name()
-                    row(
-                        TextView(context).apply {
-                            text = instanceName ?: baseUrl
-                            textSize = 15f
-                            setTextColor(dark)
-                            typeface = Typeface.DEFAULT_BOLD
-                        }.also { it.layoutParams = weight() },
-                        button(t(R.string.instance_refresh)) { refresh() },
-                        button(t(R.string.instance_remove)) { removeInstance(baseUrl) }
-                    )
-                    if (instanceName != null) line(baseUrl)
+                    body.addView(instanceRow(instanceStore.name(), baseUrl, asking > 0, { refresh() }) { removeInstance(baseUrl) },
+                        LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+                            .apply { topMargin = dp(8) })
                     if (statusLine.isNotEmpty()) line(statusLine)
-                    // A charger whose webhook Home Assistant no longer has: said, and offered, first.
-                    val waiting = profileStore.listProfiles().filter { it.baseUrl == baseUrl && it.needsPairing }
-                    if (waiting.isNotEmpty()) {
+                    // A charger or home whose webhook Home Assistant no longer has: said once, and offered, first.
+                    val waiting = profileStore.listProfiles().any { it.baseUrl == baseUrl && it.needsPairing } ||
+                        SiteProfileStore.forContext(applicationContext).list().any { it.baseUrl == baseUrl && it.needsPairing }
+                    if (waiting) {
                         body.addView(pairAgainNotice(t(R.string.pair_again_needed)) { pairAgain(baseUrl) },
                             LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
                                 .apply { topMargin = dp(4); bottomMargin = dp(6) })
                     }
-                    // The homes (Home Assistant 3.0): each with its chargers, the one shown or a Show to switch to it.
-                    body.showHomes(baseUrl) { pairAgain(baseUrl) }
+                    body.showHomes(baseUrl)
                     report?.let { reconciled ->
                         val stale = reconciled.stale
                         if (stale.isNotEmpty()) {
@@ -487,25 +480,60 @@ internal class HomeAssistantSection(
     }
 
     /**
-     * The homes of the instance at [baseUrl], under it: the home's name, its chargers (or that it has none: the house and
-     * heat pages), a pair-again notice when Home Assistant no longer has its webhook, and Show, which makes the main
-     * screen show it: its first charger, or the home itself when it has none.
+     * The paired instance: the name it gives itself on the network, which a person recognises, with the address that
+     * tells two instances apart under it (the address alone when no name was heard), and the refresh and remove icons.
+     * The refresh icon spins while the instance is asked.
      */
-    private fun LinearLayout.showHomes(baseUrl: String, pairAgain: () -> Unit) {
+    private fun instanceRow(name: String?, baseUrl: String, asking: Boolean, onRefresh: () -> Unit, onRemove: () -> Unit) =
+        LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            addView(LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                addView(TextView(context).apply {
+                    text = name ?: baseUrl
+                    textSize = 15f
+                    setTextColor(dark)
+                    typeface = Typeface.DEFAULT_BOLD
+                })
+                if (name != null) addView(TextView(context).apply {
+                    text = baseUrl
+                    textSize = 13f
+                    setTextColor(muted)
+                    setPadding(0, dp(2), 0, 0)
+                })
+            }, weight())
+            val refresh = iconAction(R.drawable.ic_reread, t(R.string.instance_refresh), onRefresh)
+            (refresh.getChildAt(0) as? ImageView)?.let { Spin(it).set(asking) }
+            addView(refresh)
+            addView(iconAction(R.drawable.ic_remove, t(R.string.instance_remove), onRemove))
+        }
+
+    /**
+     * The homes of the instance at [baseUrl], under it, when there is something to choose: more than one home, or one
+     * the main screen does not show. Each has its name, its chargers (or that it has none: the house and heat pages)
+     * and, unless it is the one shown, Show, which makes the main screen show it: its first charger, or the home itself
+     * when it has none. One home that is already shown says nothing the page does not.
+     */
+    private fun LinearLayout.showHomes(baseUrl: String) {
         val sites = SiteProfileStore.forContext(applicationContext)
         val chargers = ChargerProfileStore.forContext(applicationContext)
         val bindings = WidgetChargerBindingStore.forContext(applicationContext)
         val resolved = se.sensnology.spotnav.widget.WidgetChargerResolver.resolve(WidgetSettings.load(context, widgetId), chargers)
         val shownSite = se.sensnology.spotnav.sites.MainSubject.site(resolved, chargers.listProfiles(), sites.list(), sites.activeSiteId())
-        for (site in sites.list().filter { it.baseUrl == baseUrl }) {
+        val homes = sites.list().filter { it.baseUrl == baseUrl }.map { site ->
             val inside = chargers.listProfiles().filter { it.baseUrl == baseUrl && it.siteId == site.siteId }
             val shown = if (inside.isEmpty()) shownSite?.localId == site.localId else resolved?.localId in inside.map { it.localId }
+            Triple(site, inside, shown)
+        }
+        if (homes.size == 1 && homes.single().third) return
+        for ((site, inside, shown) in homes) {
             addView(LinearLayout(context).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
                 setPadding(0, dp(8), 0, 0)
                 addView(TextView(context).apply {
-                    text = t(R.string.site_home_title, site.name)
+                    text = site.name
                     textSize = 14f
                     setTextColor(dark)
                     typeface = Typeface.DEFAULT_BOLD
@@ -528,8 +556,6 @@ internal class HomeAssistantSection(
                 setTextColor(muted)
                 setPadding(0, dp(2), 0, dp(6))
             })
-            if (site.needsPairing) addView(pairAgainNotice(t(R.string.pair_again_needed)) { pairAgain() },
-                LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { bottomMargin = dp(6) })
         }
     }
 
