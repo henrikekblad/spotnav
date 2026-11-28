@@ -503,10 +503,10 @@ internal class HomeAssistantSection(
                     setPadding(0, dp(2), 0, 0)
                 })
             }, weight())
-            val refresh = iconAction(R.drawable.ic_reread, t(R.string.instance_refresh), onRefresh)
+            val refresh = iconAction(R.drawable.ic_reread, t(R.string.instance_refresh), accent, onRefresh)
             (refresh.getChildAt(0) as? ImageView)?.let { Spin(it).set(asking) }
             addView(refresh)
-            addView(iconAction(R.drawable.ic_remove, t(R.string.instance_remove), onRemove))
+            addView(iconAction(R.drawable.ic_remove, t(R.string.instance_remove), accent, onRemove))
         }
 
     /**

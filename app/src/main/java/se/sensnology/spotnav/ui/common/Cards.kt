@@ -178,7 +178,7 @@ internal fun ViewScope.headerSpinnerAdapter(
  * glyph, and no reliance on colour to say what it is. The glyph itself is decoration -- the
  * description is the action.
  */
-internal fun ViewScope.iconAction(iconResource: Int, description: String, action: () -> Unit) = LinearLayout(context).apply {
+internal fun ViewScope.iconAction(iconResource: Int, description: String, tint: Int = dark, action: () -> Unit) = LinearLayout(context).apply {
     orientation = LinearLayout.VERTICAL
     gravity = Gravity.CENTER
     contentDescription = description
@@ -189,10 +189,11 @@ internal fun ViewScope.iconAction(iconResource: Int, description: String, action
     setOnClickListener { action() }
     addView(ImageView(context).apply {
         setImageResource(iconResource)
-        imageTintList = ColorStateList.valueOf(dark)
+        imageTintList = ColorStateList.valueOf(tint)
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
     }, LinearLayout.LayoutParams(dp(24), dp(24)))
 }
+
 /**
  * The same action, drawn in the header it sits in: the same 24 dp glyph, the same description, the
  * same click and focus, but a box of the glyph plus a 4 dp cushion rather than [iconAction]'s 48 dp
