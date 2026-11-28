@@ -31,11 +31,45 @@ class HouseGraphModelTest {
         val past = h.first { it.houseKw != null }
         assertEquals(past.houseKw to true, HouseGraph.houseShown(past))
         val ahead = h.last()
-        assertEquals(ahead.houseForecastKw to false, HouseGraph.houseShown(ahead))
+        // Ahead the median is drawn, the car planner's p75 only where there is no median.
+        assertEquals((ahead.houseMedianKw ?: ahead.houseForecastKw) to false, HouseGraph.houseShown(ahead))
+        assertEquals(ahead.houseForecastKw to false, HouseGraph.houseShown(ahead.copy(houseMedianKw = null)))
         // The heat is never above the house's own figure.
         val hour = past.copy(houseKw = 1.0, heatKw = 3.0)
         assertEquals(1.0, HouseGraph.heatShown(hour)!!, 0.0)
         assertNull(HouseGraph.heatShown(past.copy(heatKw = null)))
+    }
+
+    @Test fun theForecastIsTheMedianWithItsBandAndTheHeatsOwnWithTheHouseHidden() {
+        val past = house("villa_past_day.json").hours.first { it.houseMedianKw != null && it.houseBandLowKw != null }
+        val house = HouseGraph.forecastShown(past, HouseGraph.ForecastPart.HOUSE)
+        assertEquals(HouseGraph.Forecast(past.houseMedianKw, past.houseBandLowKw, past.houseBandHighKw), house)
+        val heat = HouseGraph.forecastShown(past, HouseGraph.ForecastPart.HEAT)
+        assertEquals(HouseGraph.Forecast(past.heatForecastKw, past.heatBandLowKw, past.heatBandHighKw), heat)
+        // A band that is still learning draws the line alone; no median falls back to the p75, without a band.
+        assertEquals(HouseGraph.Forecast(past.houseMedianKw, null, null), HouseGraph.forecastShown(past.copy(houseBandLowKw = null), HouseGraph.ForecastPart.HOUSE))
+        assertEquals(HouseGraph.Forecast(past.houseForecastKw, null, null), HouseGraph.forecastShown(past.copy(houseMedianKw = null), HouseGraph.ForecastPart.HOUSE))
+        val hours = listOf(past)
+        assertEquals(HouseGraph.ForecastPart.HOUSE, HouseGraph.forecastPart(hours, emptySet()))
+        assertEquals(HouseGraph.ForecastPart.HEAT, HouseGraph.forecastPart(hours, setOf(Series.HOUSE)))
+        assertEquals(HouseGraph.ForecastPart.HOUSE, HouseGraph.forecastPart(hours, setOf(Series.HOUSE, Series.HEAT)))
+        // The scale reaches the band's top.
+        val tall = past.copy(houseKw = 1.0, houseBandHighKw = 6.0)
+        assertEquals(6.0, HouseGraph.energyTop(listOf(tall), Long.MAX_VALUE, emptySet()), 1e-9)
+        assertEquals(1.0, HouseGraph.energyTop(listOf(tall), Long.MAX_VALUE, setOf(Series.FORECAST)), 1e-9)
+    }
+
+    @Test fun theReadoutSaysTheBandAndTheMedianInEveryLanguage() {
+        val past = house("villa_past_day.json").hours.first { it.houseMedianKw != null && it.houseBandLowKw != null }
+        for (language in CardStringsXml.LANGUAGES) {
+            val t = text(language)
+            val said = HouseGraph.hourWords(t, past, house().zone, Long.MAX_VALUE, ChartView.ENERGY, Series.hiddenByDefault(ChartView.ENERGY))
+            assertTrue("$language: $said", said.contains("10–90") && said.contains(t.kw(past.houseBandHighKw!!)))
+            assertTrue("$language: $said", said.contains(t.kw(past.houseMedianKw!!)))
+            // The heat's own, with the house hidden.
+            val heat = HouseGraph.hourWords(t, past, house().zone, Long.MAX_VALUE, ChartView.ENERGY, setOf(Series.HOUSE, Series.CAR))
+            assertTrue("$language: $heat", heat.contains("10–90") && heat.contains(t.kw(past.heatForecastKw!!)))
+        }
     }
 
     @Test fun theCarStandsOnTheHousesBarAndTheScaleReachesTheSum() {

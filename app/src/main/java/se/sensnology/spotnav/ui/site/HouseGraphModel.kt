@@ -44,9 +44,31 @@ internal object Series {
 internal object HouseGraph {
     const val HOUR_MS = 3_600_000L
 
-    /** The house's figure drawn in an hour: the measured load in the past, else the forecast. */
+    /**
+     * The house's figure drawn in an hour: the measured load in the past, else the forecast (the median, else the p75 of
+     * a Home Assistant before the median).
+     */
     fun houseShown(hour: House.Hour): Pair<Double?, Boolean> =
-        if (hour.houseKw != null) hour.houseKw to true else hour.houseForecastKw to false
+        if (hour.houseKw != null) hour.houseKw to true else (hour.houseMedianKw ?: hour.houseForecastKw) to false
+
+    /** Whose forecast the chart draws: the heat's when the legend shows the heat without the house, else the house's. */
+    enum class ForecastPart(val key: String) { HOUSE("house"), HEAT("heat") }
+
+    /** The forecast drawn for an hour (kW) and its band; [low] and [high] are `null` while the band learns. */
+    data class Forecast(val kw: Double?, val low: Double?, val high: Double?)
+
+    fun forecastPart(hours: List<House.Hour>, hidden: Set<String>): ForecastPart =
+        if (Series.HOUSE in hidden && Series.HEAT !in hidden && hours.any { heatShown(it) != null }) ForecastPart.HEAT else ForecastPart.HOUSE
+
+    /** The house's median (else, from a Home Assistant before it, the p75) with its band, or the heat forecast with its. */
+    fun forecastShown(hour: House.Hour, part: ForecastPart): Forecast {
+        val (kw, low, high) = when {
+            part == ForecastPart.HEAT -> Triple(hour.heatForecastKw, hour.heatBandLowKw, hour.heatBandHighKw)
+            hour.houseMedianKw == null -> Triple(hour.houseForecastKw, null, null)
+            else -> Triple(hour.houseMedianKw, hour.houseBandLowKw, hour.houseBandHighKw)
+        }
+        return if (kw == null || low == null || high == null) Forecast(kw, null, null) else Forecast(kw, low, high)
+    }
 
     /** The heat pump's part of an hour's bar, never above the house's own figure; `null` without one. */
     fun heatShown(hour: House.Hour): Double? {
@@ -72,10 +94,15 @@ internal object HouseGraph {
     fun energyTop(hours: List<House.Hour>, nowMs: Long, hidden: Set<String>): Double {
         val shown = { s: String -> s !in hidden }
         var top = 0.0
+        val part = forecastPart(hours, hidden)
         for (h in hours) {
             val house = houseShown(h)
             if (shown(Series.HOUSE)) house.first?.let { top = max(top, it) }
-            if (shown(Series.FORECAST) && h.houseKw != null) h.houseForecastKw?.let { top = max(top, it) }
+            if (shown(Series.FORECAST)) {
+                val forecast = forecastShown(h, part)
+                if (h.houseKw != null) forecast.kw?.let { top = max(top, it) }
+                forecast.high?.let { top = max(top, it) }
+            }
             if (shown(Series.SUN)) {
                 sunShown(h, nowMs)?.let { top = max(top, it) }
                 h.sunForecastKwh?.let { top = max(top, it) }
@@ -159,7 +186,9 @@ internal object HouseGraph {
         zone: ZoneId,
         nowMs: Long,
         view: ChartView,
-        hidden: Set<String>
+        hidden: Set<String>,
+        /** The day's hours, to tell whose forecast is drawn (the heat's with the house hidden). */
+        hours: List<House.Hour> = listOf(hour)
     ): String {
         val words = text.words
         val parts = mutableListOf("${clock(hour.start, zone)}–${clock(hour.start.plusMillis(HOUR_MS), zone)}")
@@ -174,19 +203,33 @@ internal object HouseGraph {
                 visible(Series.SELL_PRICE) -> parts += words.say("house.readout.priceSell", "sell" to sell)
             }
         }
-        if (view == ChartView.ENERGY && houseKw != null) {
-            val forecast = hour.houseForecastKw != null && visible(Series.FORECAST)
+        // The forecast drawn: the house's median, or the heat's own with the house hidden, and its band where learnt.
+        val part = forecastPart(hours, hidden)
+        val drawn = forecastShown(hour, part)
+        val forecast = drawn.kw != null && visible(Series.FORECAST)
+        fun band() {
+            if (forecast && drawn.low != null && drawn.high != null) {
+                parts += words.say("house.readout.band", "low" to text.fixed(drawn.low, 1), "high" to text.kw(drawn.high))
+            }
+        }
+        if (view == ChartView.ENERGY && houseKw != null && part == ForecastPart.HOUSE) {
             if (visible(Series.HOUSE) && measured && forecast) {
-                parts += words.say("house.readout.houseBoth", "kw" to text.kw(houseKw), "forecast" to text.kw(hour.houseForecastKw!!))
+                parts += words.say("house.readout.houseBoth", "kw" to text.kw(houseKw), "forecast" to text.kw(drawn.kw!!))
             } else if (visible(Series.HOUSE)) {
                 parts += words.say(if (measured) "house.readout.house" else "house.readout.houseForecast", "kw" to text.kw(houseKw))
             } else if (measured && forecast) {
-                parts += words.say("house.readout.houseForecast", "kw" to text.kw(hour.houseForecastKw!!))
+                parts += words.say("house.readout.houseForecast", "kw" to text.kw(drawn.kw!!))
             }
+            if (visible(Series.HOUSE) || measured) band()
         }
         val heat = heatShown(hour)
         if (view == ChartView.ENERGY && heat != null && visible(Series.HEAT)) {
-            parts += words.say(if (measured) "house.readout.heat" else "house.readout.heatForecast", "kw" to text.kw(heat))
+            if (part == ForecastPart.HEAT && measured && forecast) {
+                parts += words.say("house.readout.heatBoth", "kw" to text.kw(heat), "forecast" to text.kw(drawn.kw!!))
+            } else {
+                parts += words.say(if (measured) "house.readout.heat" else "house.readout.heatForecast", "kw" to text.kw(heat))
+            }
+            if (part == ForecastPart.HEAT) band()
         }
         if (view == ChartView.ENERGY && hour.carKw != null && hour.carKw > 0 && visible(Series.CAR)) {
             parts += words.say("house.readout.car", "kw" to text.kw(hour.carKw))

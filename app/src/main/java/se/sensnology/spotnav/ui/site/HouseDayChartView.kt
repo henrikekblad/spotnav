@@ -316,6 +316,23 @@ internal class HouseDayChartView(
                     line.strokeCap = Paint.Cap.BUTT
                 }
             }
+            // The forecast's learnt band (p10 to p90) behind each hour's bar, a little wider than the bar, in a light tint of
+            // the part's own colour (the heat's with the house hidden).
+            val part = HouseGraph.forecastPart(hours, hidden)
+            if (on(Series.FORECAST)) {
+                fill.color = colours.of(if (part == HouseGraph.ForecastPart.HEAT) Tone.HEAT else Tone.HOUSE)
+                fill.alpha = 51
+                hours.forEach { h ->
+                    val (low, high) = HouseGraph.forecastShown(h, part).let { it.low to it.high }
+                    if (low != null && high != null && high > 0) {
+                        val x0 = x(h.start.toEpochMilli())
+                        val inset = slot * 0.18f * 0.4f
+                        rect.set(x0 + inset, y(high), x0 + slot - inset, max(y(high) + 0.5f * density, y(max(0.0, low))))
+                        canvas.drawRoundRect(rect, min(2f * density, slot / 6f), min(2f * density, slot / 6f), fill)
+                    }
+                }
+                fill.alpha = 255
+            }
             // The house: a bar per hour; over a measured bar the first forecast as a short line.
             val carOn = on(Series.CAR)
             hours.forEach { h ->
@@ -340,12 +357,13 @@ internal class HouseDayChartView(
                     }
                     fill.alpha = 255
                 }
-                if (on(Series.FORECAST) && measured && h.houseForecastKw != null) {
+                val forecast = HouseGraph.forecastShown(h, part).kw
+                if (on(Series.FORECAST) && measured && forecast != null) {
                     line.color = colours.text
                     line.alpha = 190
                     line.strokeWidth = 1.5f * density
                     line.strokeCap = Paint.Cap.ROUND
-                    val fy = y(h.houseForecastKw)
+                    val fy = y(forecast)
                     canvas.drawLine(x0 + inset * 0.4f, fy, x0 + slot - inset * 0.4f, fy, line)
                     line.alpha = 255
                     line.strokeCap = Paint.Cap.BUTT
