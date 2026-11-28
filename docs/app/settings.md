@@ -135,8 +135,10 @@ Which events notify which phones, through the Home Assistant app or this app. Se
 
 ![The Home Assistant card](../images/app-settings-home-assistant.png)
 
-The paired Home Assistant, with **Refresh** (ask again; a charger added since is offered for pairing), **Remove**,
-and **Pair again** when Home Assistant no longer knows the phone. See [Getting started](getting-started.md).
+The paired Home Assistant, by the name it has there with its address, and two icons: **Refresh** (ask again; a
+charger added since is offered for pairing) and **Remove**. **Pair again** shows when Home Assistant no longer knows
+the phone. With more than one home, each is listed with its chargers, and **Show** switches the app to it. See
+[Getting started](getting-started.md).
 
 ## Support
 

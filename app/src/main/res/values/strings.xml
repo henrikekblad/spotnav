@@ -119,7 +119,6 @@
   <string name="instance_refreshing">Searching…</string>
   <string name="instance_connected">Connected to %1$s</string>
   <string name="instance_connected_nothing">Connected, but SpotNav in Home Assistant has no charger or home yet. Add one in Home Assistant, or update SpotNav there to 3.0.</string>
-  <string name="site_home_title">Home: %1$s</string>
   <string name="site_home_chargers">Chargers: %1$s</string>
   <string name="site_home_no_charger">No charger: the house and heat pages</string>
   <string name="site_show">Show</string>

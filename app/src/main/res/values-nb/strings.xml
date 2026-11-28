@@ -112,7 +112,6 @@
   <string name="instance_refreshing">Søker…</string>
   <string name="instance_connected">Tilkoblet %1$s</string>
   <string name="instance_connected_nothing">Tilkoblet, men SpotNav i Home Assistant har ingen lader eller hjem ennå. Legg til et i Home Assistant, eller oppdater SpotNav der til 3.0.</string>
-  <string name="site_home_title">Hjem: %1$s</string>
   <string name="site_home_chargers">Ladere: %1$s</string>
   <string name="site_home_no_charger">Ingen lader: hus- og varmesidene</string>
   <string name="site_show">Vis</string>

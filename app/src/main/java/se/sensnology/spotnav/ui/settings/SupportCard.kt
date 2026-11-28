@@ -76,7 +76,7 @@ internal class SupportCard(private val scope: ViewScope, parent: LinearLayout) {
                 setImageResource(if (external) R.drawable.ic_external_link else R.drawable.ic_chevron)
                 // The chevron is drawn pointing down.
                 if (!external) rotation = -90f
-                imageTintList = ColorStateList.valueOf(muted)
+                imageTintList = ColorStateList.valueOf(accent)
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             }, (if (external) dp(16) else dp(20)).let { size ->
                 // Both marks are centred in the same 20 dp column.

@@ -112,7 +112,6 @@
   <string name="instance_refreshing">Etsitään…</string>
   <string name="instance_connected">Yhdistetty: %1$s</string>
   <string name="instance_connected_nothing">Yhdistetty, mutta Home Assistantin SpotNavissa ei ole vielä laturia eikä kotia. Lisää sellainen Home Assistantissa tai päivitä SpotNav siellä versioon 3.0.</string>
-  <string name="site_home_title">Koti: %1$s</string>
   <string name="site_home_chargers">Laturit: %1$s</string>
   <string name="site_home_no_charger">Ei laturia: talo- ja lämmityssivut</string>
   <string name="site_show">Näytä</string>
