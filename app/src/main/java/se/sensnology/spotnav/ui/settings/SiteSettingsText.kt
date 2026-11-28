@@ -12,6 +12,7 @@ import se.sensnology.spotnav.ha.site.BatteryStatus
 import se.sensnology.spotnav.ha.site.ExportCurtail
 import se.sensnology.spotnav.ha.site.HeatNight
 import se.sensnology.spotnav.ha.site.HeatSettings
+import se.sensnology.spotnav.ui.site.CountWords
 import se.sensnology.spotnav.ui.site.HeatHoldText
 import se.sensnology.spotnav.ha.heat.HeatSteering
 import se.sensnology.spotnav.ha.heat.HeatWrite
@@ -106,20 +107,97 @@ internal class SiteSettingsText(private val words: CardWords, private val locale
         return words.say("battery.enableFacts.$which", "integration" to found.integration)
     }
 
+    /** What the battery still needs, as the card's `batteryNeeds` shows it: [lines] nobody can act on, then [steps] under a [heading]. */
+    data class Needs(val lines: List<String>, val heading: String?, val steps: List<Step>)
+
+    /** One numbered step; [inHomeAssistant] when the card has a button for it that the app does not (an administrator's in Home Assistant). */
+    data class Step(val text: String, val inHomeAssistant: Boolean)
+
     /**
-     * The lines for the battery's integration being old (the card's `batteryNeed`): `integration_update:<domain>:<release>`
-     * asks for an update (a known problem, control goes on), `integration_too_old:<domain>:<release>` says control only
-     * watches until it is updated. One line per code; nothing for the other codes, which Home Assistant's own pages word.
+     * What the battery needs (`status.needs`) in the card's words and order: first the lines nobody can act on (a brand
+     * SpotNav cannot run, a battery mirrored read only, something else running it), then the steps in the order Home
+     * Assistant sends them, the disabled settings gathered into one step where the first of them stood. A code the app
+     * does not know says nothing (the card would print the raw code); the card's buttons are Home Assistant's.
      */
-    fun integrationLines(status: BatteryStatus): List<String> = status.needs.mapNotNull { need ->
-        val parts = need.split(':')
-        val key = when (parts[0]) {
-            "integration_update" -> "battery.need.integrationUpdate"
-            "integration_too_old" -> "battery.need.integrationTooOld"
-            else -> return@mapNotNull null
+    fun needs(status: BatteryStatus): Needs {
+        val lines = mutableListOf<String>()
+        val steps = mutableListOf<Step>()
+        val disabled = status.needs.filter { it.startsWith("control_disabled:") }.map { roleName(it.substringAfter(':').substringBefore(':')) }
+        var disabledDone = false
+        for (need in status.needs) {
+            val kind = need.substringBefore(':')
+            val parts = need.split(':')
+            if (kind == "control_disabled") {
+                if (!disabledDone) {
+                    disabledDone = true
+                    steps += Step(
+                        words.say(
+                            "battery.need.controlsDisabled.${CountWords.form(language(), disabled.size)}",
+                            "count" to disabled.size.toString(), "countWord" to CountWords.word(language(), disabled.size), "names" to conjunction(disabled)
+                        ), false
+                    )
+                }
+                continue
+            }
+            val plain = when (kind) {
+                "no_battery_control" -> "battery.need.noBatteryControl"
+                "mirrored_read_only" -> "battery.need.mirroredReadOnly"
+                "outside_control" -> "battery.need.outsideControl"
+                else -> null
+            }
+            if (plain != null) {
+                lines += words.say(plain)
+                continue
+            }
+            val step = when (kind) {
+                "firmware_unknown" -> Step(words.say("battery.need.firmwareUnknown"), false)
+                "control_not_found" -> Step(words.say("battery.need.controlNotFound", "role" to roleName(parts.getOrElse(1) { "" })), false)
+                // The repository holds a slash and comes after the first colon only.
+                "needs_hacs_integration" -> Step(words.say("battery.need.needsHacs", "repo" to need.substringAfter(':', "").ifEmpty { "HACS" }), false)
+                "ai_takeover_ack" -> Step(words.say("battery.need.aiTakeoverAck"), true)
+                "strategy_ack" -> Step(words.say("battery.need.strategyAck"), true)
+                "hardware_test_first" -> Step(words.say("battery.need.hardwareTestFirst"), true)
+                "hardware_test_again" -> Step(words.say("battery.need.hardwareTestAgain"), true)
+                "recipe_blocked" -> Step(words.say("battery.need.recipeBlocked"), false)
+                "integration_update" -> Step(words.say("battery.need.integrationUpdate", "integration" to parts.getOrElse(1) { "" }, "version" to parts.getOrElse(2) { "" }), false)
+                "integration_too_old" -> Step(words.say("battery.need.integrationTooOld", "integration" to parts.getOrElse(1) { "" }, "version" to parts.getOrElse(2) { "" }), false)
+                // The tester row above has its own line on whose it is.
+                "tester_signup" -> Step(words.say("battery.need.testerSignup"), false)
+                "control_code" -> Step(words.say("battery.need.controlCode"), true)
+                "restore_by_hand" -> {
+                    // `<entity_id>=<value>|...` after the first colon (a value may hold one).
+                    val list = need.substringAfter(':', "").split('|').filter { '=' in it }
+                        .joinToString(", ") { "${it.substringBefore('=')} → ${it.substringAfter('=')}" }
+                    Step(words.say("battery.need.restoreByHand", "list" to list), false)
+                }
+                "self_managed" -> Step(words.say("battery.need.selfManaged"), false)
+                "inverter_power_zero" -> Step(words.say("battery.need.inverterPowerZero"), false)
+                "grid_setpoint_selling" -> Step(words.say("battery.need.gridSetpointSelling"), false)
+                else -> null
+            }
+            if (step != null) steps += step
         }
-        words.say(key, "integration" to parts.getOrElse(1) { "" }, "version" to parts.getOrElse(2) { "" })
+        val heading = if (steps.isEmpty()) null else words.say(
+            "battery.needs.heading.${CountWords.form(language(), steps.size)}",
+            "count" to steps.size.toString(), "countWord" to CountWords.word(language(), steps.size).replaceFirstChar { it.titlecase(locale) }
+        )
+        return Needs(lines, heading, steps)
     }
+
+    /** A list in running text as `Intl.ListFormat` writes it: "a, b and c" (the card's own); Finnish "ja", German "und" and so on. */
+    private fun conjunction(items: List<String>): String {
+        if (items.size < 2) return items.joinToString("")
+        val and = mapOf("sv" to "och", "nb" to "og", "da" to "og", "fi" to "ja", "de" to "und", "nl" to "en", "fr" to "et", "es" to "y")[language()] ?: "and"
+        // English and the card's other lists put a comma before the last item only in English ("a, b, and c").
+        val comma = if (language() == "en" && items.size > 2) "," else ""
+        return items.dropLast(1).joinToString(", ") + "$comma $and " + items.last()
+    }
+
+    private fun language(): String = locale.language.let { if (it == "no") "nb" else it }
+
+    /** A hardware role as the card names it (`remote_ems` is "Remote EMS"; another has its underscores spaced and a capital). */
+    private fun roleName(role: String): String =
+        if (role == "remote_ems") "Remote EMS" else role.replace('_', ' ').replaceFirstChar { it.titlecase(locale) }
 
     /** The minor unit below one major unit ("15 öre"), the major one from there, whole when it is or from 10 up ("1 kr"). */
     fun planMoney(minor: Double, costs: BatteryStatus.PlanCosts): String {

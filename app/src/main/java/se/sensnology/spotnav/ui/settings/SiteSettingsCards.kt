@@ -207,11 +207,23 @@ internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLay
         text.testerRow(status)?.let { (label, value, help) ->
             settingRow(card.body, label, value, if (text.testerSignup(status)) "$help ${t(R.string.site_admin_in_home_assistant)}" else help)
         }
-        text.readOnlyLine(status)?.let { card.body.addView(muted(it, top = 2, bottom = 4)) }
+        val needs = text.needs(status)
+        // A mirrored battery is said once, whether by its own field or by `needs`.
+        listOfNotNull(text.readOnlyLine(status)).plus(needs.lines).distinct().forEach { card.body.addView(muted(it, top = 2, bottom = 4)) }
         text.factsLine(status)?.let { card.body.addView(muted("$it ${t(R.string.site_admin_in_home_assistant)}", top = 2, bottom = 4)) }
         text.preheatLine(status)?.let { card.body.addView(muted(it, top = 2, bottom = 4)) }
-        text.integrationLines(status).forEach { card.body.addView(muted(it, top = 2, bottom = 4)) }
+        addNeeds(card.body, needs)
         notice?.let { card.body.addView(muted(it, top = 4)) }
+    }
+
+    /** The steps left before control can run, as the card's numbered box under its heading; what has a button in the card only says it is Home Assistant's. */
+    private fun addNeeds(body: LinearLayout, needs: SiteSettingsText.Needs) {
+        val heading = needs.heading ?: return
+        body.addView(TextView(context).apply { text = heading; textSize = 15f; setTextColor(dark); typeface = android.graphics.Typeface.DEFAULT_BOLD; setPadding(0, dp(6), 0, dp(2)) })
+        needs.steps.forEachIndexed { index, step ->
+            val line = if (step.inHomeAssistant) "${step.text} ${t(R.string.site_admin_in_home_assistant)}" else step.text
+            body.addView(muted("${index + 1}. $line", top = 2, bottom = 4))
+        }
     }
 
     /**

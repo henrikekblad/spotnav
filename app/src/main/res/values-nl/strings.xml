@@ -2134,6 +2134,26 @@
   <string name="card_house_period_line_open" formatted="false">Details van {period} openen</string>
   <string name="card_battery_need_integration_update" formatted="false">Werk de integratie {integration} bij naar {version} of nieuwer: eerdere versies hebben een bekend probleem met de aansturing van deze batterij.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">De aansturing van deze batterij wacht op de integratie {integration} {version} of nieuwer: eerdere versies breken de instellingen die SpotNav schrijft. SpotNav leest de batterij nog steeds en toont wat het zou doen.</string>
+  <string name="card_battery_need_no_battery_control" formatted="false">SpotNav kan batterijen van dit merk nog niet aansturen.</string>
+  <string name="card_battery_need_firmware_unknown" formatted="false">Schakel de firmwaresensor van de batterij in Home Assistant in.</string>
+  <string name="card_battery_need_control_not_found" formatted="false">De besturing {role} van de batterij is niet gevonden in Home Assistant.</string>
+  <string name="card_battery_need_needs_hacs" formatted="false">De besturing van de batterij vereist de HACS-integratie ({repo}); de ingebouwde integratie van Home Assistant heeft die niet.</string>
+  <string name="card_battery_need_outside_control" formatted="false">Iets anders stuurt de batterij nu aan, dus SpotNav stuurt niets.</string>
+  <string name="card_battery_need_ai_takeover_ack" formatted="false">Accepteer dat SpotNav het overneemt van de AI-modus van de batterij.</string>
+  <string name="card_battery_need_strategy_ack" formatted="false">Accepteer dat de opdrachten van SpotNav voorgaan op de strategie die de batterij in haar eigen cloud draait.</string>
+  <string name="card_battery_need_hardware_test_first" formatted="false">Voer eerst de hardwaretest uit (Ondersteuning → Hardwaretest uitvoeren): tot die één keer met deze batterij geslaagd is, toont SpotNav alleen wat het zou doen. Na een update controleert SpotNav de batterij zelf.</string>
+  <string name="card_battery_need_hardware_test_again" formatted="false">Voer de hardwaretest opnieuw uit (Ondersteuning → Hardwaretest uitvoeren): de controle van de batterij na een update is niet geslaagd, dus toont SpotNav alleen wat het zou doen tot de test slaagt.</string>
+  <string name="card_battery_need_recipe_blocked" formatted="false">SpotNav heeft de sturing van deze batterij met de huidige firmware gepauzeerd vanwege een bekend probleem en toont alleen wat het zou doen. Een SpotNav-update die het oplost, hervat de sturing.</string>
+  <string name="card_battery_need_tester_signup" formatted="false">De besturing van dit batterijmerk wordt nog samen met gebruikers getest. Word tester (hierboven) om de hardwaretest uit te voeren.</string>
+  <string name="card_battery_need_control_code" formatted="false">De hardwaretest is geslaagd. De besturing start zodra je de besturingscode invoert die je per e-mail krijgt nadat de ontwikkelaar het resultaat heeft gelezen (Ondersteuning → Hardwaretest).</string>
+  <string name="card_battery_need_restore_by_hand" formatted="false">SpotNav kon de batterij niet teruggeven. Stel deze met de hand in, in deze volgorde: {list}. De regel verdwijnt zodra ze dat tonen.</string>
+  <string name="card_battery_need_self_managed" formatted="false">De batterij draait op zijn eigen optimalisatie. Zet hem in de app van de batterij op eigen verbruik als SpotNav hem moet aansturen.</string>
+  <string name="card_battery_need_inverter_power_zero" formatted="false">\"Max inverter power\" staat op 0 in de Victron GX, dus de batterij ontlaadt nooit en SpotNav kan geen ontlading uitvoeren. Zet hem in de ESS-instellingen van de GX op -1 (geen limiet) of een vermogen als de batterij het huis moet voeden.</string>
+  <string name="card_battery_need_grid_setpoint_selling" formatted="false">Het netsetpoint (grid setpoint) van de Victron GX staat ver onder 0, dus de batterij blijft aan het net verkopen, wat SpotNav ook plant. Zet het in de ESS-instellingen terug op een kleine waarde (de standaard van de GX is 50 W) als je dat niet wilt; SpotNav wijzigt het niet.</string>
+  <string name="card_battery_needs_heading_one" formatted="false">Nog één ding voordat SpotNav de batterij kan aansturen</string>
+  <string name="card_battery_needs_heading_other" formatted="false">Nog {countWord} dingen voordat SpotNav de batterij kan aansturen</string>
+  <string name="card_battery_need_controls_disabled_one" formatted="false">Schakel de uitgeschakelde instelling {names} in op het apparaat van de batterij in Home Assistant.</string>
+  <string name="card_battery_need_controls_disabled_other" formatted="false">Schakel {countWord} uitgeschakelde instellingen in op het apparaat van de batterij in Home Assistant: {names}.</string>
   <string name="ha_price_provider_omie">Prijzen van OMIE (via Home Assistant)</string>
   <string name="ha_price_provider_energyzero">Prijzen van EnergyZero (via Home Assistant)</string>
   <string name="ha_price_provider_easyenergy">Prijzen van easyEnergy (je tarief, belasting en btw inbegrepen)</string>

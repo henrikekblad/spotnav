@@ -2134,6 +2134,26 @@
   <string name="card_house_period_line_open" formatted="false">Åbn detaljerne for {period}</string>
   <string name="card_battery_need_integration_update" formatted="false">Opdatér integrationen {integration} til {version} eller nyere: tidligere versioner har et kendt problem med styringen af dette batteri.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">Styringen af dette batteri venter på integrationen {integration} {version} eller nyere: tidligere versioner ødelægger de indstillinger, SpotNav skriver. SpotNav læser stadig batteriet og viser, hvad det ville gøre.</string>
+  <string name="card_battery_need_no_battery_control" formatted="false">SpotNav kan ikke styre batterier af dette mærke endnu.</string>
+  <string name="card_battery_need_firmware_unknown" formatted="false">Aktivér batteriets firmwaresensor i Home Assistant.</string>
+  <string name="card_battery_need_control_not_found" formatted="false">Batteriets styring {role} findes ikke i Home Assistant.</string>
+  <string name="card_battery_need_needs_hacs" formatted="false">Batteriets styring kræver HACS-integrationen ({repo}); Home Assistants indbyggede integration mangler den.</string>
+  <string name="card_battery_need_outside_control" formatted="false">Noget andet styrer batteriet lige nu, så SpotNav styrer ikke noget.</string>
+  <string name="card_battery_need_ai_takeover_ack" formatted="false">Godkend, at SpotNav overtager fra batteriets AI-tilstand.</string>
+  <string name="card_battery_need_strategy_ack" formatted="false">Godkend, at SpotNavs kommandoer går forud for den strategi, batteriet kører i sin egen sky.</string>
+  <string name="card_battery_need_hardware_test_first" formatted="false">Kør hardwaretesten (Support → Kør hardwaretest) først: indtil den er bestået én gang på dette batteri, viser SpotNav kun, hvad den ville gøre. Efter en opdatering kontrollerer SpotNav selv batteriet.</string>
+  <string name="card_battery_need_hardware_test_again" formatted="false">Kør hardwaretesten igen (Support → Kør hardwaretest): batteriets kontrol efter en opdatering blev ikke bestået, så SpotNav viser kun, hvad den ville gøre, indtil testen er bestået.</string>
+  <string name="card_battery_need_recipe_blocked" formatted="false">SpotNav har sat styringen af dette batteri på pause på dets nuværende firmware på grund af et kendt problem og viser kun, hvad den ville gøre. En SpotNav-opdatering, der retter det, genoptager styringen.</string>
+  <string name="card_battery_need_tester_signup" formatted="false">Styringen af dette batterimærke testes stadig sammen med brugere. Bliv tester (ovenfor) for at køre hardwaretesten.</string>
+  <string name="card_battery_need_control_code" formatted="false">Hardwaretesten bestod. Styringen starter, når du har indtastet kontrolkoden, som du får på e-mail, når udvikleren har læst resultatet (Support → Hardwaretest).</string>
+  <string name="card_battery_need_restore_by_hand" formatted="false">SpotNav kunne ikke give batteriet tilbage. Indstil disse i hånden, i denne rækkefølge: {list}. Linjen forsvinder, når de viser det.</string>
+  <string name="card_battery_need_self_managed" formatted="false">Batteriet styres af sin egen optimering. Skift til egetforbrug i batteriets app, hvis SpotNav skal styre det.</string>
+  <string name="card_battery_need_inverter_power_zero" formatted="false">\"Max inverter power\" er 0 i Victrons GX, så batteriet aflader aldrig, og SpotNav kan ikke køre en afladning. Sæt den til -1 (ingen grænse) eller en effekt i GX\'ens ESS-indstillinger, hvis batteriet skal dække huset.</string>
+  <string name="card_battery_need_grid_setpoint_selling" formatted="false">Victron GX\'ens net-setpunkt (grid setpoint) ligger langt under 0, så batteriet bliver ved med at sælge til nettet, uanset hvad SpotNav planlægger. Sæt det tilbage til en lille værdi (GX\'ens standard er 50 W) i ESS-indstillingerne, hvis du ikke vil det; SpotNav ændrer det ikke.</string>
+  <string name="card_battery_needs_heading_one" formatted="false">Én ting mangler, før SpotNav kan styre batteriet</string>
+  <string name="card_battery_needs_heading_other" formatted="false">{countWord} ting mangler, før SpotNav kan styre batteriet</string>
+  <string name="card_battery_need_controls_disabled_one" formatted="false">Slå den deaktiverede indstilling {names} til på batteriets enhed i Home Assistant.</string>
+  <string name="card_battery_need_controls_disabled_other" formatted="false">Slå {countWord} deaktiverede indstillinger til på batteriets enhed i Home Assistant: {names}.</string>
   <string name="ha_price_provider_omie">Priser fra OMIE (via Home Assistant)</string>
   <string name="ha_price_provider_energyzero">Priser fra EnergyZero (via Home Assistant)</string>
   <string name="ha_price_provider_easyenergy">Priser fra easyEnergy (din tarif, afgift og moms inkluderet)</string>

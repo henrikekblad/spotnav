@@ -2142,6 +2142,26 @@
   <string name="card_house_period_line_open" formatted="false">Ouvrir les détails de {period}</string>
   <string name="card_battery_need_integration_update" formatted="false">Mettez à jour l\'intégration {integration} vers {version} ou plus récent : les versions antérieures ont un problème connu avec le pilotage de cette batterie.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">Le pilotage de cette batterie attend l\'intégration {integration} {version} ou plus récente : les versions antérieures cassent les réglages que SpotNav écrit. SpotNav lit toujours la batterie et montre ce qu\'il ferait.</string>
+  <string name="card_battery_need_no_battery_control" formatted="false">SpotNav ne sait pas encore piloter les batteries de cette marque.</string>
+  <string name="card_battery_need_firmware_unknown" formatted="false">Activez le capteur de micrologiciel de la batterie dans Home Assistant.</string>
+  <string name="card_battery_need_control_not_found" formatted="false">La commande {role} de la batterie est introuvable dans Home Assistant.</string>
+  <string name="card_battery_need_needs_hacs" formatted="false">La commande de la batterie nécessite l\'intégration HACS ({repo}) ; l\'intégration intégrée à Home Assistant ne l\'a pas.</string>
+  <string name="card_battery_need_outside_control" formatted="false">Autre chose pilote la batterie en ce moment, SpotNav ne pilote donc rien.</string>
+  <string name="card_battery_need_ai_takeover_ack" formatted="false">Acceptez que SpotNav prenne le relais du mode IA de la batterie.</string>
+  <string name="card_battery_need_strategy_ack" formatted="false">Acceptez que les commandes de SpotNav passent avant la stratégie que la batterie suit dans son propre cloud.</string>
+  <string name="card_battery_need_hardware_test_first" formatted="false">Lancez d\'abord le test matériel (Assistance → Lancer le test matériel) : tant qu\'il n\'a pas réussi une fois avec cette batterie, SpotNav montre seulement ce qu\'il ferait. Après une mise à jour, SpotNav vérifie la batterie lui-même.</string>
+  <string name="card_battery_need_hardware_test_again" formatted="false">Relancez le test matériel (Assistance → Lancer le test matériel) : la vérification de la batterie après une mise à jour n\'a pas réussi, SpotNav montre donc seulement ce qu\'il ferait jusqu\'à ce que le test réussisse.</string>
+  <string name="card_battery_need_recipe_blocked" formatted="false">SpotNav a mis en pause le pilotage de cette batterie avec son micrologiciel actuel en raison d\'un problème connu et montre seulement ce qu\'il ferait. Une mise à jour de SpotNav qui le corrige reprend le pilotage.</string>
+  <string name="card_battery_need_tester_signup" formatted="false">Le pilotage de cette marque de batterie est encore testé avec des utilisateurs. Devenez testeur (ci-dessus) pour lancer le test matériel.</string>
+  <string name="card_battery_need_control_code" formatted="false">Le test matériel a réussi. Le pilotage démarre dès que vous saisissez le code de pilotage reçu par e-mail une fois que le développeur a lu le résultat (Assistance → Test matériel).</string>
+  <string name="card_battery_need_restore_by_hand" formatted="false">SpotNav n\'a pas pu rendre la batterie. Réglez ceux-ci à la main, dans cet ordre : {list}. Cette ligne disparaît dès qu\'ils l\'affichent.</string>
+  <string name="card_battery_need_self_managed" formatted="false">La batterie suit sa propre optimisation. Passez-la en autoconsommation dans son application si SpotNav doit la piloter.</string>
+  <string name="card_battery_need_inverter_power_zero" formatted="false">« Max inverter power » vaut 0 sur le GX Victron : la batterie ne se décharge donc jamais et SpotNav ne peut lancer aucune décharge. Réglez-la sur -1 (sans limite) ou sur une puissance dans les réglages ESS du GX si la batterie doit alimenter la maison.</string>
+  <string name="card_battery_need_grid_setpoint_selling" formatted="false">La consigne réseau (grid setpoint) du GX Victron est très en dessous de 0 : la batterie continue donc de vendre au réseau, quoi que SpotNav planifie. Remettez-la à une petite valeur (50 W par défaut sur le GX) dans les réglages ESS si ce n\'est pas voulu ; SpotNav ne la modifie pas.</string>
+  <string name="card_battery_needs_heading_one" formatted="false">Encore une chose avant que SpotNav puisse piloter la batterie</string>
+  <string name="card_battery_needs_heading_other" formatted="false">Encore {countWord} choses avant que SpotNav puisse piloter la batterie</string>
+  <string name="card_battery_need_controls_disabled_one" formatted="false">Activez le réglage désactivé {names} sur l’appareil de la batterie dans Home Assistant.</string>
+  <string name="card_battery_need_controls_disabled_other" formatted="false">Activez {countWord} réglages désactivés sur l’appareil de la batterie dans Home Assistant : {names}.</string>
   <string name="ha_price_provider_omie">Prix d\'OMIE (via Home Assistant)</string>
   <string name="ha_price_provider_energyzero">Prix d\'EnergyZero (via Home Assistant)</string>
   <string name="ha_price_provider_easyenergy">Prix d\'easyEnergy (votre tarif, taxe et TVA comprises)</string>

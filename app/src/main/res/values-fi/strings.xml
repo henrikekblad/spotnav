@@ -2134,6 +2134,26 @@
   <string name="card_house_period_line_open" formatted="false">Avaa tiedot: {period}</string>
   <string name="card_battery_need_integration_update" formatted="false">Päivitä integraatio {integration} versioon {version} tai uudempaan: aiemmissa versioissa on tunnettu ongelma tämän akun ohjauksessa.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">Tämän akun ohjaus odottaa integraation {integration} versiota {version} tai uudempaa: aiemmat versiot rikkovat asetukset, joita SpotNav kirjoittaa. SpotNav lukee akkua edelleen ja näyttää, mitä se tekisi.</string>
+  <string name="card_battery_need_no_battery_control" formatted="false">SpotNav ei vielä osaa ohjata tämän merkin akkuja.</string>
+  <string name="card_battery_need_firmware_unknown" formatted="false">Ota akun laiteohjelmistoanturi käyttöön Home Assistantissa.</string>
+  <string name="card_battery_need_control_not_found" formatted="false">Akun ohjausta {role} ei löydy Home Assistantista.</string>
+  <string name="card_battery_need_needs_hacs" formatted="false">Akun ohjaus vaatii HACS-integraation ({repo}); Home Assistantin sisäänrakennetusta integraatiosta se puuttuu.</string>
+  <string name="card_battery_need_outside_control" formatted="false">Jokin muu ohjaa akkua nyt, joten SpotNav ei ohjaa mitään.</string>
+  <string name="card_battery_need_ai_takeover_ack" formatted="false">Hyväksy, että SpotNav ottaa ohjauksen akun AI-tilalta.</string>
+  <string name="card_battery_need_strategy_ack" formatted="false">Hyväksy, että SpotNavin komennot ohittavat strategian, jota akku ajaa omassa pilvessään.</string>
+  <string name="card_battery_need_hardware_test_first" formatted="false">Aja ensin laitteistotesti (Tuki → Aja laitteistotesti): kunnes se on mennyt kerran läpi tällä akulla, SpotNav vain näyttää, mitä se tekisi. Päivityksen jälkeen SpotNav tarkistaa akun itse.</string>
+  <string name="card_battery_need_hardware_test_again" formatted="false">Aja laitteistotesti uudelleen (Tuki → Aja laitteistotesti): akun tarkistus päivityksen jälkeen ei mennyt läpi, joten SpotNav vain näyttää, mitä se tekisi, kunnes testi menee läpi.</string>
+  <string name="card_battery_need_recipe_blocked" formatted="false">SpotNav on keskeyttänyt tämän akun ohjauksen sen nykyisellä laiteohjelmistolla tunnetun ongelman vuoksi ja vain näyttää, mitä se tekisi. Ongelman korjaava SpotNav-päivitys jatkaa ohjausta.</string>
+  <string name="card_battery_need_tester_signup" formatted="false">Tämän akkumerkin ohjausta testataan vielä yhdessä käyttäjien kanssa. Ryhdy testaajaksi (yllä), niin voit ajaa laitteistotestin.</string>
+  <string name="card_battery_need_control_code" formatted="false">Laitteistotesti meni läpi. Ohjaus alkaa, kun syötät ohjauskoodin, jonka saat sähköpostilla kehittäjän luettua tuloksen (Tuki → Laitteistotesti).</string>
+  <string name="card_battery_need_restore_by_hand" formatted="false">SpotNav ei pystynyt palauttamaan akkua. Aseta nämä käsin tässä järjestyksessä: {list}. Rivi katoaa, kun ne näyttävät niin.</string>
+  <string name="card_battery_need_self_managed" formatted="false">Akkua ohjaa sen oma optimointi. Vaihda akun sovelluksessa omakäyttötilaan, jos SpotNavin halutaan ohjaavan sitä.</string>
+  <string name="card_battery_need_inverter_power_zero" formatted="false">\"Max inverter power\" on Victronin GX:ssä 0, joten akku ei koskaan pura eikä SpotNav voi ajaa purkua. Aseta se GX:n ESS-asetuksissa arvoon -1 (ei rajaa) tai johonkin tehoon, jos akun on katettava talon kulutus.</string>
+  <string name="card_battery_need_grid_setpoint_selling" formatted="false">Victron GX:n verkon asetusarvo (grid setpoint) on selvästi alle 0, joten akku myy edelleen verkkoon riippumatta siitä, mitä SpotNav suunnittelee. Palauta se ESS-asetuksissa pieneen arvoon (GX:n oletus on 50 W), jos et halua tätä; SpotNav ei muuta sitä.</string>
+  <string name="card_battery_needs_heading_one" formatted="false">Yksi asia jäljellä ennen kuin SpotNav voi ohjata akkua</string>
+  <string name="card_battery_needs_heading_other" formatted="false">{countWord} asiaa jäljellä ennen kuin SpotNav voi ohjata akkua</string>
+  <string name="card_battery_need_controls_disabled_one" formatted="false">Ota käyttöön käytöstä poistettu asetus {names} akun laitteessa Home Assistantissa.</string>
+  <string name="card_battery_need_controls_disabled_other" formatted="false">Ota käyttöön {countWord} käytöstä poistettua asetusta akun laitteessa Home Assistantissa: {names}.</string>
   <string name="ha_price_provider_omie">Hinnat OMIE:ltä (Home Assistantin kautta)</string>
   <string name="ha_price_provider_energyzero">Hinnat EnergyZerolta (Home Assistantin kautta)</string>
   <string name="ha_price_provider_easyenergy">Hinnat easyEnergyltä (oma tariffisi, vero ja ALV sisältyvät)</string>

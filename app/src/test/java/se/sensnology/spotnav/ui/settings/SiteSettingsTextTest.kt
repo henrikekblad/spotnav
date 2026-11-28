@@ -70,22 +70,59 @@ class SiteSettingsTextTest {
         assertNull(text().factsLine(facts.copy(enableFacts = BatteryStatus.EnableFacts("Sigenergy", 0, listOf("size")))))
     }
 
-    @Test fun anOldBatteryIntegrationIsToldAsTheCardTellsIt() {
-        val live = status("battery_control/live.json")
-        assertTrue(text().integrationLines(live).isEmpty())
+    private fun withNeeds(vararg codes: String): BatteryStatus {
         val json = HaFixtures.json("battery_control/live.json").apply {
-            getJSONObject("status").put("needs", org.json.JSONArray(listOf("ai_takeover_ack", "integration_update:solax_modbus:2026.11.04", "integration_too_old:solis_modbus:4.6.0", "some_new_code")))
+            getJSONObject("status").put("needs", org.json.JSONArray(codes.toList()))
         }
-        val shown = (BatteryControlRead.decode(json) as BatteryControlRead.Outcome.Status).status
-        assertEquals(4, shown.needs.size)
+        return (BatteryControlRead.decode(json) as BatteryControlRead.Outcome.Status).status
+    }
+
+    @Test fun whatTheBatteryNeedsIsToldAsTheCardTellsIt() {
+        val none = text().needs(withNeeds())
+        assertTrue(none.lines.isEmpty() && none.steps.isEmpty())
+        assertNull(none.heading)
+        // The vendored fixture: three disabled settings gathered into one step, then the AI-mode takeover.
+        val live = text().needs(status("battery_control/live.json"))
+        assertEquals("Two things left before SpotNav can control the battery", live.heading)
+        assertEquals("Turn on three disabled settings on the battery's device in Home Assistant: Remote EMS, Control mode, and Charge limit.", live.steps[0].text)
+        assertEquals("Accept that SpotNav takes over from the battery's AI mode.", live.steps[1].text)
+        val shown = withNeeds("ai_takeover_ack", "integration_update:solax_modbus:2026.11.04", "integration_too_old:solis_modbus:4.6.0", "some_new_code")
+        val needs = text().needs(shown)
+        // The unknown code says nothing and is not counted.
+        assertEquals("Three things left before SpotNav can control the battery", needs.heading)
         assertEquals(
             listOf(
+                "Accept that SpotNav takes over from the battery's AI mode.",
                 "Update the solax_modbus integration to 2026.11.04 or newer: earlier releases have a known problem with this battery's control.",
                 "Control of this battery waits for the solis_modbus integration 4.6.0 or newer: earlier releases break the settings SpotNav writes. SpotNav still reads the battery and shows what it would do."
             ),
-            text().integrationLines(shown)
+            needs.steps.map { it.text }
         )
-        for (language in CardStringsXml.LANGUAGES) assertEquals(2, text(language).integrationLines(shown).size)
+        assertEquals(listOf(true, false, false), needs.steps.map { it.inHomeAssistant })
+        for (language in CardStringsXml.LANGUAGES) assertEquals(3, text(language).needs(shown).steps.size)
+    }
+
+    @Test fun theLinesNobodyCanActOnComeFirstAndTheDisabledSettingsAreOneStep() {
+        val shown = withNeeds(
+            "control_disabled:remote_ems", "outside_control:foreign_command", "hardware_test_first", "control_disabled:grid_charge",
+            "restore_by_hand:number.a=5|switch.b=on", "needs_hacs_integration:owner/repo", "control_not_found:max_soc", "recipe_blocked", "tester_signup", "control_code"
+        )
+        val en = text().needs(shown)
+        assertEquals(listOf("Something else runs the battery now, so SpotNav controls nothing."), en.lines)
+        assertEquals("Eight things left before SpotNav can control the battery", en.heading)
+        assertEquals("Turn on two disabled settings on the battery's device in Home Assistant: Remote EMS and Grid charge.", en.steps[0].text)
+        assertTrue(en.steps[1].text.startsWith("Run the hardware test (Support"))
+        assertTrue(en.steps[1].inHomeAssistant)
+        assertEquals("SpotNav could not hand the battery back. Set these by hand, in this order: number.a → 5, switch.b → on. This line goes away once they read so.", en.steps[2].text)
+        assertEquals("This battery's control needs the HACS integration (owner/repo); Home Assistant's built-in integration lacks it.", en.steps[3].text)
+        assertEquals("The battery's control Max soc is not found in Home Assistant.", en.steps[4].text)
+        assertTrue(en.steps[5].text.startsWith("SpotNav has paused control"))
+        assertTrue(en.steps[7].inHomeAssistant)
+        val one = text("sv").needs(withNeeds("control_disabled:remote_ems", "no_battery_control", "mirrored_read_only"))
+        assertEquals(listOf("SpotNav kan inte styra batterier av det här märket ännu."), one.lines.take(1))
+        assertEquals("En sak kvar innan SpotNav kan styra batteriet", one.heading)
+        assertEquals("Slå på den avstängda inställningen Remote EMS på batteriets enhet i Home Assistant.", one.steps.single().text)
+        for (language in CardStringsXml.LANGUAGES) assertEquals(8, text(language).needs(shown).steps.size)
     }
 
     @Test fun aBrandStillBeingTestedSaysWhereTheTesterStandsAndAMirroredBatteryThatItIsReadOnly() {
