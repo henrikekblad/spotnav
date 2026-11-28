@@ -2134,6 +2134,7 @@
   <string name="card_house_period_line_open" formatted="false">Åbn detaljerne for {period}</string>
   <string name="card_battery_need_integration_update" formatted="false">Opdatér integrationen {integration} til {version} eller nyere: tidligere versioner har et kendt problem med styringen af dette batteri.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">Styringen af dette batteri venter på integrationen {integration} {version} eller nyere: tidligere versioner ødelægger de indstillinger, SpotNav skriver. SpotNav læser stadig batteriet og viser, hvad det ville gøre.</string>
+  <string name="card_house_sun_estimated" formatted="false">Dage uden nattens kvartersgennemgang er anslået ud fra timestatistikken: inden for en time udligner købt og solgt energi hinanden.</string>
   <string name="card_battery_need_no_battery_control" formatted="false">SpotNav kan ikke styre batterier af dette mærke endnu.</string>
   <string name="card_battery_need_firmware_unknown" formatted="false">Aktivér batteriets firmwaresensor i Home Assistant.</string>
   <string name="card_battery_need_control_not_found" formatted="false">Batteriets styring {role} findes ikke i Home Assistant.</string>

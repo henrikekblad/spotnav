@@ -2134,6 +2134,7 @@
   <string name="card_house_period_line_open" formatted="false">Avaa tiedot: {period}</string>
   <string name="card_battery_need_integration_update" formatted="false">Päivitä integraatio {integration} versioon {version} tai uudempaan: aiemmissa versioissa on tunnettu ongelma tämän akun ohjauksessa.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">Tämän akun ohjaus odottaa integraation {integration} versiota {version} tai uudempaa: aiemmat versiot rikkovat asetukset, joita SpotNav kirjoittaa. SpotNav lukee akkua edelleen ja näyttää, mitä se tekisi.</string>
+  <string name="card_house_sun_estimated" formatted="false">Päivät ilman yön varttitarkastusta on arvioitu tuntitilastoista: tunnin sisällä ostettu ja myyty energia kumoavat toisensa.</string>
   <string name="card_battery_need_no_battery_control" formatted="false">SpotNav ei vielä osaa ohjata tämän merkin akkuja.</string>
   <string name="card_battery_need_firmware_unknown" formatted="false">Ota akun laiteohjelmistoanturi käyttöön Home Assistantissa.</string>
   <string name="card_battery_need_control_not_found" formatted="false">Akun ohjausta {role} ei löydy Home Assistantista.</string>

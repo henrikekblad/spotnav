@@ -2142,6 +2142,7 @@
   <string name="card_house_period_line_open" formatted="false">Abrir los detalles de {period}</string>
   <string name="card_battery_need_integration_update" formatted="false">Actualiza la integración {integration} a {version} o posterior: las versiones anteriores tienen un problema conocido con el control de esta batería.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">El control de esta batería espera a la integración {integration} {version} o posterior: las versiones anteriores rompen los ajustes que SpotNav escribe. SpotNav sigue leyendo la batería y muestra lo que haría.</string>
+  <string name="card_house_sun_estimated" formatted="false">Los días sin la revisión nocturna por cuartos de hora se estiman a partir de las estadísticas horarias: dentro de una hora, la energía comprada y la vendida se compensan.</string>
   <string name="card_battery_need_no_battery_control" formatted="false">SpotNav aún no puede controlar baterías de esta marca.</string>
   <string name="card_battery_need_firmware_unknown" formatted="false">Activa el sensor de firmware de la batería en Home Assistant.</string>
   <string name="card_battery_need_control_not_found" formatted="false">No se encuentra el control {role} de la batería en Home Assistant.</string>

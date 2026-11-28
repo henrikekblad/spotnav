@@ -429,6 +429,29 @@ class HouseDetailsTest {
         assertEquals(CardStringsXml.words("en").say("hist.house.noPriceSource"), empty.section("money")!!.notes().first())
     }
 
+    @Test fun aSiteWithSunAndNoBatteryShowsWhatTheSunGaveInTheMoneySection() {
+        val month = history("solar_alone_month.json")
+        assertNull(month.review)
+        val en = sections(month, "en").section("money")!!
+        // 15 of the period's 15 days: the figure alone, then the note on the estimated days, and no "no review" line.
+        val row = en.figures().single { it.name == "The sun saved" }
+        assertEquals(CardStringsXml.words("en").say("hist.house.saved.sun"), row.name)
+        assertEquals(text("en").tidy(13512.5, month.money), row.value)
+        assertEquals(CardStringsXml.words("en").say("house.sun.estimated"), en.notes().last())
+        assertFalse(en.notes().contains(CardStringsXml.words("en").say("hist.house.noReview")))
+        assertFalse(en.notes().contains(CardStringsXml.words("en").say("hist.house.baselinesNote")))
+        // Fewer valued days than the period's: the figure over its days; no estimated days: no note.
+        val partial = sections(month.copy(sun = month.sun!!.copy(days = 9, estimatedDays = 0)), "en").section("money")!!
+        assertEquals("${text("en").tidy(13512.5, month.money)} over 9 days", partial.figures().single { it.name == "The sun saved" }.value)
+        assertFalse(partial.notes().contains(CardStringsXml.words("en").say("house.sun.estimated")))
+        val day = sections(history("solar_alone_day.json"), "sv").section("money")!!
+        assertEquals("Solen sparade", day.figures().single { it.name.startsWith("Solen") }.name)
+        assertEquals(1, day.figures().count { it.name == "Solen sparade" })
+        // With a battery the review's own rows stay.
+        assertTrue(sections(history("villa_month.json"), "en").section("money")!!.figures().any { it.name == "The sun saved" })
+        for (language in CardStringsXml.LANGUAGES) assertTrue(language, said(sections(month, language)).none { it.isBlank() })
+    }
+
     @Test fun everyWordOfTheSheetIsInAllNineLanguages() {
         for (language in CardStringsXml.LANGUAGES) {
             for (name in listOf("villa_month.json", "villa_day.json", "villa_year.json", "house_alone_year.json")) {

@@ -1419,6 +1419,7 @@ internal object CardStrings {
         "house.periodLine.open" to R.string.card_house_period_line_open,
         "battery.need.integrationUpdate" to R.string.card_battery_need_integration_update,
         "battery.need.integrationTooOld" to R.string.card_battery_need_integration_too_old,
+        "house.sun.estimated" to R.string.card_house_sun_estimated,
         "battery.need.noBatteryControl" to R.string.card_battery_need_no_battery_control,
         "battery.need.firmwareUnknown" to R.string.card_battery_need_firmware_unknown,
         "battery.need.controlNotFound" to R.string.card_battery_need_control_not_found,

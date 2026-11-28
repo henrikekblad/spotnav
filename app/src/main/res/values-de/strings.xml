@@ -2134,6 +2134,7 @@
   <string name="card_house_period_line_open" formatted="false">Details für {period} öffnen</string>
   <string name="card_battery_need_integration_update" formatted="false">Aktualisiere die Integration {integration} auf {version} oder neuer: frühere Versionen haben ein bekanntes Problem mit der Steuerung dieses Speichers.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">Die Steuerung dieses Speichers wartet auf die Integration {integration} {version} oder neuer: frühere Versionen machen die Einstellungen unbrauchbar, die SpotNav schreibt. SpotNav liest den Speicher weiterhin und zeigt, was es tun würde.</string>
+  <string name="card_house_sun_estimated" formatted="false">Tage ohne die nächtliche Viertelstundenprüfung sind aus der Stundenstatistik geschätzt: Innerhalb einer Stunde gleichen sich gekaufte und verkaufte Energie aus.</string>
   <string name="card_battery_need_no_battery_control" formatted="false">SpotNav kann Speicher dieser Marke noch nicht steuern.</string>
   <string name="card_battery_need_firmware_unknown" formatted="false">Aktiviere den Firmware-Sensor des Speichers in Home Assistant.</string>
   <string name="card_battery_need_control_not_found" formatted="false">Die Steuerung {role} des Speichers fehlt in Home Assistant.</string>
