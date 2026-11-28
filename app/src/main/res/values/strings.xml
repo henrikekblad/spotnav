@@ -2141,7 +2141,6 @@
   <string name="card_house_legend_forecast_heat_band" formatted="false">Heat forecast (band 10–90 %)</string>
   <string name="card_house_readout_heat_both" formatted="false">heat {kw} (forecast {forecast})</string>
   <string name="card_house_readout_band" formatted="false">10–90 % band {low}–{high}</string>
-  <string name="card_house_period_line" formatted="false">{period}: {parts}</string>
   <string name="card_house_period_line_cost" formatted="false">electricity {amount}</string>
   <string name="card_house_period_line_without" formatted="false">without battery {amount}</string>
   <string name="card_house_period_line_sun" formatted="false">the sun gave {amount}</string>
@@ -2151,6 +2150,8 @@
   <string name="ha_price_provider_omie">Prices from OMIE (via Home Assistant)</string>
   <string name="ha_price_provider_energyzero">Prices from EnergyZero (via Home Assistant)</string>
   <string name="ha_price_provider_easyenergy">Prices from easyEnergy (your tariff, tax and VAT included)</string>
-  <string name="ha_price_provider_tibber">Prices from Tibber (your tariff, tax and VAT included)</string>
-  <string name="ha_price_provider_price_sensor">Prices from a sensor you chose in Home Assistant</string>
+  <string name="ha_price_provider_tibber">Prices from Tibber (your tariff, as Tibber states it)</string>
+  <string name="ha_price_provider_price_sensor">Prices from a sensor you picked</string>
+  <string name="card_house_period_line_saved" formatted="false">the battery saved {amount}</string>
+  <string name="card_house_period_line_days" formatted="false">{part} ({days} d)</string>
 </resources>

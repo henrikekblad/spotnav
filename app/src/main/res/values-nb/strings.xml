@@ -2128,7 +2128,6 @@
   <string name="card_house_legend_forecast_heat_band" formatted="false">Varmeprognose (bånd 10–90 %)</string>
   <string name="card_house_readout_heat_both" formatted="false">varme {kw} (prognose {forecast})</string>
   <string name="card_house_readout_band" formatted="false">bånd 10–90 % {low}–{high}</string>
-  <string name="card_house_period_line" formatted="false">{period}: {parts}</string>
   <string name="card_house_period_line_cost" formatted="false">strømkostnad {amount}</string>
   <string name="card_house_period_line_without" formatted="false">uten batteri {amount}</string>
   <string name="card_house_period_line_sun" formatted="false">solen ga {amount}</string>
@@ -2138,6 +2137,8 @@
   <string name="ha_price_provider_omie">Priser fra OMIE (via Home Assistant)</string>
   <string name="ha_price_provider_energyzero">Priser fra EnergyZero (via Home Assistant)</string>
   <string name="ha_price_provider_easyenergy">Priser fra easyEnergy (din tariff, avgift og mva. inkludert)</string>
-  <string name="ha_price_provider_tibber">Priser fra Tibber (din tariff, avgift og mva. inkludert)</string>
-  <string name="ha_price_provider_price_sensor">Priser fra en sensor du har valgt i Home Assistant</string>
+  <string name="ha_price_provider_tibber">Priser fra Tibber (din tariff, slik Tibber oppgir den)</string>
+  <string name="ha_price_provider_price_sensor">Priser fra en sensor du har valgt</string>
+  <string name="card_house_period_line_saved" formatted="false">batteriet sparte {amount}</string>
+  <string name="card_house_period_line_days" formatted="false">{part} ({days} d)</string>
 </resources>

@@ -2136,7 +2136,6 @@
   <string name="card_house_legend_forecast_heat_band" formatted="false">Previsión de calefacción (banda 10–90 %)</string>
   <string name="card_house_readout_heat_both" formatted="false">calefacción {kw} (previsión {forecast})</string>
   <string name="card_house_readout_band" formatted="false">banda 10–90 % {low}–{high}</string>
-  <string name="card_house_period_line" formatted="false">{period}: {parts}</string>
   <string name="card_house_period_line_cost" formatted="false">electricidad {amount}</string>
   <string name="card_house_period_line_without" formatted="false">sin batería {amount}</string>
   <string name="card_house_period_line_sun" formatted="false">el sol aportó {amount}</string>
@@ -2146,6 +2145,8 @@
   <string name="ha_price_provider_omie">Precios de OMIE (a través de Home Assistant)</string>
   <string name="ha_price_provider_energyzero">Precios de EnergyZero (a través de Home Assistant)</string>
   <string name="ha_price_provider_easyenergy">Precios de easyEnergy (tu tarifa, impuesto e IVA incluidos)</string>
-  <string name="ha_price_provider_tibber">Precios de Tibber (tu tarifa, impuesto e IVA incluidos)</string>
-  <string name="ha_price_provider_price_sensor">Precios de un sensor que elegiste en Home Assistant</string>
+  <string name="ha_price_provider_tibber">Precios de Tibber (tu tarifa, tal como la indica Tibber)</string>
+  <string name="ha_price_provider_price_sensor">Precios de un sensor que has elegido</string>
+  <string name="card_house_period_line_saved" formatted="false">la batería ahorró {amount}</string>
+  <string name="card_house_period_line_days" formatted="false">{part} ({days} d)</string>
 </resources>

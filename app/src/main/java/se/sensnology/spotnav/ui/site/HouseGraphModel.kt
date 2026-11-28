@@ -307,41 +307,74 @@ internal object HouseGraph {
 
     private fun reviewed(days: Int, periodDays: Int) = days > 0 && days >= periodDays - REVIEW_LAG_DAYS
 
-    /** A month or a year as a line begins it: "November 2026", "2026". */
+    /** A month or a year as the details name it ("November 2026", "2026"), for the line's spoken name. */
     fun periodName(locale: Locale, history: HouseHistory): String = when (history.period) {
         HouseHistory.HistoryKind.DAY -> history.date.toString()
         HouseHistory.HistoryKind.MONTH -> DateTimeFormatter.ofPattern("LLLL yyyy", locale).format(history.date).let { it.replaceFirstChar { c -> c.titlecase(locale) } }
         HouseHistory.HistoryKind.YEAR -> history.date.year.toString()
     }
 
+    /** Between the money line's parts. */
+    const val MONEY_SEPARATOR = " · "
+
     /**
-     * The money of a month or a year in one line under the Energy graph (the card's `periodMoneyLine`): "November 2026:
-     * electricity 1 234 kr · without battery 1 500 kr · the sun gave 300 kr". The cost is `cost.net`, and only where
-     * prices cover the whole period; without the battery is the cost plus what the battery saved, and the sun's value
-     * is the nightly reviews' (or, without a battery, `sun`), each only where its days cover the period's days before
-     * today (the last two may be missing: the nightly review lags). A part left out is simply not there; `null` with no
-     * part, and for a day.
+     * The parts of a month's or a year's money line under the Energy graph (the card's `periodMoneyLine`; the period
+     * itself is shown above the chart): "electricity 1 234 kr", "without battery 1 500 kr", "the sun gave 300 kr". The
+     * cost is `cost.net`, only where prices cover the whole period; without the battery is the cost plus what the battery
+     * saved, and the sun's value is the nightly reviews' (or, without a battery, `sun`). A part that covers the period's
+     * days before today (the last two may be missing: the nightly review lags) is said as above. A part that covers
+     * fewer is said over the days it has, with their count: "the battery saved 465 kr (13 d)", "the sun gave 209 kr
+     * (14 d)"; the battery's part is then its saving, not "without battery", since the cost is the whole period's and
+     * the two would not add up over different days. A part the site lacks is left out; none for a day.
      */
-    fun periodLine(text: SiteText, locale: Locale, history: HouseHistory): String? {
-        if (history.period == HouseHistory.HistoryKind.DAY) return null
+    fun periodParts(text: SiteText, history: HouseHistory): List<String> {
+        if (history.period == HouseHistory.HistoryKind.DAY) return emptyList()
         val words = text.words
         val parts = mutableListOf<String>()
         val cost = history.cost
         val review = history.review
+        fun over(part: String, days: Int) = words.say("house.periodLine.days", "part" to part, "days" to days.toString())
         if (cost != null && cost.priced > 0 && cost.priced >= cost.periods) {
             parts += words.say("house.periodLine.cost", "amount" to text.tidy(cost.net, history.money))
             val saving = review?.batterySaving
-            if (review != null && saving != null && reviewed(review.batteryDays, review.periodDays)) {
-                parts += words.say("house.periodLine.without", "amount" to text.tidy(cost.net + saving, history.money))
+            if (review != null && saving != null && review.batteryDays > 0) {
+                if (reviewed(review.batteryDays, review.periodDays)) {
+                    parts += words.say("house.periodLine.without", "amount" to text.tidy(cost.net + saving, history.money))
+                } else if (saving > 0) {
+                    parts += over(words.say("house.periodLine.saved", "amount" to text.tidy(saving, history.money)), review.batteryDays)
+                }
             }
         }
+        // The sun: the reviews' figure, or on a site without a battery its own; whole or over the days it has.
         val sun = when {
-            review != null -> review.sunGave?.takeIf { reviewed(review.sunDays, review.periodDays) }
-            else -> history.sun?.takeIf { reviewed(it.days, it.periodDays) }?.gave
+            review != null -> review.sunGave?.takeIf { review.sunDays > 0 }?.let { Triple(it, review.sunDays, reviewed(review.sunDays, review.periodDays)) }
+            else -> history.sun?.takeIf { it.days > 0 }?.let { Triple(it.gave, it.days, reviewed(it.days, it.periodDays)) }
         }
-        if (sun != null && sun > 0) parts += words.say("house.periodLine.sun", "amount" to text.tidy(sun, history.money))
-        if (parts.isEmpty()) return null
-        return words.say("house.periodLine", "period" to periodName(locale, history), "parts" to parts.joinToString(" · "))
+        if (sun != null && sun.first > 0) {
+            val said = words.say("house.periodLine.sun", "amount" to text.tidy(sun.first, history.money))
+            parts += if (sun.third) said else over(said, sun.second)
+        }
+        return parts
+    }
+
+    /** The parts as one line, starting with a capital letter; `null` with none. */
+    fun periodLine(text: SiteText, locale: Locale, history: HouseHistory): String? {
+        val line = periodParts(text, history).joinToString(MONEY_SEPARATOR).ifEmpty { return null }
+        return line.replaceFirstChar { it.titlecase(locale) }
+    }
+
+    /**
+     * The line for a text view: it wraps between parts and never inside one (a part's spaces are non-breaking, and its
+     * dot stays with it), so a figure keeps its words. Starts with a capital letter; `null` with no part.
+     */
+    fun periodWrapped(text: SiteText, locale: Locale, history: HouseHistory): String? {
+        val parts = periodParts(text, history).ifEmpty { return null }
+        val nbsp = '\u00A0'
+        return parts.mapIndexed { i, part ->
+            val joined = part.replace(' ', nbsp)
+            val capital = if (i == 0) joined.replaceFirstChar { it.titlecase(locale) } else joined
+            if (i == parts.size - 1) capital else "$capital${nbsp}·"
+        }.joinToString(" ")
     }
 
     // ------------------------------------------------------------------------------------------ bars

@@ -316,24 +316,7 @@ internal class HouseDayChartView(
                     line.strokeCap = Paint.Cap.BUTT
                 }
             }
-            // The forecast's learnt band (p10 to p90) behind each hour's bar, a little wider than the bar, in a light tint of
-            // the part's own colour (the heat's with the house hidden).
-            val part = HouseGraph.forecastPart(hours, hidden)
-            if (on(Series.FORECAST)) {
-                fill.color = colours.of(if (part == HouseGraph.ForecastPart.HEAT) Tone.HEAT else Tone.HOUSE)
-                fill.alpha = 51
-                hours.forEach { h ->
-                    val (low, high) = HouseGraph.forecastShown(h, part).let { it.low to it.high }
-                    if (low != null && high != null && high > 0) {
-                        val x0 = x(h.start.toEpochMilli())
-                        val inset = slot * 0.18f * 0.4f
-                        rect.set(x0 + inset, y(high), x0 + slot - inset, max(y(high) + 0.5f * density, y(max(0.0, low))))
-                        canvas.drawRoundRect(rect, min(2f * density, slot / 6f), min(2f * density, slot / 6f), fill)
-                    }
-                }
-                fill.alpha = 255
-            }
-            // The house: a bar per hour; over a measured bar the first forecast as a short line.
+            // The house: a bar per hour (the forecast is drawn over the bars, below).
             val carOn = on(Series.CAR)
             hours.forEach { h ->
                 val (kw, measured) = HouseGraph.houseShown(h)
@@ -357,17 +340,6 @@ internal class HouseDayChartView(
                     }
                     fill.alpha = 255
                 }
-                val forecast = HouseGraph.forecastShown(h, part).kw
-                if (on(Series.FORECAST) && measured && forecast != null) {
-                    line.color = colours.text
-                    line.alpha = 190
-                    line.strokeWidth = 1.5f * density
-                    line.strokeCap = Paint.Cap.ROUND
-                    val fy = y(forecast)
-                    canvas.drawLine(x0 + inset * 0.4f, fy, x0 + slot - inset * 0.4f, fy, line)
-                    line.alpha = 255
-                    line.strokeCap = Paint.Cap.BUTT
-                }
                 if (carOn && h.carKw != null && h.carKw > 0) {
                     val under = HouseGraph.carBase(h, on)
                     fill.color = colours.of(Tone.CAR)
@@ -377,6 +349,7 @@ internal class HouseDayChartView(
                     fill.alpha = 255
                 }
             }
+            drawForecast(canvas, hours, hidden, ::x, ::y)
         }
 
         // The battery: measured, then planned from the last measured point on so the lines meet.
@@ -415,6 +388,60 @@ internal class HouseDayChartView(
             canvas.drawLine(sx, t, sx, b, line)
             line.pathEffect = null
         }
+    }
+
+    /**
+     * The forecast over the bars, as the card draws it: the median as one smooth line through every hour that has one,
+     * and where learnt its p10 to p90 band as one smooth translucent area with thin edges. Both break at a gap. With the
+     * house hidden and the heat shown they are the heat forecast's (the edges then in the heat colour).
+     */
+    private fun drawForecast(canvas: Canvas, hours: List<House.Hour>, hidden: Set<String>, x: (Long) -> Float, y: (Double) -> Float) {
+        if (Series.FORECAST in hidden) return
+        val part = HouseGraph.forecastPart(hours, hidden)
+        val drawn = hours.map { HouseGraph.forecastShown(it, part) }
+        fun at(h: House.Hour, value: Double?) = value?.let { ForecastCurve.P(x(h.start.toEpochMilli() + HouseGraph.HOUR_MS / 2), y(it)) }
+        val highs = hours.mapIndexed { i, h -> drawn[i].high?.takeIf { it > 0 }?.let { at(h, it) } }
+        val lows = hours.mapIndexed { i, h -> if (highs[i] == null) null else at(h, max(0.0, drawn[i].low!!)) }
+        val half = (x(HouseGraph.HOUR_MS) - x(0)) * 0.4f
+        fun path(start: ForecastCurve.P, cubics: List<ForecastCurve.Cubic>, path: Path, move: Boolean) {
+            if (move) path.moveTo(start.x, start.y) else path.lineTo(start.x, start.y)
+            cubics.forEach { path.cubicTo(it.c1.x, it.c1.y, it.c2.x, it.c2.y, it.to.x, it.to.y) }
+        }
+        val area = Path()
+        val edges = Path()
+        for (piece in ForecastCurve.band(highs, lows) { it.x - half to it.x + half }) {
+            val flat = piece.flat
+            if (flat != null) {
+                area.moveTo(flat[0].x, flat[0].y)
+                flat.drop(1).forEach { area.lineTo(it.x, it.y) }
+                area.close()
+                continue
+            }
+            val top = piece.top!!
+            val back = piece.back!!
+            path(top.first, top.second, area, true)
+            path(back.first, back.second, area, false)
+            area.close()
+            path(top.first, top.second, edges, true)
+            path(back.first, back.second, edges, true)
+        }
+        fill.color = colours.text
+        fill.alpha = 41
+        canvas.drawPath(area, fill)
+        fill.alpha = 255
+        line.color = if (part == HouseGraph.ForecastPart.HEAT) colours.of(Tone.HEAT) else colours.text
+        line.alpha = if (part == HouseGraph.ForecastPart.HEAT) 230 else 128
+        line.strokeWidth = 1f * density
+        canvas.drawPath(edges, line)
+        line.color = colours.text
+        line.alpha = 217
+        line.strokeWidth = 1.6f * density
+        line.strokeCap = Paint.Cap.ROUND
+        val median = Path()
+        for ((start, cubics) in ForecastCurve.line(hours.mapIndexed { i, h -> at(h, drawn[i].kw) })) path(start, cubics, median, true)
+        canvas.drawPath(median, line)
+        line.alpha = 255
+        line.strokeCap = Paint.Cap.BUTT
     }
 
     private fun pathOf(points: List<Pair<Float, Float>?>): Path {

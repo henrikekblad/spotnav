@@ -72,35 +72,42 @@ class HouseGraphModelTest {
         }
     }
 
-    @Test fun aMonthsMoneyIsOneLineUnderTheEnergyGraph() {
+    @Test fun aMonthsMoneyIsOneLineWithoutAPrefixAndAPartOverFewDaysSaysHowMany() {
         val month = history("villa_month.json")
-        val sv = text("sv")
-        val line = HouseGraph.periodLine(sv, Locale.forLanguageTag("sv"), month)!!
-        assertTrue(line, line.startsWith("November 2026: "))
-        // Cost 521 kr; without the battery 521 + 52 = 573 kr; the sun gave 91 kr.
-        assertTrue(line, line.contains("521 kr") && line.contains("573 kr") && line.contains("91 kr"))
-        assertEquals("November 2026: electricity 521 kr · without battery 573 kr · the sun gave 91 kr",
-            HouseGraph.periodLine(text("en"), Locale.ENGLISH, month))
-        // The review lags two days: 13 of 15 days still counts, 12 does not, and the part is simply left out.
+        val en = text("en")
+        // Whole parts (13 of 15 days: the nightly review lags two days): cost 521 kr, without the battery 573 kr, the sun 91 kr.
+        assertEquals("Electricity 521 kr · without battery 573 kr · the sun gave 91 kr", HouseGraph.periodLine(en, Locale.ENGLISH, month))
+        val sv = HouseGraph.periodLine(text("sv"), Locale.forLanguageTag("sv"), month)!!
+        assertEquals("Elkostnad 521 kr · utan batteri 573 kr · solen gav 91 kr", sv)
+        // Fewer days: said over the days they have, and the battery's part is its saving, not "without battery".
         val review = month.review!!
-        val lagging = month.copy(review = review.copy(batteryDays = 13, sunDays = 12))
-        val said = HouseGraph.periodLine(text("en"), Locale.ENGLISH, lagging)!!
-        assertTrue(said, said.contains("without battery") && !said.contains("the sun gave"))
+        val partial = month.copy(review = review.copy(batteryDays = 10, sunDays = 12))
+        assertEquals("Electricity 521 kr · the battery saved 52 kr (10 d) · the sun gave 91 kr (12 d)", HouseGraph.periodLine(en, Locale.ENGLISH, partial))
+        // A saving that is not positive is left out when partial.
+        assertEquals("Electricity 521 kr · the sun gave 91 kr", HouseGraph.periodLine(en, Locale.ENGLISH, month.copy(review = review.copy(batteryDays = 10, batterySaving = -5.0, sunDays = 13))))
         // Prices that do not cover the whole period leave out the cost and what depends on it.
         val unpriced = month.copy(cost = month.cost!!.copy(priced = 100))
-        assertEquals("November 2026: the sun gave 91 kr", HouseGraph.periodLine(text("en"), Locale.ENGLISH, unpriced))
-        assertNull(HouseGraph.periodLine(text("en"), Locale.ENGLISH, unpriced.copy(review = null)))
+        assertEquals("The sun gave 91 kr", HouseGraph.periodLine(en, Locale.ENGLISH, unpriced))
+        assertNull(HouseGraph.periodLine(en, Locale.ENGLISH, unpriced.copy(review = null)))
+        // A year's review covers 13 of 319 days.
+        assertEquals("Electricity 521 kr · the battery saved 52 kr (13 d) · the sun gave 91 kr (13 d)", HouseGraph.periodLine(en, Locale.ENGLISH, history("villa_year.json")))
         // A day has no line.
-        assertNull(HouseGraph.periodLine(text("en"), Locale.ENGLISH, history("villa_day.json")))
+        assertNull(HouseGraph.periodLine(en, Locale.ENGLISH, history("villa_day.json")))
     }
 
-    @Test fun aSiteWithoutABatteryHasTheSunsOwnValueAndAYearIsNamedByItsNumber() {
+    @Test fun theLineWrapsBetweenPartsAndNeverInsideOne() {
+        val wrapped = HouseGraph.periodWrapped(text("en"), Locale.ENGLISH, history("villa_month.json"))!!
+        // Normal spaces only between the parts; inside a part, and before its dot, they do not break.
+        assertEquals(2, wrapped.count { it == ' ' })
+        assertEquals("Electricity\u00A0521\u00A0kr\u00A0· without\u00A0battery\u00A0573\u00A0kr\u00A0· the\u00A0sun\u00A0gave\u00A091\u00A0kr", wrapped)
+    }
+
+    @Test fun theSunOfASiteWithoutABatteryIsItsOwnValueInEveryLanguage() {
         val month = history("solar_alone_month.json")
         assertNull(month.review)
         assertNotNull(month.sun)
         val line = HouseGraph.periodLine(text("en"), Locale.ENGLISH, month)!!
-        assertTrue(line, line.startsWith("November 2026: electricity ") && line.contains("the sun gave 135 kr") && !line.contains("without battery"))
-        assertTrue(HouseGraph.periodLine(text("en"), Locale.ENGLISH, history("villa_year.json"))!!.startsWith("2026: "))
+        assertTrue(line, line.startsWith("Electricity ") && line.contains("the sun gave 135 kr") && !line.contains("without battery"))
         for (language in CardStringsXml.LANGUAGES) {
             assertTrue(language, HouseGraph.periodLine(text(language), Locale.forLanguageTag(language), history("villa_month.json"))!!.contains("521"))
         }

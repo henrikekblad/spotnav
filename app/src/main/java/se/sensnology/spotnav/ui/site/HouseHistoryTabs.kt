@@ -135,8 +135,7 @@ internal class HouseHistoryPanel(
     private val moneyLine = TextView(scope.context).apply {
         textSize = 13f
         setTextColor(scope.muted)
-        maxLines = 1
-        ellipsize = android.text.TextUtils.TruncateAt.END
+        // Wraps between the parts, never cut.
         minHeight = scope.dp(36)
         gravity = android.view.Gravity.CENTER_VERTICAL
         isClickable = true
@@ -368,7 +367,7 @@ internal class HouseHistoryPanel(
                 )
             )
             bars.visibility = View.VISIBLE
-            HouseGraph.periodLine(text, locale, history)?.let { line ->
+            HouseGraph.periodWrapped(text, locale, history)?.let { line ->
                 moneyLine.text = line
                 moneyLine.contentDescription = words.say("house.periodLine.open", "period" to HouseGraph.periodName(locale, history))
                 moneyLine.visibility = View.VISIBLE
