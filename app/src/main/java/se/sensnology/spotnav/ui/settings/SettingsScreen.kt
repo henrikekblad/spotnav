@@ -1,6 +1,5 @@
 package se.sensnology.spotnav.ui.settings
 
-import se.sensnology.spotnav.ui.yearreview.YearReviewSupportCard
 import android.Manifest
 import android.appwidget.AppWidgetManager
 import android.content.ActivityNotFoundException
@@ -239,9 +238,6 @@ internal class SettingsScreen(shell: ScreenShell) : ScreenPart(shell) {
         shell.settingsCar = null
         // Opened from a "Get started" row: at that row, once it is drawn, marked for a moment.
         shell.settingsTarget?.let { target -> shell.settingsTarget = null; seekRow(target) }
-        // Support: the year's review row while Home Assistant offers it (the card's Settings → Support row).
-        if (settingsProfile != null) YearReviewSupportCard(this, content, shell.haSession(settingsProfile), settingsProfile.localId)
-        else if (shownSite != null) YearReviewSupportCard(this, content, shell.siteSession(shownSite), MainSubject.pagesKey(shownSite))
         // Who hears about the charge: Home Assistant's Companion app choice and this phone's own check.
         val notificationsCard = settingsProfile?.let { PairedNotificationsCard(scope = this, parent = content, baseUrl = it.baseUrl) }
         val settingsGeneration = viewGeneration
@@ -525,6 +521,11 @@ internal class SettingsScreen(shell: ScreenShell) : ScreenPart(shell) {
             }
         }
 
+        // Support, the last card a user sees: the year's review while Home Assistant offers it, and the links.
+        val support = SupportCard(this, content)
+        if (settingsProfile != null) support.addYearReview(shell.haSession(settingsProfile), settingsProfile.localId)
+        else if (shownSite != null) support.addYearReview(shell.siteSession(shownSite), MainSubject.pagesKey(shownSite))
+
         // Debug builds only, and last but one: a developer tool, below everything a user actually
         // came here for. A release build compiles the no-op twin.
         TestMode.addSettingsSection(context, content)
@@ -805,9 +806,9 @@ internal class SettingsScreen(shell: ScreenShell) : ScreenPart(shell) {
         return WidgetDisplayControls(offered = true, showPlan = { on }, planOn = { on = true; paint() })
     }
 
-    /** The version, and the links to report an issue and to the terms of service. */
+    /** The version and the link to the terms of service. */
     private fun addAppFooter() {
-        val links = listOf(t(R.string.report_issue) to SPOTNAV_ISSUES, t(R.string.terms_of_service) to SPOTNAV_TERMS)
+        val links = listOf(t(R.string.terms_of_service) to SPOTNAV_TERMS)
         val words = (listOf(t(R.string.version_label, BuildConfig.VERSION_NAME)) + links.map { it.first }).joinToString(" · ")
         val footer = SpannableString(words).apply {
             var from = 0
@@ -841,7 +842,6 @@ internal class SettingsScreen(shell: ScreenShell) : ScreenPart(shell) {
         const val SEEK_DELAY_MS = 300L
         const val SEEK_MARGIN_DP = 24
         const val SEEK_MARK_MS = 2500L
-        const val SPOTNAV_ISSUES = "https://github.com/henrikekblad/spotnav/issues"
         const val SPOTNAV_TERMS = "https://spotnav.sensnology.se/terms"
     }
 }

@@ -71,4 +71,4 @@ Language**.
 
 ## Where do I report a problem?
 
-Tap **Report an issue** at the bottom of Settings.
+Tap **Settings → Support → Report an issue**.

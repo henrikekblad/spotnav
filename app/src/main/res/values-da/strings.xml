@@ -162,6 +162,7 @@
   <string name="widget_plan_stale">Opladningsplanen er ikke opdateret</string>
   <string name="widget_not_linked">Ikke forbundet — tryk for at vælge lader</string>
   <string name="version_label">Version %1$s</string>
+  <string name="documentation">Dokumentation</string>
   <string name="report_issue">Rapportér en fejl</string>
   <string name="terms_of_service">Brugsvilkår</string>
   <string name="forget_widget">Glem</string>
