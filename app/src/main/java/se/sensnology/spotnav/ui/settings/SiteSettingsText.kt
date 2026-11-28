@@ -110,7 +110,7 @@ internal class SiteSettingsText(private val words: CardWords, private val locale
     /** What the battery still needs, as the card's `batteryNeeds` shows it: [lines] nobody can act on, then [steps] under a [heading]. */
     data class Needs(val lines: List<String>, val heading: String?, val steps: List<Step>)
 
-    /** One numbered step; [inHomeAssistant] when the card has a button for it that the app does not (an administrator's in Home Assistant). */
+    /** One numbered step; [inHomeAssistant] when an administrator accepts it with a button in Home Assistant's card, which its text does not say. */
     data class Step(val text: String, val inHomeAssistant: Boolean)
 
     /**
@@ -156,14 +156,15 @@ internal class SiteSettingsText(private val words: CardWords, private val locale
                 "needs_hacs_integration" -> Step(words.say("battery.need.needsHacs", "repo" to need.substringAfter(':', "").ifEmpty { "HACS" }), false)
                 "ai_takeover_ack" -> Step(words.say("battery.need.aiTakeoverAck"), true)
                 "strategy_ack" -> Step(words.say("battery.need.strategyAck"), true)
-                "hardware_test_first" -> Step(words.say("battery.need.hardwareTestFirst"), true)
-                "hardware_test_again" -> Step(words.say("battery.need.hardwareTestAgain"), true)
+                // These three say where in Home Assistant it is done: the app has a Support card too, without the test.
+                "hardware_test_first" -> Step(words.say("battery.need.hardwareTestFirst"), false)
+                "hardware_test_again" -> Step(words.say("battery.need.hardwareTestAgain"), false)
                 "recipe_blocked" -> Step(words.say("battery.need.recipeBlocked"), false)
                 "integration_update" -> Step(words.say("battery.need.integrationUpdate", "integration" to parts.getOrElse(1) { "" }, "version" to parts.getOrElse(2) { "" }), false)
                 "integration_too_old" -> Step(words.say("battery.need.integrationTooOld", "integration" to parts.getOrElse(1) { "" }, "version" to parts.getOrElse(2) { "" }), false)
                 // The tester row above has its own line on whose it is.
                 "tester_signup" -> Step(words.say("battery.need.testerSignup"), false)
-                "control_code" -> Step(words.say("battery.need.controlCode"), true)
+                "control_code" -> Step(words.say("battery.need.controlCode"), false)
                 "restore_by_hand" -> {
                     // `<entity_id>=<value>|...` after the first colon (a value may hold one).
                     val list = need.substringAfter(':', "").split('|').filter { '=' in it }

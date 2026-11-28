@@ -3,6 +3,7 @@ package se.sensnology.spotnav.ui.settings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import se.sensnology.spotnav.ha.site.BatteryControlRead
@@ -111,13 +112,13 @@ class SiteSettingsTextTest {
         assertEquals(listOf("Something else runs the battery now, so SpotNav controls nothing."), en.lines)
         assertEquals("Eight things left before SpotNav can control the battery", en.heading)
         assertEquals("Turn on two disabled settings on the battery's device in Home Assistant: Remote EMS and Grid charge.", en.steps[0].text)
-        assertTrue(en.steps[1].text.startsWith("Run the hardware test (Support"))
-        assertTrue(en.steps[1].inHomeAssistant)
+        assertTrue(en.steps[1].text.startsWith("Run the hardware test (Home Assistant → Support → "))
+        assertFalse(en.steps[1].inHomeAssistant)
         assertEquals("SpotNav could not hand the battery back. Set these by hand, in this order: number.a → 5, switch.b → on. This line goes away once they read so.", en.steps[2].text)
         assertEquals("This battery's control needs the HACS integration (owner/repo); Home Assistant's built-in integration lacks it.", en.steps[3].text)
         assertEquals("The battery's control Max soc is not found in Home Assistant.", en.steps[4].text)
         assertTrue(en.steps[5].text.startsWith("SpotNav has paused control"))
-        assertTrue(en.steps[7].inHomeAssistant)
+        assertFalse(en.steps[7].inHomeAssistant)
         val one = text("sv").needs(withNeeds("control_disabled:remote_ems", "no_battery_control", "mirrored_read_only"))
         assertEquals(listOf("SpotNav kan inte styra batterier av det här märket ännu."), one.lines.take(1))
         assertEquals("En sak kvar innan SpotNav kan styra batteriet", one.heading)
