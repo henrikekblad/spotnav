@@ -424,6 +424,14 @@ class NotificationRulesTest {
         assertNull(NotificationRules.snapshot(read, Instant.parse("2026-09-22T07:00:00Z"), ZoneId.of("UTC")).carEndedEstimate)
     }
 
+    @Test fun aCarThatStoppedThePlansChargeByItselfIsNoFaultInAnOpenWindow() {
+        val at = Instant.parse("2026-09-22T07:00:00Z")
+        val zone = ZoneId.of("UTC")
+        assertEquals("not_started", NotificationRules.snapshot(Dashboard.parse(startIdle()), at, zone).stopReason)
+        val done = idleWith("car_ended_done", JSONObject().put("until", "2026-09-22T22:00:00+00:00"))
+        assertNull(NotificationRules.snapshot(done, at, zone).stopReason)
+    }
+
     @Test fun aCarFinishingPastTheLastWindowIsNoFaultWhenItStops() {
         val finishing = startIdle()
         finishing.getJSONObject("status").getJSONArray("lines")
