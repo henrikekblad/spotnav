@@ -63,12 +63,50 @@ class GridTariffTextTest {
              "sell_adjustment": {"policy": "off", "explicit_value": null, "effective_value": null, "unit": "öre/kWh"}}
         """)
         // Nothing is sold and no figure is stored: only the markup.
-        assertEquals(listOf("Påslag från elhandlaren" to "6,5 öre/kWh"), text().supplierRows(DashboardGridTariff.parse(json)))
+        assertEquals(listOf("Påslag från elhandlaren" to "6,5 öre/kWh"), text().supplierRows(DashboardGridTariff.parse(json)).map { it.label to it.value })
         json.put("sells", true)
         assertEquals(
             listOf("Supplier markup" to "6.5 öre/kWh", "Extra for sold power" to "Off"),
-            text("en").supplierRows(DashboardGridTariff.parse(json))
+            text("en").supplierRows(DashboardGridTariff.parse(json)).map { it.label to it.value }
         )
+    }
+
+    @Test fun theFixedSellPriceIsAThirdSupplierRowAndTheFeeBandsAreReadOnlyRows() {
+        val json = JSONObject("""
+            {"entry_id": "price_a", "write_revision": 3, "transfer_percent": $off, "transfer_high": $high,
+             "high_load_window": null, "writable": true, "sells": true,
+             "supplier_markup": {"policy": "off", "explicit_value": null, "effective_value": null, "unit": "öre/kWh"},
+             "sell_adjustment": {"policy": "off", "explicit_value": null, "effective_value": null, "unit": "öre/kWh"},
+             "sell_fixed": {"policy": "manual", "explicit_value": 45.0, "effective_value": 45.0, "unit": "öre/kWh"},
+             "fee_bands": [
+               {"name": "HT", "days": "weekdays", "from_month": 10, "to_month": 3, "start": "17:00", "end": "20:45", "fee": 14.0},
+               {"name": "", "days": "weekends", "from_month": 1, "to_month": 12, "start": "22:00", "end": "06:00", "fee": 3.5}]}
+        """)
+        val block = DashboardGridTariff.parse(json)!!
+        val rows = text("en").supplierRows(block)
+        assertEquals(listOf("Fixed price for sold power" to "45 öre/kWh"), rows.filter { it.key == GridTariffText.Supplier.SELL_FIXED }.map { it.label to it.value })
+        assertTrue(rows.all { it.help.isNotEmpty() })
+        assertEquals(
+            listOf("Grid fee band HT" to "Weekdays 17:00–20:45, Oct–Mar: 14 öre/kWh", "Grid fee band" to "Weekends 22:00–06:00, all year: 3.5 öre/kWh"),
+            text("en").feeBandRows(block)
+        )
+        // A body naming the fixed price turns it off with its figure kept, and leaves the other figures to Home Assistant.
+        val body = block.bodyWithSellFixed(null)
+        assertEquals(false, body.getJSONObject("sell_fixed").getBoolean("enabled"))
+        assertEquals(45.0, body.getJSONObject("sell_fixed").getDouble("value"), 0.0)
+        assertTrue(!body.has("fee_bands") && !body.has("supplier_markup"))
+        assertEquals(12.5, block.bodyWithSellFixed(12.5).getJSONObject("sell_fixed").getDouble("value"), 0.0)
+        // Nothing sold and no figure stored: the fixed price's row is left out as the sale figure's is.
+        json.put("sells", false).put("sell_fixed", JSONObject("""{"policy": "off", "explicit_value": null, "effective_value": null, "unit": "öre/kWh"}"""))
+        assertTrue(text("en").supplierRows(DashboardGridTariff.parse(json)).none { it.key == GridTariffText.Supplier.SELL_FIXED })
+        // A band this app cannot read leaves no block at all, as the card's decoder does.
+        json.getJSONArray("fee_bands").getJSONObject(0).put("start", "7:00")
+        assertTrue(DashboardGridTariff.parse(json) == null)
+        // A price that includes the grid fee shows no bands.
+        assertTrue(text("en").feeBandRows(DashboardGridTariff.parse(JSONObject("""{"entry_id": "p", "write_revision": 1,
+            "transfer_percent": $included, "transfer_high": ${included.replace("%", "öre/kWh")}, "high_load_window": null, "writable": true,
+            "sell_fixed": {"policy": "off", "explicit_value": null, "effective_value": null, "unit": "öre/kWh"},
+            "fee_bands": [{"name": "", "days": "all", "from_month": 1, "to_month": 12, "start": "00:00", "end": "24:00", "fee": 1.0}]}"""))).isEmpty())
     }
 
     @Test fun windowsAreWordedAsTheCardDoes() {

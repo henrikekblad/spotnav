@@ -123,8 +123,38 @@ internal class PairedPriceCard(scope: ViewScope) : ViewScope(scope) {
             }
             settingRow(tariffRows, row.label, row.value, onTap = edit)
         }
-        // The supplier's figures are set in Home Assistant; a tariff write from here leaves them as stored.
-        for ((label, value) in tariffText().supplierRows(block)) settingRow(tariffRows, label, value)
+        // The grid fee by time of day is read-only here, as on the card: it is set in Home Assistant.
+        for ((label, value) in tariffText().feeBandRows(block)) settingRow(tariffRows, label, value)
+        // The supplier's figures, each in a number editor with its line of help.
+        for (row in tariffText().supplierRows(block)) {
+            settingRow(tariffRows, row.label, row.value, onTap = if (block.writable) ({ editSupplier(row) }) else null)
+        }
+    }
+
+    /** One supplier figure in a number editor with its line of help; "Off" keeps the figure for next time. */
+    private fun editSupplier(row: GridTariffText.SupplierRow) {
+        val block = tariff ?: return
+        val fee = when (row.key) {
+            GridTariffText.Supplier.MARKUP -> block.supplierMarkup
+            GridTariffText.Supplier.SELL_ADJUSTMENT -> block.sellAdjustment
+            GridTariffText.Supplier.SELL_FIXED -> block.sellFixed
+        } ?: return
+        // What a sold kWh earns beyond spot may be a deduction; the markup is a cost, a fixed sell price a payment.
+        val signed = row.key == GridTariffText.Supplier.SELL_ADJUSTMENT
+        val max = DashboardGridTariff.SUPPLIER_MAX
+        editNumber(
+            row.label, NumberSpec(if (signed) -max else 0.0, max, 2), fee.unit.orEmpty(), fee.effectiveValue ?: fee.explicitValue,
+            t(R.string.paired_error_number), help = row.help, noneLabel = cardWords().say("settings.value.off"),
+            noneChecked = fee.effectiveValue == null, signed = signed
+        ) { value, done ->
+            writeTariffChange({ held ->
+                when (row.key) {
+                    GridTariffText.Supplier.MARKUP -> held.bodyWithMarkup(value)
+                    GridTariffText.Supplier.SELL_ADJUSTMENT -> held.bodyWithSellAdjustment(value)
+                    GridTariffText.Supplier.SELL_FIXED -> held.bodyWithSellFixed(value)
+                }
+            }, done)
+        }
     }
 
     /**

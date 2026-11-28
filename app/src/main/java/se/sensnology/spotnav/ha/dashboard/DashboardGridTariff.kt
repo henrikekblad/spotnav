@@ -36,6 +36,44 @@ internal data class HighLoadWindow(val days: String, val fromMonth: Int, val toM
 }
 
 /**
+ * One band of the grid fee by time of day (the card's `FeeBand`, read-only): its [name] (may be empty), the [days] it
+ * counts on (`all`, `weekdays`, `mon_sat`, `weekends`, `saturday`, `sunday`; a public holiday counts as a Sunday), the
+ * months [fromMonth] to [toMonth] (1-12, wrapping over the new year), [start] and [end] as quarter hours "HH:MM" on the
+ * area's clock (an [end] up to "24:00"; one before the start wraps over midnight) and the [fee] in the band (the
+ * area's minor unit per kWh, before VAT).
+ */
+internal data class FeeBand(
+    val name: String,
+    val days: String,
+    val fromMonth: Int,
+    val toMonth: Int,
+    val start: String,
+    val end: String,
+    val fee: Double
+) {
+    /** All twelve months, however the range is written. */
+    val allYear: Boolean get() = toMonth % 12 + 1 == fromMonth
+
+    companion object {
+        val DAYS: List<String> = listOf("all", "weekdays", "mon_sat", "weekends", "saturday", "sunday")
+        private val CLOCK = Regex("^([01][0-9]|2[0-4]):[0-5][0-9]$")
+
+        fun parse(raw: Any?): FeeBand {
+            val json = raw as? JSONObject ?: bad()
+            exactKeys(json, "name", "days", "from_month", "to_month", "start", "end", "fee")
+            val start = text(json.opt("start")).takeIf { CLOCK.matches(it) } ?: bad()
+            val end = text(json.opt("end")).takeIf { CLOCK.matches(it) } ?: bad()
+            return FeeBand(
+                name = text(json.opt("name")),
+                days = text(json.opt("days")).takeIf { it in DAYS } ?: bad(),
+                fromMonth = whole(json.opt("from_month"), 1, 12), toMonth = whole(json.opt("to_month"), 1, 12),
+                start = start, end = end, fee = number(json.opt("fee"))
+            )
+        }
+    }
+}
+
+/**
  * One part of a demand charge, as a write states it (the card's `DemandComponent`): the mean of the month's [topN]
  * highest hourly means on different days, counted in all hours ([window] `null`) or only in its own window; the price
  * per kW in winter (November to March) and summer, each `null` while unknown.
@@ -193,8 +231,20 @@ internal data class DashboardGridTariff(
     /** What a sold kWh earns beyond the spot price, as it is paid out (`sell_adjustment`, may be negative); `null` as [supplierMarkup]. */
     val sellAdjustment: GridTariffFee? = null,
     /** Whether anything is sold on this price (`sells`); `null` where Home Assistant does not say. */
-    val sells: Boolean? = null
+    val sells: Boolean? = null,
+    /**
+     * A fixed price for each sold kWh, a feed-in tariff, without VAT (`sell_fixed`, asked for with the `reads` value
+     * `fee_bands`): while it is on a sold kWh earns it in place of spot and [sellAdjustment]; `null` from a Home
+     * Assistant before 3.0.0b10. Written like the supplier's figures: the other figures are kept as stored.
+     */
+    val sellFixed: GridTariffFee? = null,
+    /** The grid fee by time of day (`fee_bands`, same `reads` value), shown and never edited here; `null` for none. */
+    val feeBands: List<FeeBand>? = null
 ) {
+    /** Whether the fixed price's row is shown, as the card decides it (the same rule as [sellAdjustmentShown]). */
+    val sellFixedShown: Boolean
+        get() = sellFixed != null && (sells != false || sellFixed.policy != "off" || sellFixed.explicitValue != null)
+
     /**
      * Whether the row for sold power is shown, as the card decides it: where something is sold, where the figure is on
      * or has a stored value (a figure in use is never hidden), and where Home Assistant does not say what is sold.
@@ -226,6 +276,15 @@ internal data class DashboardGridTariff(
     private fun feeChange(fee: GridTariffFee, value: Double?): JSONObject =
         if (value == null) JSONObject().put("enabled", false).put("value", fee.explicitValue ?: JSONObject.NULL)
         else JSONObject().put("enabled", true).put("value", value)
+
+    /** The supplier's markup set (`null` is off, its figure kept), the rest as stored (the card's `withMarkup`). */
+    fun bodyWithMarkup(value: Double?): JSONObject = storedBody().put("supplier_markup", feeChange(supplierMarkup ?: OFF_FEE, value))
+
+    /** What a sold kWh earns beyond spot set (`null` is off, its figure kept), the rest as stored. */
+    fun bodyWithSellAdjustment(value: Double?): JSONObject = storedBody().put("sell_adjustment", feeChange(sellAdjustment ?: OFF_FEE, value))
+
+    /** The fixed price for each sold kWh set (`null` is off, its figure kept), the rest as stored (the card's `withSellFixed`). */
+    fun bodyWithSellFixed(value: Double?): JSONObject = storedBody().put("sell_fixed", feeChange(sellFixed ?: OFF_FEE, value))
 
     /** The percentage of spot set (`null` is off), the rest as stored (the card's `withPercent`). */
     fun bodyWithPercent(value: Double?): JSONObject = storedBody().put("transfer_percent", feeChange(transferPercent, value))
@@ -263,6 +322,10 @@ internal data class DashboardGridTariff(
 
     companion object {
         private val POLICIES = listOf("off", "manual", "included")
+        private val OFF_FEE = GridTariffFee("off", null, null, null)
+
+        /** The most a supplier figure may be, either way (the card's `SUPPLIER_MAX`; the area's minor unit per kWh). */
+        const val SUPPLIER_MAX = 10000.0
 
         /** The block, or `null` when it is absent or cannot be read (the price section then shows no tariff rows). */
         fun parse(raw: Any?): DashboardGridTariff? {
@@ -289,7 +352,10 @@ internal data class DashboardGridTariff(
                 writable = json.opt("writable") as? Boolean ?: bad(),
                 supplierMarkup = if (json.has("supplier_markup")) fee(json.opt("supplier_markup")) else null,
                 sellAdjustment = if (json.has("sell_adjustment")) fee(json.opt("sell_adjustment")) else null,
-                sells = if (json.has("sells")) json.opt("sells") as? Boolean ?: bad() else null
+                sells = if (json.has("sells")) json.opt("sells") as? Boolean ?: bad() else null,
+                // The fixed sell price and the fee bands come together, from a Home Assistant that has them.
+                sellFixed = if (json.has("sell_fixed")) fee(json.opt("sell_fixed")) else null,
+                feeBands = json.opt("fee_bands").let { if (it == null || it == JSONObject.NULL) null else list(it).map(FeeBand::parse) }
             )
         }
 

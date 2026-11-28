@@ -19,6 +19,11 @@ internal object HaPriceProviderText {
         "pvpc" to R.string.ha_price_provider_pvpc,
         "octopus" to R.string.ha_price_provider_octopus,
         "zonneplan" to R.string.ha_price_provider_zonneplan,
+        "omie" to R.string.ha_price_provider_omie,
+        "energyzero" to R.string.ha_price_provider_energyzero,
+        "easyenergy" to R.string.ha_price_provider_easyenergy,
+        "tibber" to R.string.ha_price_provider_tibber,
+        "price_sensor" to R.string.ha_price_provider_price_sensor,
         "relay" to R.string.ha_price_provider_relay
     )
 

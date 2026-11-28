@@ -110,7 +110,9 @@ internal class HouseHistoryPanel(
     private val locale: Locale,
     private val site: () -> String,
     /** The page's own house (today's), and where to ask for it again. */
-    private val house: () -> House?
+    private val house: () -> House?,
+    /** Opens the details for the period shown (the period is the page's shared choice). */
+    private val openDetails: () -> Unit = {}
 ) : HousePeriodBox {
     private val words get() = text.words
     private val view = if (boxKind == HouseBox.PRICE) ChartView.PRICE else ChartView.ENERGY
@@ -128,6 +130,19 @@ internal class HouseHistoryPanel(
     }
     private val dayChart = HouseDayChart(scope, colours)
     private val bars = StackedBarsView(scope, colours)
+
+    /** A month's or a year's money in one line under the Energy graph; tapping it opens the details for the same period. */
+    private val moneyLine = TextView(scope.context).apply {
+        textSize = 13f
+        setTextColor(scope.muted)
+        // Wraps between the parts, never cut.
+        minHeight = scope.dp(36)
+        gravity = android.view.Gravity.CENTER_VERTICAL
+        isClickable = true
+        isFocusable = true
+        visibility = View.GONE
+        setOnClickListener { openDetails() }
+    }
     private var selectedHour: Int? = null
     private var selectedBar: String? = null
 
@@ -145,6 +160,7 @@ internal class HouseHistoryPanel(
         addView(status, wide().apply { topMargin = scope.dp(10) })
         addView(dayChart, wide().apply { topMargin = scope.dp(8) })
         addView(bars, wide().apply { topMargin = scope.dp(8) })
+        addView(moneyLine, wide().apply { topMargin = scope.dp(2) })
     }
 
     init {
@@ -188,7 +204,7 @@ internal class HouseHistoryPanel(
         nothing = false
         val history = (store.history(choice) as? Load.Ready)?.value
         val money = history?.money ?: now.money
-        listOf(sub, status, dayChart, bars).forEach { it.visibility = View.GONE }
+        listOf(sub, status, dayChart, bars, moneyLine).forEach { it.visibility = View.GONE }
         // Prices are hourly: a month or a year has none to show, and the battery's earnings are Intäkt's.
         if (priceTab && choice.period != HistoryPeriod.DAY) {
             nothing = true
@@ -274,7 +290,7 @@ internal class HouseHistoryPanel(
                 hourLabel = { i -> "%02d".format(hours[i].start.atZone(tz).hour) },
                 dayCue = { i -> text.dayCue(hours[i].start, tz) },
                 words = { i ->
-                    var said = HouseGraph.hourWords(text, hours[i], tz, nowMs, view, hiddenSet)
+                    var said = HouseGraph.hourWords(text, hours[i], tz, nowMs, view, hiddenSet, hours)
                     val flow = flows.getOrNull(i)?.let { HouseGraph.flowWords(text, it, money) }
                     val value = earned?.getOrNull(i)
                     if (flow != null) said += " · $flow"
@@ -293,11 +309,31 @@ internal class HouseHistoryPanel(
     private fun energySeries(shown: House, hours: List<House.Hour>): List<BarSeries> = buildList {
         add(BarSeries(Series.HOUSE, words.say("house.legend.house"), colours.of(Tone.HOUSE)))
         if (hours.any { HouseGraph.heatShown(it) != null }) add(BarSeries(Series.HEAT, words.say("house.legend.heat"), colours.of(Tone.HEAT)))
-        if (hours.any { it.houseKw != null && it.houseForecastKw != null }) add(BarSeries(Series.FORECAST, words.say("house.legend.forecast"), colours.text, line = true))
+        legendForecast(hours)?.let { add(it) }
         // The area is the measured sun, then SpotNav's corrected forecast; the dotted line ahead is the service's own.
         val sunKey = if (hours.any { it.sunForecastKwh != null }) "house.legend.sunDay" else "house.legend.sun"
         if (shown.sun != null) add(BarSeries(Series.SUN, words.say(sunKey), colours.of(Tone.SUN)))
         if (hours.any { (it.carKw ?: 0.0) > 0 }) add(BarSeries(Series.CAR, words.say("house.legend.car"), colours.of(Tone.CAR)))
+    }
+
+    /**
+     * The forecast's legend entry, as the card words it: the house's median (the heat's own with the house hidden), with
+     * the band where one is learnt; only where a bar of the day has a forecast to set beside or, with a band, ahead.
+     */
+    private fun legendForecast(hours: List<House.Hour>): BarSeries? {
+        val part = HouseGraph.forecastPart(hours, hidden())
+        val drawn = hours.map { HouseGraph.forecastShown(it, part) }
+        val banded = drawn.any { it.low != null }
+        val median = part == HouseGraph.ForecastPart.HEAT || hours.any { it.houseMedianKw != null }
+        if (!hours.indices.any { drawn[it].kw != null && (hours[it].houseKw != null || banded) }) return null
+        val key = when {
+            part == HouseGraph.ForecastPart.HEAT -> if (banded) "house.legend.forecastHeatBand" else "house.legend.forecastHeat"
+            banded -> "house.legend.forecastBand"
+            median -> "house.legend.forecastMedian"
+            else -> "house.legend.forecast"
+        }
+        val band = if (!banded) null else colours.of(if (part == HouseGraph.ForecastPart.HEAT) Tone.HEAT else Tone.HOUSE)
+        return BarSeries(Series.FORECAST, words.say(key), colours.text, line = true, band = band)
     }
 
     private fun priceSeries(hours: List<House.Hour>, battery: Boolean): List<BarSeries> = buildList {
@@ -331,6 +367,11 @@ internal class HouseHistoryPanel(
                 )
             )
             bars.visibility = View.VISIBLE
+            HouseGraph.periodWrapped(text, locale, history)?.let { line ->
+                moneyLine.text = line
+                moneyLine.contentDescription = words.say("house.periodLine.open", "period" to HouseGraph.periodName(locale, history))
+                moneyLine.visibility = View.VISIBLE
+            }
         }
     }
 

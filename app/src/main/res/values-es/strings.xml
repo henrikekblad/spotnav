@@ -2121,4 +2121,32 @@
   <string name="year_review_save">Guardar en Imágenes</string>
   <string name="year_review_saved">Guardada en Imágenes/SpotNav.</string>
   <string name="year_review_save_failed">No se pudo guardar la imagen.</string>
+  <string name="card_supplier_sell_fixed" formatted="false">Precio fijo de la electricidad vendida</string>
+  <string name="card_supplier_sell_fixed_help" formatted="false">Un precio fijo por cada kWh vendido (una tarifa de inyección), tal como se paga, sin IVA. Mientras esté fijado, un kWh vendido aporta ese precio en lugar del precio spot y del extra por la electricidad vendida.</string>
+  <string name="card_supplier_markup_help" formatted="false">Lo que tu comercializadora añade a cada kWh comprado, sin IVA. El IVA se suma después, como en los demás cargos.</string>
+  <string name="card_supplier_sell_help" formatted="false">Lo que cada kWh vendido aporta además del precio spot, tal como se paga, sin IVA. Escribe un descuento como un número negativo.</string>
+  <string name="card_grid_fee_band" formatted="false">Periodo del peaje</string>
+  <string name="card_grid_fee_band_line" formatted="false">{days} {hours}, {months}: {fee}</string>
+  <string name="card_grid_fee_band_weekends" formatted="false">Fines de semana</string>
+  <string name="card_grid_fee_band_saturday" formatted="false">Sábados</string>
+  <string name="card_grid_fee_band_sunday" formatted="false">Domingos</string>
+  <string name="card_house_legend_forecast_median" formatted="false">Previsión (mediana)</string>
+  <string name="card_house_legend_forecast_band" formatted="false">Previsión (mediana, banda 10–90 %)</string>
+  <string name="card_house_legend_forecast_heat" formatted="false">Previsión de calefacción</string>
+  <string name="card_house_legend_forecast_heat_band" formatted="false">Previsión de calefacción (banda 10–90 %)</string>
+  <string name="card_house_readout_heat_both" formatted="false">calefacción {kw} (previsión {forecast})</string>
+  <string name="card_house_readout_band" formatted="false">banda 10–90 % {low}–{high}</string>
+  <string name="card_house_period_line_cost" formatted="false">electricidad {amount}</string>
+  <string name="card_house_period_line_without" formatted="false">sin batería {amount}</string>
+  <string name="card_house_period_line_sun" formatted="false">el sol aportó {amount}</string>
+  <string name="card_house_period_line_open" formatted="false">Abrir los detalles de {period}</string>
+  <string name="card_battery_need_integration_update" formatted="false">Actualiza la integración {integration} a {version} o posterior: las versiones anteriores tienen un problema conocido con el control de esta batería.</string>
+  <string name="card_battery_need_integration_too_old" formatted="false">El control de esta batería espera a la integración {integration} {version} o posterior: las versiones anteriores rompen los ajustes que SpotNav escribe. SpotNav sigue leyendo la batería y muestra lo que haría.</string>
+  <string name="ha_price_provider_omie">Precios de OMIE (a través de Home Assistant)</string>
+  <string name="ha_price_provider_energyzero">Precios de EnergyZero (a través de Home Assistant)</string>
+  <string name="ha_price_provider_easyenergy">Precios de easyEnergy (tu tarifa, impuesto e IVA incluidos)</string>
+  <string name="ha_price_provider_tibber">Precios de Tibber (tu tarifa, tal como la indica Tibber)</string>
+  <string name="ha_price_provider_price_sensor">Precios de un sensor que has elegido</string>
+  <string name="card_house_period_line_saved" formatted="false">la batería ahorró {amount}</string>
+  <string name="card_house_period_line_days" formatted="false">{part} ({days} d)</string>
 </resources>

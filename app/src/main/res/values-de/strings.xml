@@ -2113,4 +2113,32 @@
   <string name="year_review_save">In Bildern speichern</string>
   <string name="year_review_saved">In Bilder/SpotNav gespeichert.</string>
   <string name="year_review_save_failed">Das Bild konnte nicht gespeichert werden.</string>
+  <string name="card_supplier_sell_fixed" formatted="false">Fester Preis für verkauften Strom</string>
+  <string name="card_supplier_sell_fixed_help" formatted="false">Ein fester Preis für jede verkaufte kWh (eine Einspeisevergütung), so wie er ausgezahlt wird, ohne MwSt. Solange er gesetzt ist, bringt eine verkaufte kWh ihn statt des Spotpreises und des Zuschlags für verkauften Strom.</string>
+  <string name="card_supplier_markup_help" formatted="false">Was dein Stromanbieter auf jede gekaufte kWh aufschlägt, ohne MwSt. Die MwSt. kommt wie bei den anderen Gebühren dazu.</string>
+  <string name="card_supplier_sell_help" formatted="false">Was jede verkaufte kWh über den Spotpreis hinaus einbringt, so wie es ausgezahlt wird, ohne MwSt. Gib einen Abzug als negative Zahl ein.</string>
+  <string name="card_grid_fee_band" formatted="false">Netzentgelt-Zeitfenster</string>
+  <string name="card_grid_fee_band_line" formatted="false">{days} {hours}, {months}: {fee}</string>
+  <string name="card_grid_fee_band_weekends" formatted="false">Wochenenden</string>
+  <string name="card_grid_fee_band_saturday" formatted="false">Samstags</string>
+  <string name="card_grid_fee_band_sunday" formatted="false">Sonntags</string>
+  <string name="card_house_legend_forecast_median" formatted="false">Prognose (Median)</string>
+  <string name="card_house_legend_forecast_band" formatted="false">Prognose (Median, Band 10–90 %)</string>
+  <string name="card_house_legend_forecast_heat" formatted="false">Wärmeprognose</string>
+  <string name="card_house_legend_forecast_heat_band" formatted="false">Wärmeprognose (Band 10–90 %)</string>
+  <string name="card_house_readout_heat_both" formatted="false">Wärme {kw} (Prognose {forecast})</string>
+  <string name="card_house_readout_band" formatted="false">Band 10–90 % {low}–{high}</string>
+  <string name="card_house_period_line_cost" formatted="false">Strom {amount}</string>
+  <string name="card_house_period_line_without" formatted="false">ohne Batterie {amount}</string>
+  <string name="card_house_period_line_sun" formatted="false">die Sonne brachte {amount}</string>
+  <string name="card_house_period_line_open" formatted="false">Details für {period} öffnen</string>
+  <string name="card_battery_need_integration_update" formatted="false">Aktualisiere die Integration {integration} auf {version} oder neuer: frühere Versionen haben ein bekanntes Problem mit der Steuerung dieses Speichers.</string>
+  <string name="card_battery_need_integration_too_old" formatted="false">Die Steuerung dieses Speichers wartet auf die Integration {integration} {version} oder neuer: frühere Versionen machen die Einstellungen unbrauchbar, die SpotNav schreibt. SpotNav liest den Speicher weiterhin und zeigt, was es tun würde.</string>
+  <string name="ha_price_provider_omie">Preise von OMIE (über Home Assistant)</string>
+  <string name="ha_price_provider_energyzero">Preise von EnergyZero (über Home Assistant)</string>
+  <string name="ha_price_provider_easyenergy">Preise von easyEnergy (dein Tarif, Steuer und MwSt. enthalten)</string>
+  <string name="ha_price_provider_tibber">Preise von Tibber (dein Tarif, so wie Tibber ihn angibt)</string>
+  <string name="ha_price_provider_price_sensor">Preise von einem Sensor, den du gewählt hast</string>
+  <string name="card_house_period_line_saved" formatted="false">die Batterie sparte {amount}</string>
+  <string name="card_house_period_line_days" formatted="false">{part} ({days} T)</string>
 </resources>

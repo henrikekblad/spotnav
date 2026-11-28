@@ -70,6 +70,24 @@ class SiteSettingsTextTest {
         assertNull(text().factsLine(facts.copy(enableFacts = BatteryStatus.EnableFacts("Sigenergy", 0, listOf("size")))))
     }
 
+    @Test fun anOldBatteryIntegrationIsToldAsTheCardTellsIt() {
+        val live = status("battery_control/live.json")
+        assertTrue(text().integrationLines(live).isEmpty())
+        val json = HaFixtures.json("battery_control/live.json").apply {
+            getJSONObject("status").put("needs", org.json.JSONArray(listOf("ai_takeover_ack", "integration_update:solax_modbus:2026.11.04", "integration_too_old:solis_modbus:4.6.0", "some_new_code")))
+        }
+        val shown = (BatteryControlRead.decode(json) as BatteryControlRead.Outcome.Status).status
+        assertEquals(4, shown.needs.size)
+        assertEquals(
+            listOf(
+                "Update the solax_modbus integration to 2026.11.04 or newer: earlier releases have a known problem with this battery's control.",
+                "Control of this battery waits for the solis_modbus integration 4.6.0 or newer: earlier releases break the settings SpotNav writes. SpotNav still reads the battery and shows what it would do."
+            ),
+            text().integrationLines(shown)
+        )
+        for (language in CardStringsXml.LANGUAGES) assertEquals(2, text(language).integrationLines(shown).size)
+    }
+
     @Test fun aBrandStillBeingTestedSaysWhereTheTesterStandsAndAMirroredBatteryThatItIsReadOnly() {
         val live = status("battery_control/live.json")
         // The fixtures send both as null: no row, no line.

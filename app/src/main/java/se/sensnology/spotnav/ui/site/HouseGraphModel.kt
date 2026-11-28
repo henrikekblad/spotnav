@@ -44,9 +44,31 @@ internal object Series {
 internal object HouseGraph {
     const val HOUR_MS = 3_600_000L
 
-    /** The house's figure drawn in an hour: the measured load in the past, else the forecast. */
+    /**
+     * The house's figure drawn in an hour: the measured load in the past, else the forecast (the median, else the p75 of
+     * a Home Assistant before the median).
+     */
     fun houseShown(hour: House.Hour): Pair<Double?, Boolean> =
-        if (hour.houseKw != null) hour.houseKw to true else hour.houseForecastKw to false
+        if (hour.houseKw != null) hour.houseKw to true else (hour.houseMedianKw ?: hour.houseForecastKw) to false
+
+    /** Whose forecast the chart draws: the heat's when the legend shows the heat without the house, else the house's. */
+    enum class ForecastPart(val key: String) { HOUSE("house"), HEAT("heat") }
+
+    /** The forecast drawn for an hour (kW) and its band; [low] and [high] are `null` while the band learns. */
+    data class Forecast(val kw: Double?, val low: Double?, val high: Double?)
+
+    fun forecastPart(hours: List<House.Hour>, hidden: Set<String>): ForecastPart =
+        if (Series.HOUSE in hidden && Series.HEAT !in hidden && hours.any { heatShown(it) != null }) ForecastPart.HEAT else ForecastPart.HOUSE
+
+    /** The house's median (else, from a Home Assistant before it, the p75) with its band, or the heat forecast with its. */
+    fun forecastShown(hour: House.Hour, part: ForecastPart): Forecast {
+        val (kw, low, high) = when {
+            part == ForecastPart.HEAT -> Triple(hour.heatForecastKw, hour.heatBandLowKw, hour.heatBandHighKw)
+            hour.houseMedianKw == null -> Triple(hour.houseForecastKw, null, null)
+            else -> Triple(hour.houseMedianKw, hour.houseBandLowKw, hour.houseBandHighKw)
+        }
+        return if (kw == null || low == null || high == null) Forecast(kw, null, null) else Forecast(kw, low, high)
+    }
 
     /** The heat pump's part of an hour's bar, never above the house's own figure; `null` without one. */
     fun heatShown(hour: House.Hour): Double? {
@@ -72,10 +94,15 @@ internal object HouseGraph {
     fun energyTop(hours: List<House.Hour>, nowMs: Long, hidden: Set<String>): Double {
         val shown = { s: String -> s !in hidden }
         var top = 0.0
+        val part = forecastPart(hours, hidden)
         for (h in hours) {
             val house = houseShown(h)
             if (shown(Series.HOUSE)) house.first?.let { top = max(top, it) }
-            if (shown(Series.FORECAST) && h.houseKw != null) h.houseForecastKw?.let { top = max(top, it) }
+            if (shown(Series.FORECAST)) {
+                val forecast = forecastShown(h, part)
+                if (h.houseKw != null) forecast.kw?.let { top = max(top, it) }
+                forecast.high?.let { top = max(top, it) }
+            }
             if (shown(Series.SUN)) {
                 sunShown(h, nowMs)?.let { top = max(top, it) }
                 h.sunForecastKwh?.let { top = max(top, it) }
@@ -159,7 +186,9 @@ internal object HouseGraph {
         zone: ZoneId,
         nowMs: Long,
         view: ChartView,
-        hidden: Set<String>
+        hidden: Set<String>,
+        /** The day's hours, to tell whose forecast is drawn (the heat's with the house hidden). */
+        hours: List<House.Hour> = listOf(hour)
     ): String {
         val words = text.words
         val parts = mutableListOf("${clock(hour.start, zone)}–${clock(hour.start.plusMillis(HOUR_MS), zone)}")
@@ -174,19 +203,33 @@ internal object HouseGraph {
                 visible(Series.SELL_PRICE) -> parts += words.say("house.readout.priceSell", "sell" to sell)
             }
         }
-        if (view == ChartView.ENERGY && houseKw != null) {
-            val forecast = hour.houseForecastKw != null && visible(Series.FORECAST)
+        // The forecast drawn: the house's median, or the heat's own with the house hidden, and its band where learnt.
+        val part = forecastPart(hours, hidden)
+        val drawn = forecastShown(hour, part)
+        val forecast = drawn.kw != null && visible(Series.FORECAST)
+        fun band() {
+            if (forecast && drawn.low != null && drawn.high != null) {
+                parts += words.say("house.readout.band", "low" to text.fixed(drawn.low, 1), "high" to text.kw(drawn.high))
+            }
+        }
+        if (view == ChartView.ENERGY && houseKw != null && part == ForecastPart.HOUSE) {
             if (visible(Series.HOUSE) && measured && forecast) {
-                parts += words.say("house.readout.houseBoth", "kw" to text.kw(houseKw), "forecast" to text.kw(hour.houseForecastKw!!))
+                parts += words.say("house.readout.houseBoth", "kw" to text.kw(houseKw), "forecast" to text.kw(drawn.kw!!))
             } else if (visible(Series.HOUSE)) {
                 parts += words.say(if (measured) "house.readout.house" else "house.readout.houseForecast", "kw" to text.kw(houseKw))
             } else if (measured && forecast) {
-                parts += words.say("house.readout.houseForecast", "kw" to text.kw(hour.houseForecastKw!!))
+                parts += words.say("house.readout.houseForecast", "kw" to text.kw(drawn.kw!!))
             }
+            if (visible(Series.HOUSE) || measured) band()
         }
         val heat = heatShown(hour)
         if (view == ChartView.ENERGY && heat != null && visible(Series.HEAT)) {
-            parts += words.say(if (measured) "house.readout.heat" else "house.readout.heatForecast", "kw" to text.kw(heat))
+            if (part == ForecastPart.HEAT && measured && forecast) {
+                parts += words.say("house.readout.heatBoth", "kw" to text.kw(heat), "forecast" to text.kw(drawn.kw!!))
+            } else {
+                parts += words.say(if (measured) "house.readout.heat" else "house.readout.heatForecast", "kw" to text.kw(heat))
+            }
+            if (part == ForecastPart.HEAT) band()
         }
         if (view == ChartView.ENERGY && hour.carKw != null && hour.carKw > 0 && visible(Series.CAR)) {
             parts += words.say("house.readout.car", "kw" to text.kw(hour.carKw))
@@ -255,6 +298,83 @@ internal object HouseGraph {
     fun axisShown(index: Int, count: Int, every: Int): Boolean {
         val number = index + 1
         return number == 1 || number == count || (number % every == 0 && count - number >= ceil(every / 2.0).toInt())
+    }
+
+    // ------------------------------------------------------------------------------------------ the period's money line
+
+    /** The nightly review may lag: a part covers the period when at most this many of its days before today are missing. */
+    private const val REVIEW_LAG_DAYS = 2
+
+    private fun reviewed(days: Int, periodDays: Int) = days > 0 && days >= periodDays - REVIEW_LAG_DAYS
+
+    /** A month or a year as the details name it ("November 2026", "2026"), for the line's spoken name. */
+    fun periodName(locale: Locale, history: HouseHistory): String = when (history.period) {
+        HouseHistory.HistoryKind.DAY -> history.date.toString()
+        HouseHistory.HistoryKind.MONTH -> DateTimeFormatter.ofPattern("LLLL yyyy", locale).format(history.date).let { it.replaceFirstChar { c -> c.titlecase(locale) } }
+        HouseHistory.HistoryKind.YEAR -> history.date.year.toString()
+    }
+
+    /** Between the money line's parts. */
+    const val MONEY_SEPARATOR = " · "
+
+    /**
+     * The parts of a month's or a year's money line under the Energy graph (the card's `periodMoneyLine`; the period
+     * itself is shown above the chart): "electricity 1 234 kr", "without battery 1 500 kr", "the sun gave 300 kr". The
+     * cost is `cost.net`, only where prices cover the whole period; without the battery is the cost plus what the battery
+     * saved, and the sun's value is the nightly reviews' (or, without a battery, `sun`). A part that covers the period's
+     * days before today (the last two may be missing: the nightly review lags) is said as above. A part that covers
+     * fewer is said over the days it has, with their count: "the battery saved 465 kr (13 d)", "the sun gave 209 kr
+     * (14 d)"; the battery's part is then its saving, not "without battery", since the cost is the whole period's and
+     * the two would not add up over different days. A part the site lacks is left out; none for a day.
+     */
+    fun periodParts(text: SiteText, history: HouseHistory): List<String> {
+        if (history.period == HouseHistory.HistoryKind.DAY) return emptyList()
+        val words = text.words
+        val parts = mutableListOf<String>()
+        val cost = history.cost
+        val review = history.review
+        fun over(part: String, days: Int) = words.say("house.periodLine.days", "part" to part, "days" to days.toString())
+        if (cost != null && cost.priced > 0 && cost.priced >= cost.periods) {
+            parts += words.say("house.periodLine.cost", "amount" to text.tidy(cost.net, history.money))
+            val saving = review?.batterySaving
+            if (review != null && saving != null && review.batteryDays > 0) {
+                if (reviewed(review.batteryDays, review.periodDays)) {
+                    parts += words.say("house.periodLine.without", "amount" to text.tidy(cost.net + saving, history.money))
+                } else if (saving > 0) {
+                    parts += over(words.say("house.periodLine.saved", "amount" to text.tidy(saving, history.money)), review.batteryDays)
+                }
+            }
+        }
+        // The sun: the reviews' figure, or on a site without a battery its own; whole or over the days it has.
+        val sun = when {
+            review != null -> review.sunGave?.takeIf { review.sunDays > 0 }?.let { Triple(it, review.sunDays, reviewed(review.sunDays, review.periodDays)) }
+            else -> history.sun?.takeIf { it.days > 0 }?.let { Triple(it.gave, it.days, reviewed(it.days, it.periodDays)) }
+        }
+        if (sun != null && sun.first > 0) {
+            val said = words.say("house.periodLine.sun", "amount" to text.tidy(sun.first, history.money))
+            parts += if (sun.third) said else over(said, sun.second)
+        }
+        return parts
+    }
+
+    /** The parts as one line, starting with a capital letter; `null` with none. */
+    fun periodLine(text: SiteText, locale: Locale, history: HouseHistory): String? {
+        val line = periodParts(text, history).joinToString(MONEY_SEPARATOR).ifEmpty { return null }
+        return line.replaceFirstChar { it.titlecase(locale) }
+    }
+
+    /**
+     * The line for a text view: it wraps between parts and never inside one (a part's spaces are non-breaking, and its
+     * dot stays with it), so a figure keeps its words. Starts with a capital letter; `null` with no part.
+     */
+    fun periodWrapped(text: SiteText, locale: Locale, history: HouseHistory): String? {
+        val parts = periodParts(text, history).ifEmpty { return null }
+        val nbsp = '\u00A0'
+        return parts.mapIndexed { i, part ->
+            val joined = part.replace(' ', nbsp)
+            val capital = if (i == 0) joined.replaceFirstChar { it.titlecase(locale) } else joined
+            if (i == parts.size - 1) capital else "$capital${nbsp}·"
+        }.joinToString(" ")
     }
 
     // ------------------------------------------------------------------------------------------ bars

@@ -2113,4 +2113,32 @@
   <string name="year_review_save">Opslaan in Afbeeldingen</string>
   <string name="year_review_saved">Opgeslagen in Afbeeldingen/SpotNav.</string>
   <string name="year_review_save_failed">De afbeelding kon niet worden opgeslagen.</string>
+  <string name="card_supplier_sell_fixed" formatted="false">Vaste prijs voor verkochte stroom</string>
+  <string name="card_supplier_sell_fixed_help" formatted="false">Een vaste prijs voor elke verkochte kWh (een terugleververgoeding), zoals die wordt uitbetaald, zonder btw. Zolang die is ingesteld, levert een verkochte kWh die op in plaats van de spotprijs en de toeslag voor verkochte stroom.</string>
+  <string name="card_supplier_markup_help" formatted="false">Wat je energieleverancier op elke gekochte kWh rekent, zonder btw. De btw komt erbovenop, zoals bij de andere kosten.</string>
+  <string name="card_supplier_sell_help" formatted="false">Wat elke verkochte kWh boven de spotprijs oplevert, zoals het wordt uitbetaald, zonder btw. Vul een aftrek in als negatief getal.</string>
+  <string name="card_grid_fee_band" formatted="false">Nettariefblok</string>
+  <string name="card_grid_fee_band_line" formatted="false">{days} {hours}, {months}: {fee}</string>
+  <string name="card_grid_fee_band_weekends" formatted="false">Weekenden</string>
+  <string name="card_grid_fee_band_saturday" formatted="false">Zaterdagen</string>
+  <string name="card_grid_fee_band_sunday" formatted="false">Zondagen</string>
+  <string name="card_house_legend_forecast_median" formatted="false">Prognose (mediaan)</string>
+  <string name="card_house_legend_forecast_band" formatted="false">Prognose (mediaan, band 10–90 %)</string>
+  <string name="card_house_legend_forecast_heat" formatted="false">Warmteprognose</string>
+  <string name="card_house_legend_forecast_heat_band" formatted="false">Warmteprognose (band 10–90 %)</string>
+  <string name="card_house_readout_heat_both" formatted="false">warmte {kw} (prognose {forecast})</string>
+  <string name="card_house_readout_band" formatted="false">band 10–90 % {low}–{high}</string>
+  <string name="card_house_period_line_cost" formatted="false">stroom {amount}</string>
+  <string name="card_house_period_line_without" formatted="false">zonder batterij {amount}</string>
+  <string name="card_house_period_line_sun" formatted="false">de zon leverde {amount}</string>
+  <string name="card_house_period_line_open" formatted="false">Details van {period} openen</string>
+  <string name="card_battery_need_integration_update" formatted="false">Werk de integratie {integration} bij naar {version} of nieuwer: eerdere versies hebben een bekend probleem met de aansturing van deze batterij.</string>
+  <string name="card_battery_need_integration_too_old" formatted="false">De aansturing van deze batterij wacht op de integratie {integration} {version} of nieuwer: eerdere versies breken de instellingen die SpotNav schrijft. SpotNav leest de batterij nog steeds en toont wat het zou doen.</string>
+  <string name="ha_price_provider_omie">Prijzen van OMIE (via Home Assistant)</string>
+  <string name="ha_price_provider_energyzero">Prijzen van EnergyZero (via Home Assistant)</string>
+  <string name="ha_price_provider_easyenergy">Prijzen van easyEnergy (je tarief, belasting en btw inbegrepen)</string>
+  <string name="ha_price_provider_tibber">Prijzen van Tibber (je tarief, zoals Tibber het opgeeft)</string>
+  <string name="ha_price_provider_price_sensor">Prijzen van een sensor die je hebt gekozen</string>
+  <string name="card_house_period_line_saved" formatted="false">de batterij bespaarde {amount}</string>
+  <string name="card_house_period_line_days" formatted="false">{part} ({days} d)</string>
 </resources>

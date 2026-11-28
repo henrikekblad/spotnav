@@ -49,7 +49,14 @@ internal data class House(
         val sell: Double?,
         val heatKw: Double?,
         val heatForecastKw: Double?,
-        val carKw: Double?
+        val carKw: Double?,
+        /** The median the battery plan counts on, with its learnt band (p10, p90); `null` without them and from a Home Assistant before 3.0.0b10. */
+        val houseMedianKw: Double? = null,
+        val houseBandLowKw: Double? = null,
+        val houseBandHighKw: Double? = null,
+        /** The heat forecast's learnt band (p10, p90); `null` while it learns and from a Home Assistant before 3.0.0b10. */
+        val heatBandLowKw: Double? = null,
+        val heatBandHighKw: Double? = null
     )
 
     data class Sun(val status: String, val daysLeft: Int?)
@@ -218,7 +225,12 @@ internal object HouseRead {
             sell = numberOrNull(json.opt("sell"), "hour.sell"),
             heatKw = numberOrNull(json.opt("heat_kw"), "hour.heat_kw"),
             heatForecastKw = numberOrNull(json.opt("heat_forecast_kw"), "hour.heat_forecast_kw"),
-            carKw = numberOrNull(json.opt("car_kw"), "hour.car_kw")
+            carKw = numberOrNull(json.opt("car_kw"), "hour.car_kw"),
+            houseMedianKw = additive(json, "house_median_kw", null) { numberOrNull(it, "hour.house_median_kw") },
+            houseBandLowKw = additive(json, "house_band_low_kw", null) { numberOrNull(it, "hour.house_band_low_kw") },
+            houseBandHighKw = additive(json, "house_band_high_kw", null) { numberOrNull(it, "hour.house_band_high_kw") },
+            heatBandLowKw = additive(json, "heat_band_low_kw", null) { numberOrNull(it, "hour.heat_band_low_kw") },
+            heatBandHighKw = additive(json, "heat_band_high_kw", null) { numberOrNull(it, "hour.heat_band_high_kw") }
         )
     }
 

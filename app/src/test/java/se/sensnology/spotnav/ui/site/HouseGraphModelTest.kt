@@ -31,11 +31,86 @@ class HouseGraphModelTest {
         val past = h.first { it.houseKw != null }
         assertEquals(past.houseKw to true, HouseGraph.houseShown(past))
         val ahead = h.last()
-        assertEquals(ahead.houseForecastKw to false, HouseGraph.houseShown(ahead))
+        // Ahead the median is drawn, the car planner's p75 only where there is no median.
+        assertEquals((ahead.houseMedianKw ?: ahead.houseForecastKw) to false, HouseGraph.houseShown(ahead))
+        assertEquals(ahead.houseForecastKw to false, HouseGraph.houseShown(ahead.copy(houseMedianKw = null)))
         // The heat is never above the house's own figure.
         val hour = past.copy(houseKw = 1.0, heatKw = 3.0)
         assertEquals(1.0, HouseGraph.heatShown(hour)!!, 0.0)
         assertNull(HouseGraph.heatShown(past.copy(heatKw = null)))
+    }
+
+    @Test fun theForecastIsTheMedianWithItsBandAndTheHeatsOwnWithTheHouseHidden() {
+        val past = house("villa_past_day.json").hours.first { it.houseMedianKw != null && it.houseBandLowKw != null }
+        val house = HouseGraph.forecastShown(past, HouseGraph.ForecastPart.HOUSE)
+        assertEquals(HouseGraph.Forecast(past.houseMedianKw, past.houseBandLowKw, past.houseBandHighKw), house)
+        val heat = HouseGraph.forecastShown(past, HouseGraph.ForecastPart.HEAT)
+        assertEquals(HouseGraph.Forecast(past.heatForecastKw, past.heatBandLowKw, past.heatBandHighKw), heat)
+        // A band that is still learning draws the line alone; no median falls back to the p75, without a band.
+        assertEquals(HouseGraph.Forecast(past.houseMedianKw, null, null), HouseGraph.forecastShown(past.copy(houseBandLowKw = null), HouseGraph.ForecastPart.HOUSE))
+        assertEquals(HouseGraph.Forecast(past.houseForecastKw, null, null), HouseGraph.forecastShown(past.copy(houseMedianKw = null), HouseGraph.ForecastPart.HOUSE))
+        val hours = listOf(past)
+        assertEquals(HouseGraph.ForecastPart.HOUSE, HouseGraph.forecastPart(hours, emptySet()))
+        assertEquals(HouseGraph.ForecastPart.HEAT, HouseGraph.forecastPart(hours, setOf(Series.HOUSE)))
+        assertEquals(HouseGraph.ForecastPart.HOUSE, HouseGraph.forecastPart(hours, setOf(Series.HOUSE, Series.HEAT)))
+        // The scale reaches the band's top.
+        val tall = past.copy(houseKw = 1.0, houseBandHighKw = 6.0)
+        assertEquals(6.0, HouseGraph.energyTop(listOf(tall), Long.MAX_VALUE, emptySet()), 1e-9)
+        assertEquals(1.0, HouseGraph.energyTop(listOf(tall), Long.MAX_VALUE, setOf(Series.FORECAST)), 1e-9)
+    }
+
+    @Test fun theReadoutSaysTheBandAndTheMedianInEveryLanguage() {
+        val past = house("villa_past_day.json").hours.first { it.houseMedianKw != null && it.houseBandLowKw != null }
+        for (language in CardStringsXml.LANGUAGES) {
+            val t = text(language)
+            val said = HouseGraph.hourWords(t, past, house().zone, Long.MAX_VALUE, ChartView.ENERGY, Series.hiddenByDefault(ChartView.ENERGY))
+            assertTrue("$language: $said", said.contains("10–90") && said.contains(t.kw(past.houseBandHighKw!!)))
+            assertTrue("$language: $said", said.contains(t.kw(past.houseMedianKw!!)))
+            // The heat's own, with the house hidden.
+            val heat = HouseGraph.hourWords(t, past, house().zone, Long.MAX_VALUE, ChartView.ENERGY, setOf(Series.HOUSE, Series.CAR))
+            assertTrue("$language: $heat", heat.contains("10–90") && heat.contains(t.kw(past.heatForecastKw!!)))
+        }
+    }
+
+    @Test fun aMonthsMoneyIsOneLineWithoutAPrefixAndAPartOverFewDaysSaysHowMany() {
+        val month = history("villa_month.json")
+        val en = text("en")
+        // Whole parts (13 of 15 days: the nightly review lags two days): cost 521 kr, without the battery 573 kr, the sun 91 kr.
+        assertEquals("Electricity 521 kr · without battery 573 kr · the sun gave 91 kr", HouseGraph.periodLine(en, Locale.ENGLISH, month))
+        val sv = HouseGraph.periodLine(text("sv"), Locale.forLanguageTag("sv"), month)!!
+        assertEquals("Elkostnad 521 kr · utan batteri 573 kr · solen gav 91 kr", sv)
+        // Fewer days: said over the days they have, and the battery's part is its saving, not "without battery".
+        val review = month.review!!
+        val partial = month.copy(review = review.copy(batteryDays = 10, sunDays = 12))
+        assertEquals("Electricity 521 kr · the battery saved 52 kr (10 d) · the sun gave 91 kr (12 d)", HouseGraph.periodLine(en, Locale.ENGLISH, partial))
+        // A saving that is not positive is left out when partial.
+        assertEquals("Electricity 521 kr · the sun gave 91 kr", HouseGraph.periodLine(en, Locale.ENGLISH, month.copy(review = review.copy(batteryDays = 10, batterySaving = -5.0, sunDays = 13))))
+        // Prices that do not cover the whole period leave out the cost and what depends on it.
+        val unpriced = month.copy(cost = month.cost!!.copy(priced = 100))
+        assertEquals("The sun gave 91 kr", HouseGraph.periodLine(en, Locale.ENGLISH, unpriced))
+        assertNull(HouseGraph.periodLine(en, Locale.ENGLISH, unpriced.copy(review = null)))
+        // A year's review covers 13 of 319 days.
+        assertEquals("Electricity 521 kr · the battery saved 52 kr (13 d) · the sun gave 91 kr (13 d)", HouseGraph.periodLine(en, Locale.ENGLISH, history("villa_year.json")))
+        // A day has no line.
+        assertNull(HouseGraph.periodLine(en, Locale.ENGLISH, history("villa_day.json")))
+    }
+
+    @Test fun theLineWrapsBetweenPartsAndNeverInsideOne() {
+        val wrapped = HouseGraph.periodWrapped(text("en"), Locale.ENGLISH, history("villa_month.json"))!!
+        // Normal spaces only between the parts; inside a part, and before its dot, they do not break.
+        assertEquals(2, wrapped.count { it == ' ' })
+        assertEquals("Electricity\u00A0521\u00A0kr\u00A0· without\u00A0battery\u00A0573\u00A0kr\u00A0· the\u00A0sun\u00A0gave\u00A091\u00A0kr", wrapped)
+    }
+
+    @Test fun theSunOfASiteWithoutABatteryIsItsOwnValueInEveryLanguage() {
+        val month = history("solar_alone_month.json")
+        assertNull(month.review)
+        assertNotNull(month.sun)
+        val line = HouseGraph.periodLine(text("en"), Locale.ENGLISH, month)!!
+        assertTrue(line, line.startsWith("Electricity ") && line.contains("the sun gave 135 kr") && !line.contains("without battery"))
+        for (language in CardStringsXml.LANGUAGES) {
+            assertTrue(language, HouseGraph.periodLine(text(language), Locale.forLanguageTag(language), history("villa_month.json"))!!.contains("521"))
+        }
     }
 
     @Test fun theCarStandsOnTheHousesBarAndTheScaleReachesTheSum() {

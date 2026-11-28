@@ -35,7 +35,9 @@ internal data class HouseHistory(
     /** What SpotNav saved over the period; `null` without any part and from a Home Assistant before it. */
     val saving: Saving? = null,
     /** Before SpotNav controlled the battery: what its own control earned and the plan would have; `null` otherwise. */
-    val ownControl: OwnControl? = null
+    val ownControl: OwnControl? = null,
+    /** The sun's value on a site without a battery (`sun`); `null` on a battery site and from a Home Assistant before it. */
+    val sun: Sun? = null
 ) {
     /** The period holds today: it is still running. */
     val running: Boolean get() = today >= date && today < end
@@ -103,6 +105,9 @@ internal data class HouseHistory(
     )
 
     /** What the battery's own control earned over the period's such days, and what SpotNav's plan would have (`null`: none reviewed). */
+    /** What the sun gave over [days] of the period's [periodDays] days before today ([estimatedDays] of them estimated); minor unit. */
+    data class Sun(val gave: Double, val days: Int, val periodDays: Int, val estimatedDays: Int)
+
     data class OwnControl(val earned: Double, val would: Double?, val days: Int, val wouldDays: Int)
 
     data class ForecastError(val mae: Double, val days: Int)
@@ -233,6 +238,17 @@ internal object HouseHistoryRead {
                         carControlledDays = additive(it, "car_controlled_days", null) { raw -> count(raw, "saving.car_controlled_days") }
                     )
                 }
+            },
+            sun = additive(json, "sun", null) { raw ->
+                // A block that cannot be read is no block: the period's other figures are still shown.
+                runCatching {
+                    objOrNull(raw, "sun")?.let {
+                        HouseHistory.Sun(
+                            gave = number(it.opt("gave"), "sun.gave"), days = count(it.opt("days"), "sun.days"),
+                            periodDays = count(it.opt("period_days"), "sun.period_days"), estimatedDays = count(it.opt("estimated_days"), "sun.estimated_days")
+                        )
+                    }
+                }.getOrNull()
             },
             ownControl = additive(json, "own_control", null) { raw ->
                 objOrNull(raw, "own_control")?.let {

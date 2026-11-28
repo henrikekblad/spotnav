@@ -166,6 +166,8 @@ internal object AreaSelection {
         LOCALE_DEFAULTS[upper]?.let { preferred ->
             areas.firstOrNull { it.id == preferred }?.let { return it.id }
         }
+        // An area on the market itself first: a supplier's own tariff (Tibber, easyEnergy, Zonneplan) needs Home Assistant.
+        areas.firstOrNull { it.covers(upper) && it.entsoe != null }?.let { return it.id }
         areas.firstOrNull { it.covers(upper) }?.let { return it.id }
         areas.firstOrNull { it.id == FALLBACK_ID }?.let { return it.id }
         return areas.first().id

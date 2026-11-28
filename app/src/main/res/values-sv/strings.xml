@@ -2113,4 +2113,32 @@
   <string name="year_review_save">Spara i Bilder</string>
   <string name="year_review_saved">Sparad i Bilder/SpotNav.</string>
   <string name="year_review_save_failed">Bilden gick inte att spara.</string>
+  <string name="card_supplier_sell_fixed" formatted="false">Fast pris för såld el</string>
+  <string name="card_supplier_sell_fixed_help" formatted="false">Ett fast pris för varje såld kWh (en inmatningstariff), som det betalas ut, utan moms. När det är satt ger en såld kWh det i stället för spotpriset och tillägget för såld el.</string>
+  <string name="card_supplier_markup_help" formatted="false">Det din elhandlare lägger på varje köpt kWh, utan moms. Moms läggs på ovanpå, som för de andra avgifterna.</string>
+  <string name="card_supplier_sell_help" formatted="false">Det varje såld kWh ger utöver spotpriset, som det betalas ut, utan moms. Skriv ett avdrag som ett minustal.</string>
+  <string name="card_grid_fee_band" formatted="false">Nätavgiftsband</string>
+  <string name="card_grid_fee_band_line" formatted="false">{days} {hours}, {months}: {fee}</string>
+  <string name="card_grid_fee_band_weekends" formatted="false">Helger</string>
+  <string name="card_grid_fee_band_saturday" formatted="false">Lördagar</string>
+  <string name="card_grid_fee_band_sunday" formatted="false">Söndagar</string>
+  <string name="card_house_legend_forecast_median" formatted="false">Prognos (median)</string>
+  <string name="card_house_legend_forecast_band" formatted="false">Prognos (median, band 10–90 %)</string>
+  <string name="card_house_legend_forecast_heat" formatted="false">Värmeprognos</string>
+  <string name="card_house_legend_forecast_heat_band" formatted="false">Värmeprognos (band 10–90 %)</string>
+  <string name="card_house_readout_heat_both" formatted="false">värme {kw} (prognos {forecast})</string>
+  <string name="card_house_readout_band" formatted="false">band 10–90 % {low}–{high}</string>
+  <string name="card_house_period_line_cost" formatted="false">elkostnad {amount}</string>
+  <string name="card_house_period_line_without" formatted="false">utan batteri {amount}</string>
+  <string name="card_house_period_line_sun" formatted="false">solen gav {amount}</string>
+  <string name="card_house_period_line_open" formatted="false">Öppna detaljerna för {period}</string>
+  <string name="card_battery_need_integration_update" formatted="false">Uppdatera integrationen {integration} till {version} eller senare: tidigare versioner har ett känt problem med styrningen av det här batteriet.</string>
+  <string name="card_battery_need_integration_too_old" formatted="false">Styrningen av det här batteriet väntar på integrationen {integration} {version} eller senare: tidigare versioner bryter inställningarna som SpotNav skriver. SpotNav läser fortfarande batteriet och visar vad det skulle göra.</string>
+  <string name="ha_price_provider_omie">Priser från OMIE (via Home Assistant)</string>
+  <string name="ha_price_provider_energyzero">Priser från EnergyZero (via Home Assistant)</string>
+  <string name="ha_price_provider_easyenergy">Priser från easyEnergy (ditt elpris, skatt och moms ingår)</string>
+  <string name="ha_price_provider_tibber">Priser från Tibber (ditt elpris, så som Tibber anger det)</string>
+  <string name="ha_price_provider_price_sensor">Priser från en sensor som du valt</string>
+  <string name="card_house_period_line_saved" formatted="false">batteriet sparade {amount}</string>
+  <string name="card_house_period_line_days" formatted="false">{part} ({days} d)</string>
 </resources>

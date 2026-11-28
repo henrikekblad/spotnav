@@ -39,7 +39,7 @@ internal class Bar(
  * [hatched] draws its parts as a diagonal pattern with an outline instead of a solid fill: what did not happen (the
  * Intäkt box's "SpotNav skulle ha sparat").
  */
-internal class BarSeries(val key: String, val label: String, val colour: Int, val line: Boolean = false, val hatched: Boolean = false)
+internal class BarSeries(val key: String, val label: String, val colour: Int, val line: Boolean = false, val hatched: Boolean = false, val band: Int? = null)
 
 /** The hatched fill: thin diagonal lines in [colour] over the rectangle, and its outline, drawn inside the rectangle. */
 internal object Hatch {
@@ -332,6 +332,14 @@ internal object LegendRow {
                 if (series.hatched) {
                     Hatch.draw(canvas, RectF(0f, 0f, w.toFloat(), h.toFloat()), series.colour, density, paint)
                 } else if (series.line) {
+                    // With a band: the line across a light tint of the band's colour, as the card's swatch.
+                    series.band?.let { band ->
+                        paint.color = band
+                        paint.alpha = 72
+                        canvas.drawRoundRect(0f, 0f, w.toFloat(), h.toFloat(), 2f * density, 2f * density, paint)
+                        paint.color = series.colour
+                        paint.alpha = 255
+                    }
                     paint.strokeWidth = 2f * density
                     canvas.drawLine(0f, h / 2f, w.toFloat(), h / 2f, paint)
                 } else {

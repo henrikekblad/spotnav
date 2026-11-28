@@ -150,9 +150,9 @@ class AreaCatalogueTest {
     // the bundled list
 
     @Test
-    fun theBundledListHasFiftyFiveAreasAndPortugalOnTheMadridMarketClock() {
+    fun theBundledListHasSixtyAreasAndPortugalOnTheMadridMarketClock() {
         val held = AreaCatalogue.bundledAreas(bundledSnapshot())
-        assertEquals(55, held.size)
+        assertEquals(60, held.size)
         assertTrue(held.any { it.id == "NO4" && it.vatPercent == 0.0 })
         val portugal = held.single { it.id == "PT" }
         assertEquals("Europe/Lisbon", portugal.tz)
@@ -162,10 +162,10 @@ class AreaCatalogueTest {
     @Test
     fun everyBundledAreaButTheGreatBritainRegionsAndPvpcHasAnEntsoeRoute() {
         val areas = AreaCatalogue.bundledAreas(bundledSnapshot())
-        // Great Britain (Octopus Agile) and Spain's PVPC and Zonneplan are not on ENTSO-E: Home Assistant prices them.
+        // Great Britain (Octopus Agile) and Spain's PVPC, Zonneplan, easyEnergy and Tibber are not on ENTSO-E: Home Assistant prices them.
         val unrouted = areas.filter { it.entsoe == null }.map { it.id }
-        assertEquals(16, unrouted.size)
-        assertTrue(unrouted.toString(), unrouted.all { it.startsWith("GB-") || it == "ES-PVPC" || it == "NL-ZONNEPLAN" })
+        assertEquals(21, unrouted.size)
+        assertTrue(unrouted.toString(), unrouted.all { it.startsWith("GB-") || it == "ES-PVPC" || it == "NL-ZONNEPLAN" || it == "NL-EASYENERGY" || it.endsWith("-TIBBER") })
         assertEquals(39, areas.count { it.entsoe != null })
         assertEquals(EntsoeRoute("10Y1001A1001A47J"), areas.single { it.id == "SE4" }.entsoe)
         assertEquals(
@@ -185,7 +185,7 @@ class AreaCatalogueTest {
 
         val areas = AreaCatalogue.bundledAreas(body.toString())
 
-        assertEquals(55, areas.size)
+        assertEquals(60, areas.size)
         assertNull(areas.single { it.id == id }.entsoe)
         assertNull(areas[1].entsoe)
         assertNotNull(areas[2].entsoe)
