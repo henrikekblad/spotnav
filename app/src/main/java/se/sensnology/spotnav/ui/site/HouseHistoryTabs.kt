@@ -110,7 +110,9 @@ internal class HouseHistoryPanel(
     private val locale: Locale,
     private val site: () -> String,
     /** The page's own house (today's), and where to ask for it again. */
-    private val house: () -> House?
+    private val house: () -> House?,
+    /** Opens the details for the period shown (the period is the page's shared choice). */
+    private val openDetails: () -> Unit = {}
 ) : HousePeriodBox {
     private val words get() = text.words
     private val view = if (boxKind == HouseBox.PRICE) ChartView.PRICE else ChartView.ENERGY
@@ -128,6 +130,20 @@ internal class HouseHistoryPanel(
     }
     private val dayChart = HouseDayChart(scope, colours)
     private val bars = StackedBarsView(scope, colours)
+
+    /** A month's or a year's money in one line under the Energy graph; tapping it opens the details for the same period. */
+    private val moneyLine = TextView(scope.context).apply {
+        textSize = 13f
+        setTextColor(scope.muted)
+        maxLines = 1
+        ellipsize = android.text.TextUtils.TruncateAt.END
+        minHeight = scope.dp(36)
+        gravity = android.view.Gravity.CENTER_VERTICAL
+        isClickable = true
+        isFocusable = true
+        visibility = View.GONE
+        setOnClickListener { openDetails() }
+    }
     private var selectedHour: Int? = null
     private var selectedBar: String? = null
 
@@ -145,6 +161,7 @@ internal class HouseHistoryPanel(
         addView(status, wide().apply { topMargin = scope.dp(10) })
         addView(dayChart, wide().apply { topMargin = scope.dp(8) })
         addView(bars, wide().apply { topMargin = scope.dp(8) })
+        addView(moneyLine, wide().apply { topMargin = scope.dp(2) })
     }
 
     init {
@@ -188,7 +205,7 @@ internal class HouseHistoryPanel(
         nothing = false
         val history = (store.history(choice) as? Load.Ready)?.value
         val money = history?.money ?: now.money
-        listOf(sub, status, dayChart, bars).forEach { it.visibility = View.GONE }
+        listOf(sub, status, dayChart, bars, moneyLine).forEach { it.visibility = View.GONE }
         // Prices are hourly: a month or a year has none to show, and the battery's earnings are Intäkt's.
         if (priceTab && choice.period != HistoryPeriod.DAY) {
             nothing = true
@@ -351,6 +368,11 @@ internal class HouseHistoryPanel(
                 )
             )
             bars.visibility = View.VISIBLE
+            HouseGraph.periodLine(text, locale, history)?.let { line ->
+                moneyLine.text = line
+                moneyLine.contentDescription = words.say("house.periodLine.open", "period" to HouseGraph.periodName(locale, history))
+                moneyLine.visibility = View.VISIBLE
+            }
         }
     }
 

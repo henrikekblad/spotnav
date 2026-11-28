@@ -70,7 +70,7 @@ internal class HousePage(
     private val choice: PeriodChoice get() = history.choice
     private val boxes: Map<HouseBox, HousePeriodBox> = HouseBox.entries.associateWith { box ->
         if (box == HouseBox.EARN) HouseEarnPanel(this, history, preferences, colours, text, locale, ::siteKey) { memory.house }
-        else HouseHistoryPanel(this, box, history, preferences, colours, text, locale, ::siteKey) { memory.house }
+        else HouseHistoryPanel(this, box, history, preferences, colours, text, locale, ::siteKey, { memory.house }, { details.open() })
     }
     private var boxesOpen = false
     /** The shared period moved, in the page's picker or the details sheet's: read it for every box and the sheet. */

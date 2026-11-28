@@ -72,6 +72,40 @@ class HouseGraphModelTest {
         }
     }
 
+    @Test fun aMonthsMoneyIsOneLineUnderTheEnergyGraph() {
+        val month = history("villa_month.json")
+        val sv = text("sv")
+        val line = HouseGraph.periodLine(sv, Locale.forLanguageTag("sv"), month)!!
+        assertTrue(line, line.startsWith("November 2026: "))
+        // Cost 521 kr; without the battery 521 + 52 = 573 kr; the sun gave 91 kr.
+        assertTrue(line, line.contains("521 kr") && line.contains("573 kr") && line.contains("91 kr"))
+        assertEquals("November 2026: electricity 521 kr · without battery 573 kr · the sun gave 91 kr",
+            HouseGraph.periodLine(text("en"), Locale.ENGLISH, month))
+        // The review lags two days: 13 of 15 days still counts, 12 does not, and the part is simply left out.
+        val review = month.review!!
+        val lagging = month.copy(review = review.copy(batteryDays = 13, sunDays = 12))
+        val said = HouseGraph.periodLine(text("en"), Locale.ENGLISH, lagging)!!
+        assertTrue(said, said.contains("without battery") && !said.contains("the sun gave"))
+        // Prices that do not cover the whole period leave out the cost and what depends on it.
+        val unpriced = month.copy(cost = month.cost!!.copy(priced = 100))
+        assertEquals("November 2026: the sun gave 91 kr", HouseGraph.periodLine(text("en"), Locale.ENGLISH, unpriced))
+        assertNull(HouseGraph.periodLine(text("en"), Locale.ENGLISH, unpriced.copy(review = null)))
+        // A day has no line.
+        assertNull(HouseGraph.periodLine(text("en"), Locale.ENGLISH, history("villa_day.json")))
+    }
+
+    @Test fun aSiteWithoutABatteryHasTheSunsOwnValueAndAYearIsNamedByItsNumber() {
+        val month = history("solar_alone_month.json")
+        assertNull(month.review)
+        assertNotNull(month.sun)
+        val line = HouseGraph.periodLine(text("en"), Locale.ENGLISH, month)!!
+        assertTrue(line, line.startsWith("November 2026: electricity ") && line.contains("the sun gave 135 kr") && !line.contains("without battery"))
+        assertTrue(HouseGraph.periodLine(text("en"), Locale.ENGLISH, history("villa_year.json"))!!.startsWith("2026: "))
+        for (language in CardStringsXml.LANGUAGES) {
+            assertTrue(language, HouseGraph.periodLine(text(language), Locale.forLanguageTag(language), history("villa_month.json"))!!.contains("521"))
+        }
+    }
+
     @Test fun theCarStandsOnTheHousesBarAndTheScaleReachesTheSum() {
         val hour = house().hours.first { it.houseKw != null }.copy(houseKw = 2.0, carKw = 7.0)
         assertEquals(2.0, HouseGraph.carBase(hour) { true }, 0.0)

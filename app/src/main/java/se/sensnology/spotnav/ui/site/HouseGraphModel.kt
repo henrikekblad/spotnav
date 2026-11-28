@@ -300,6 +300,50 @@ internal object HouseGraph {
         return number == 1 || number == count || (number % every == 0 && count - number >= ceil(every / 2.0).toInt())
     }
 
+    // ------------------------------------------------------------------------------------------ the period's money line
+
+    /** The nightly review may lag: a part covers the period when at most this many of its days before today are missing. */
+    private const val REVIEW_LAG_DAYS = 2
+
+    private fun reviewed(days: Int, periodDays: Int) = days > 0 && days >= periodDays - REVIEW_LAG_DAYS
+
+    /** A month or a year as a line begins it: "November 2026", "2026". */
+    fun periodName(locale: Locale, history: HouseHistory): String = when (history.period) {
+        HouseHistory.HistoryKind.DAY -> history.date.toString()
+        HouseHistory.HistoryKind.MONTH -> DateTimeFormatter.ofPattern("LLLL yyyy", locale).format(history.date).let { it.replaceFirstChar { c -> c.titlecase(locale) } }
+        HouseHistory.HistoryKind.YEAR -> history.date.year.toString()
+    }
+
+    /**
+     * The money of a month or a year in one line under the Energy graph (the card's `periodMoneyLine`): "November 2026:
+     * electricity 1 234 kr · without battery 1 500 kr · the sun gave 300 kr". The cost is `cost.net`, and only where
+     * prices cover the whole period; without the battery is the cost plus what the battery saved, and the sun's value
+     * is the nightly reviews' (or, without a battery, `sun`), each only where its days cover the period's days before
+     * today (the last two may be missing: the nightly review lags). A part left out is simply not there; `null` with no
+     * part, and for a day.
+     */
+    fun periodLine(text: SiteText, locale: Locale, history: HouseHistory): String? {
+        if (history.period == HouseHistory.HistoryKind.DAY) return null
+        val words = text.words
+        val parts = mutableListOf<String>()
+        val cost = history.cost
+        val review = history.review
+        if (cost != null && cost.priced > 0 && cost.priced >= cost.periods) {
+            parts += words.say("house.periodLine.cost", "amount" to text.tidy(cost.net, history.money))
+            val saving = review?.batterySaving
+            if (review != null && saving != null && reviewed(review.batteryDays, review.periodDays)) {
+                parts += words.say("house.periodLine.without", "amount" to text.tidy(cost.net + saving, history.money))
+            }
+        }
+        val sun = when {
+            review != null -> review.sunGave?.takeIf { reviewed(review.sunDays, review.periodDays) }
+            else -> history.sun?.takeIf { reviewed(it.days, it.periodDays) }?.gave
+        }
+        if (sun != null && sun > 0) parts += words.say("house.periodLine.sun", "amount" to text.tidy(sun, history.money))
+        if (parts.isEmpty()) return null
+        return words.say("house.periodLine", "period" to periodName(locale, history), "parts" to parts.joinToString(" · "))
+    }
+
     // ------------------------------------------------------------------------------------------ bars
 
     /** Which parts the energy chart of a period has: the heat, the car and the sun where any bucket has them. */
