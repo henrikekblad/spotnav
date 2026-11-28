@@ -2126,4 +2126,26 @@
   <string name="year_review_save">Save to Pictures</string>
   <string name="year_review_saved">Saved in Pictures/SpotNav.</string>
   <string name="year_review_save_failed">The picture could not be saved.</string>
+  <string name="card_supplier_sell_fixed" formatted="false">Fixed price for sold power</string>
+  <string name="card_supplier_sell_fixed_help" formatted="false">A fixed price for each sold kWh (a feed-in tariff), as it is paid out, without VAT. While it is set, a sold kWh earns it instead of the spot price and the extra for sold power.</string>
+  <string name="card_supplier_markup_help" formatted="false">What your electricity supplier adds to each bought kWh, without VAT. VAT is added on top, as for the other fees.</string>
+  <string name="card_supplier_sell_help" formatted="false">What each sold kWh earns beyond the spot price, as it is paid out, without VAT. Write a deduction as a negative number.</string>
+  <string name="card_grid_fee_band" formatted="false">Grid fee band</string>
+  <string name="card_grid_fee_band_line" formatted="false">{days} {hours}, {months}: {fee}</string>
+  <string name="card_grid_fee_band_weekends" formatted="false">Weekends</string>
+  <string name="card_grid_fee_band_saturday" formatted="false">Saturdays</string>
+  <string name="card_grid_fee_band_sunday" formatted="false">Sundays</string>
+  <string name="card_house_legend_forecast_median" formatted="false">Forecast (median)</string>
+  <string name="card_house_legend_forecast_band" formatted="false">Forecast (median, band 10–90 %)</string>
+  <string name="card_house_legend_forecast_heat" formatted="false">Heat forecast</string>
+  <string name="card_house_legend_forecast_heat_band" formatted="false">Heat forecast (band 10–90 %)</string>
+  <string name="card_house_readout_heat_both" formatted="false">heat {kw} (forecast {forecast})</string>
+  <string name="card_house_readout_band" formatted="false">10–90 % band {low}–{high}</string>
+  <string name="card_house_period_line" formatted="false">{period}: {parts}</string>
+  <string name="card_house_period_line_cost" formatted="false">electricity {amount}</string>
+  <string name="card_house_period_line_without" formatted="false">without battery {amount}</string>
+  <string name="card_house_period_line_sun" formatted="false">the sun gave {amount}</string>
+  <string name="card_house_period_line_open" formatted="false">Open the details for {period}</string>
+  <string name="card_battery_need_integration_update" formatted="false">Update the {integration} integration to {version} or newer: earlier releases have a known problem with this battery\'s control.</string>
+  <string name="card_battery_need_integration_too_old" formatted="false">Control of this battery waits for the {integration} integration {version} or newer: earlier releases break the settings SpotNav writes. SpotNav still reads the battery and shows what it would do.</string>
 </resources>

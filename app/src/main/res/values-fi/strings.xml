@@ -2113,4 +2113,26 @@
   <string name="year_review_save">Tallenna Kuviin</string>
   <string name="year_review_saved">Tallennettu kansioon Kuvat/SpotNav.</string>
   <string name="year_review_save_failed">Kuvaa ei voitu tallentaa.</string>
+  <string name="card_supplier_sell_fixed" formatted="false">Myydyn sähkön kiinteä hinta</string>
+  <string name="card_supplier_sell_fixed_help" formatted="false">Kiinteä hinta jokaiselle myydylle kWh:lle (syöttötariffi), sellaisena kuin se maksetaan, ilman arvonlisäveroa. Kun se on asetettu, myyty kWh tuottaa sen spot-hinnan ja myydyn sähkön lisän sijaan.</string>
+  <string name="card_supplier_markup_help" formatted="false">Mitä sähkönmyyjäsi lisää jokaiseen ostettuun kWh:hon, ilman arvonlisäveroa. Arvonlisävero lisätään päälle, kuten muihinkin maksuihin.</string>
+  <string name="card_supplier_sell_help" formatted="false">Mitä jokainen myyty kWh tuottaa spot-hinnan lisäksi, sellaisena kuin se maksetaan, ilman arvonlisäveroa. Kirjoita vähennys negatiivisena lukuna.</string>
+  <string name="card_grid_fee_band" formatted="false">Siirtomaksun aikajakso</string>
+  <string name="card_grid_fee_band_line" formatted="false">{days} {hours}, {months}: {fee}</string>
+  <string name="card_grid_fee_band_weekends" formatted="false">Viikonloput</string>
+  <string name="card_grid_fee_band_saturday" formatted="false">Lauantait</string>
+  <string name="card_grid_fee_band_sunday" formatted="false">Sunnuntait</string>
+  <string name="card_house_legend_forecast_median" formatted="false">Ennuste (mediaani)</string>
+  <string name="card_house_legend_forecast_band" formatted="false">Ennuste (mediaani, vaihteluväli 10–90 %)</string>
+  <string name="card_house_legend_forecast_heat" formatted="false">Lämpöennuste</string>
+  <string name="card_house_legend_forecast_heat_band" formatted="false">Lämpöennuste (vaihteluväli 10–90 %)</string>
+  <string name="card_house_readout_heat_both" formatted="false">lämpö {kw} (ennuste {forecast})</string>
+  <string name="card_house_readout_band" formatted="false">vaihteluväli 10–90 % {low}–{high}</string>
+  <string name="card_house_period_line" formatted="false">{period}: {parts}</string>
+  <string name="card_house_period_line_cost" formatted="false">sähkö {amount}</string>
+  <string name="card_house_period_line_without" formatted="false">ilman akkua {amount}</string>
+  <string name="card_house_period_line_sun" formatted="false">aurinko tuotti {amount}</string>
+  <string name="card_house_period_line_open" formatted="false">Avaa tiedot: {period}</string>
+  <string name="card_battery_need_integration_update" formatted="false">Päivitä integraatio {integration} versioon {version} tai uudempaan: aiemmissa versioissa on tunnettu ongelma tämän akun ohjauksessa.</string>
+  <string name="card_battery_need_integration_too_old" formatted="false">Tämän akun ohjaus odottaa integraation {integration} versiota {version} tai uudempaa: aiemmat versiot rikkovat asetukset, joita SpotNav kirjoittaa. SpotNav lukee akkua edelleen ja näyttää, mitä se tekisi.</string>
 </resources>
