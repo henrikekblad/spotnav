@@ -34,7 +34,9 @@ internal data class BatteryStatus(
     /** Set when SpotNav may only read the battery (`remote_homeassistant`: mirrored from another Home Assistant). */
     val batteryReadOnly: String? = null,
     /** The tester stage for a battery brand whose control is still being tested (`status.tester`); `null` otherwise. */
-    val tester: Tester? = null
+    val tester: Tester? = null,
+    /** What the person can do for the control to work or start (`status.needs`, stable codes such as `integration_update:solax_modbus:2026.11.04`); empty from a Home Assistant without it. */
+    val needs: List<String> = emptyList()
 ) {
     /** [stage] `none`, `asked`, `tested`, `control_code` or a newer word; [brand] the recipe's brand id (`solis`). */
     data class Tester(val stage: String, val brand: String, val testPassed: Boolean)
@@ -168,6 +170,7 @@ internal object BatteryControlRead {
                     )
                 }
             },
+            needs = additive(status, "needs", emptyList()) { raw -> list(raw, "needs").map { text(it, "needs") } },
             enableFacts = additive(status, "enable_facts", null) { raw ->
                 objOrNull(raw, "enable_facts")?.let {
                     BatteryStatus.EnableFacts(

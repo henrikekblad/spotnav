@@ -210,6 +210,7 @@ internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLay
         text.readOnlyLine(status)?.let { card.body.addView(muted(it, top = 2, bottom = 4)) }
         text.factsLine(status)?.let { card.body.addView(muted("$it ${t(R.string.site_admin_in_home_assistant)}", top = 2, bottom = 4)) }
         text.preheatLine(status)?.let { card.body.addView(muted(it, top = 2, bottom = 4)) }
+        text.integrationLines(status).forEach { card.body.addView(muted(it, top = 2, bottom = 4)) }
         notice?.let { card.body.addView(muted(it, top = 4)) }
     }
 

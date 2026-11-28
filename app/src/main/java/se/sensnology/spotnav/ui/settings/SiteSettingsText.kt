@@ -106,6 +106,21 @@ internal class SiteSettingsText(private val words: CardWords, private val locale
         return words.say("battery.enableFacts.$which", "integration" to found.integration)
     }
 
+    /**
+     * The lines for the battery's integration being old (the card's `batteryNeed`): `integration_update:<domain>:<release>`
+     * asks for an update (a known problem, control goes on), `integration_too_old:<domain>:<release>` says control only
+     * watches until it is updated. One line per code; nothing for the other codes, which Home Assistant's own pages word.
+     */
+    fun integrationLines(status: BatteryStatus): List<String> = status.needs.mapNotNull { need ->
+        val parts = need.split(':')
+        val key = when (parts[0]) {
+            "integration_update" -> "battery.need.integrationUpdate"
+            "integration_too_old" -> "battery.need.integrationTooOld"
+            else -> return@mapNotNull null
+        }
+        words.say(key, "integration" to parts.getOrElse(1) { "" }, "version" to parts.getOrElse(2) { "" })
+    }
+
     /** The minor unit below one major unit ("15 öre"), the major one from there, whole when it is or from 10 up ("1 kr"). */
     fun planMoney(minor: Double, costs: BatteryStatus.PlanCosts): String {
         if (Math.abs(minor) < 100 && minor != 0.0) {
