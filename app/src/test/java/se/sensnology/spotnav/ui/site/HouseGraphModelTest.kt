@@ -162,6 +162,9 @@ class HouseGraphModelTest {
         val price = HouseGraph.hourWords(t, priced, house().zone, Long.MAX_VALUE, ChartView.PRICE, emptySet())
         assertTrue(price, price.contains("150") && price.contains("60"))
         assertFalse(price, price.contains("hus "))
+        // A sell price that is not known (an all-in price) leaves the buy price said.
+        val allIn = HouseGraph.hourWords(text("en"), priced.copy(sell = null), house().zone, Long.MAX_VALUE, ChartView.PRICE, emptySet())
+        assertTrue(allIn, allIn.contains("buy 150") && !allIn.contains("sell "))
     }
 
     @Test fun theBatterysFlowIsSaidAsTheCardSaysIt() {

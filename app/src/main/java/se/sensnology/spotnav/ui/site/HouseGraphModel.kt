@@ -198,13 +198,14 @@ internal object HouseGraph {
         val parts = mutableListOf("${clock(hour.start, zone)}–${clock(hour.start.plusMillis(HOUR_MS), zone)}")
         val (houseKw, measured) = houseShown(hour)
         val visible = { s: String -> s !in hidden }
-        if (view == ChartView.PRICE && hour.buy != null && hour.sell != null) {
-            val buy = text.fixed(hour.buy, 0)
-            val sell = text.fixed(hour.sell, 0)
+        if (view == ChartView.PRICE) {
+            // The sell price may be unknown (an all-in price) where the buy price is not.
+            val buy = hour.buy?.takeIf { visible(Series.BUY) }?.let { text.fixed(it, 0) }
+            val sell = hour.sell?.takeIf { visible(Series.SELL_PRICE) }?.let { text.fixed(it, 0) }
             when {
-                visible(Series.BUY) && visible(Series.SELL_PRICE) -> parts += words.say("house.readout.price", "buy" to buy, "sell" to sell)
-                visible(Series.BUY) -> parts += words.say("house.readout.priceBuy", "buy" to buy)
-                visible(Series.SELL_PRICE) -> parts += words.say("house.readout.priceSell", "sell" to sell)
+                buy != null && sell != null -> parts += words.say("house.readout.price", "buy" to buy, "sell" to sell)
+                buy != null -> parts += words.say("house.readout.priceBuy", "buy" to buy)
+                sell != null -> parts += words.say("house.readout.priceSell", "sell" to sell)
             }
         }
         // The forecast drawn: the house's median, or the heat's own with the house hidden, and its band where learnt.

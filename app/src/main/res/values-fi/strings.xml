@@ -680,6 +680,8 @@
   <string name="ha_price_notice_zonneplan_not_loaded">Zonneplan on lisätty Home Assistantiin, mutta se ei käynnistynyt.</string>
   <string name="ha_price_notice_zonneplan_no_tariff">Zonneplanin vartin sähkötariffin anturi ei ole käytössä, joten alueella %1$s ei ole hintoja. Ota se käyttöön Zonneplan-integraation entiteeteistä.</string>
   <string name="ha_price_notice_zonneplan_area">Zonneplan on otettu käyttöön Home Assistantissa. Valitse alue Netherlands – Zonneplan, niin suunnittelu käyttää Zonneplan-tariffiasi energiaveroineen ja arvonlisäveroineen.</string>
+  <string name="ha_price_notice_add_supplier">Alueen %1$s hinnat tulevat Home Assistantin integraatiosta %2$s. Lisää integraatio Home Assistantiin.</string>
+  <string name="ha_price_notice_supplier_not_ready">%1$s on lisätty Home Assistantiin, mutta SpotNav ei saa siltä hintoja. Avaa integraatio ja tarkista, että se toimii ja että sen sensorit ovat käytössä.</string>
   <string name="ha_price_notice_source_missing">Alueelle %1$s ei ole hintojen lähdettä. Valitse toinen alue.</string>
   <string name="ha_price_notice_add_entsoe_key">Alueen %1$s hinnat tulevat ENTSO-E:ltä omalla maksuttomalla avaimellasi. Lisää se Home Assistantiin.</string>
   <string name="ha_price_notice_entsoe_key_rejected">ENTSO-E ei hyväksynyt tallennettua avainta. Anna uusi Home Assistantissa.</string>
@@ -1487,6 +1489,7 @@
   <string name="card_house_note_controlling" formatted="false">SpotNav ohjaa akkua suunnitelman mukaan.</string>
   <string name="card_house_note_assumed" formatted="false">Oletettu toistaiseksi: {list}.</string>
   <string name="card_house_note_counts_battery" formatted="false">Talon kuorma mitataan verkkona miinus laturit, joten kun akku kattaa talon, kuorma näyttää pienemmältä.</string>
+  <string name="card_house_note_sell_unknown" formatted="false">Hinta ei kerro, mitä myydystä kWh:sta saa, joten akku ei koskaan myy verkkoon ja myyty sähkö lasketaan arvoon 0. Voit muuttaa tämän asettamalla hinta-asetuksissa kohdan ”{field}”.</string>
   <string name="card_house_estimate_min_soc_assumed" formatted="false">akun alin taso</string>
   <string name="card_house_estimate_round_trip_assumed" formatted="false">akun hyötysuhde</string>
   <string name="card_house_estimate_solar_in_house_history" formatted="false">aurinko talon historiassa</string>

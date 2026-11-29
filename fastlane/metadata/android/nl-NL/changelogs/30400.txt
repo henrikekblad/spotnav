@@ -1,0 +1,7 @@
+Nieuw in 3.4:
+- Energiegrafiek: een vloeiendere prognose met de gebruikelijke marge, en de geplande laadbeurt van de auto
+- Wat een maand of jaar kostte
+- Ondersteuning in Instellingen: documentatie en een probleem melden
+- Wat de thuisbatterij nog nodig heeft voordat SpotNav haar kan regelen
+- Het Nu-vak heeft dezelfde diepte als de kaart
+- De nieuwe prognose en geplande laadbeurt vereisen SpotNav voor Home Assistant 3.0.0b10

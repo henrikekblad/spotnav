@@ -38,7 +38,7 @@ class HaPriceProviderTextTest {
         val codes = listOf(
             "add_nordpool", "nordpool_not_loaded", "nordpool_custom", "add_entsoe_key", "entsoe_key_rejected", "add_pvpc", "pvpc_not_loaded",
             "add_octopus", "octopus_not_loaded", "octopus_no_agile", "octopus_region_mismatch", "add_zonneplan",
-            "zonneplan_not_loaded", "zonneplan_no_tariff", "zonneplan_area", "source_missing"
+            "zonneplan_not_loaded", "zonneplan_no_tariff", "zonneplan_area", "add_supplier", "supplier_not_ready", "source_missing"
         )
         val texts = codes.map { code ->
             val sentence = HaPriceProviderText.notice(provider("relay", code), "SE4")
@@ -49,6 +49,16 @@ class HaPriceProviderTextTest {
         assertEquals(
             HaPriceProviderText.Sentence(R.string.ha_price_notice_add_nordpool, listOf("SE4 – Malmö")),
             HaPriceProviderText.notice(provider("relay", "add_nordpool"), "SE4 – Malmö")
+        )
+        // A supplier's own tariff area names the integration its prices come from.
+        val tibber = mapOf("integration" to "Tibber", "domain" to "tibber")
+        assertEquals(
+            HaPriceProviderText.Sentence(R.string.ha_price_notice_add_supplier, listOf("Sweden – Tibber", "Tibber")),
+            HaPriceProviderText.notice(provider(null, "add_supplier", tibber), "Sweden – Tibber")
+        )
+        assertEquals(
+            HaPriceProviderText.Sentence(R.string.ha_price_notice_supplier_not_ready, listOf("Tibber")),
+            HaPriceProviderText.notice(provider(null, "supplier_not_ready", tibber), "Sweden – Tibber")
         )
         assertEquals(
             HaPriceProviderText.Sentence(R.string.ha_price_notice_octopus_region_mismatch, listOf("GB-C", "GB-A")),
@@ -77,7 +87,8 @@ class HaPriceProviderTextTest {
         "ha_price_notice_pvpc_not_loaded", "ha_price_notice_add_octopus", "ha_price_notice_octopus_not_loaded",
         "ha_price_notice_octopus_no_agile", "ha_price_notice_octopus_region_mismatch", "ha_price_notice_source_missing",
         "ha_price_provider_zonneplan", "ha_price_notice_add_zonneplan", "ha_price_notice_zonneplan_not_loaded",
-        "ha_price_notice_zonneplan_no_tariff", "ha_price_notice_zonneplan_area", "ha_price_open_home_assistant"
+        "ha_price_notice_zonneplan_no_tariff", "ha_price_notice_zonneplan_area", "ha_price_open_home_assistant",
+        "ha_price_notice_add_supplier", "ha_price_notice_supplier_not_ready"
     )
 
     private val PLACEHOLDER = Regex("%[0-9][$]s")

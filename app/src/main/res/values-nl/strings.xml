@@ -680,6 +680,8 @@
   <string name="ha_price_notice_zonneplan_not_loaded">Zonneplan is toegevoegd in Home Assistant maar is niet gestart.</string>
   <string name="ha_price_notice_zonneplan_no_tariff">De Zonneplan-sensor voor het stroomtarief per kwartier staat niet aan, dus %1$s heeft geen prijzen. Zet hem aan bij de entiteiten van de Zonneplan-integratie.</string>
   <string name="ha_price_notice_zonneplan_area">Zonneplan is ingesteld in Home Assistant. Kies het gebied Netherlands – Zonneplan om te plannen op je Zonneplan-tarief, inclusief energiebelasting en btw.</string>
+  <string name="ha_price_notice_add_supplier">De prijzen voor %1$s komen uit de %2$s-integratie van Home Assistant. Voeg de integratie toe in Home Assistant.</string>
+  <string name="ha_price_notice_supplier_not_ready">%1$s is toegevoegd in Home Assistant, maar SpotNav krijgt er geen prijzen van. Open de integratie en controleer of ze werkt en of haar sensoren aan staan.</string>
   <string name="ha_price_notice_source_missing">Er is geen bron voor prijzen in %1$s. Kies een ander gebied.</string>
   <string name="ha_price_notice_add_entsoe_key">De prijzen voor %1$s komen van ENTSO-E, met je eigen gratis sleutel. Voeg die toe in Home Assistant.</string>
   <string name="ha_price_notice_entsoe_key_rejected">ENTSO-E heeft de opgeslagen sleutel niet geaccepteerd. Vul in Home Assistant een nieuwe in.</string>
@@ -1487,6 +1489,7 @@
   <string name="card_house_note_controlling" formatted="false">SpotNav stuurt de batterij volgens het plan.</string>
   <string name="card_house_note_assumed" formatted="false">Tot nu toe aangenomen: {list}.</string>
   <string name="card_house_note_counts_battery" formatted="false">De last van het huis wordt gemeten als het net min de laders; dekt de batterij het huis, dan lijkt die kleiner.</string>
+  <string name="card_house_note_sell_unknown" formatted="false">De prijs zegt niet wat een verkochte kWh oplevert, dus de batterij verkoopt nooit aan het net en verkochte stroom telt als 0. Vul \"{field}\" in bij de prijsinstellingen om dat te veranderen.</string>
   <string name="card_house_estimate_min_soc_assumed" formatted="false">het laagste niveau van de batterij</string>
   <string name="card_house_estimate_round_trip_assumed" formatted="false">het rendement van de batterij</string>
   <string name="card_house_estimate_solar_in_house_history" formatted="false">de zon in de geschiedenis van het huis</string>

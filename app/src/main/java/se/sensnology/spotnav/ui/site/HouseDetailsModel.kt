@@ -644,6 +644,10 @@ internal object HouseDetails {
             val assumed = sources.batteryEstimates.filter { it in ESTIMATES }.map { words.say("house.estimate.$it") }
             if (assumed.isNotEmpty()) notes += words.say("house.note.assumed", "list" to assumed.joinToString(", "))
         }
+        // The one thing to do about it, said once.
+        if (battery != null && "sell_price_unknown" in sources.batteryEstimates) {
+            notes += words.say("house.note.sellUnknown", "field" to words.say("supplier.sellFixed"))
+        }
         if (sources.countsBattery) notes += words.say("house.note.countsBattery")
         return DetailBlock.Sources(words.say("house.sources.heading"), facts, notes)
     }

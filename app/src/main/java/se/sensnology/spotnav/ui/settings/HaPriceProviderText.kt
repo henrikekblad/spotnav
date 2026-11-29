@@ -37,6 +37,7 @@ internal object HaPriceProviderText {
     fun notice(provider: DashboardPriceProvider?, area: String): Sentence? {
         val notice = provider?.notice ?: return null
         val region = notice.params["region"].orEmpty()
+        val integration = notice.params["integration"].orEmpty()
         return when (notice.code) {
             "add_nordpool" -> Sentence(R.string.ha_price_notice_add_nordpool, listOf(area))
             "nordpool_not_loaded" -> Sentence(R.string.ha_price_notice_nordpool_not_loaded)
@@ -53,6 +54,8 @@ internal object HaPriceProviderText {
             "zonneplan_not_loaded" -> Sentence(R.string.ha_price_notice_zonneplan_not_loaded)
             "zonneplan_no_tariff" -> Sentence(R.string.ha_price_notice_zonneplan_no_tariff, listOf(area))
             "zonneplan_area" -> Sentence(R.string.ha_price_notice_zonneplan_area)
+            "add_supplier" -> Sentence(R.string.ha_price_notice_add_supplier, listOf(area, integration))
+            "supplier_not_ready" -> Sentence(R.string.ha_price_notice_supplier_not_ready, listOf(integration))
             "source_missing" -> Sentence(R.string.ha_price_notice_source_missing, listOf(area))
             else -> null
         }

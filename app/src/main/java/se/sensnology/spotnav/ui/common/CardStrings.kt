@@ -777,6 +777,7 @@ internal object CardStrings {
         "house.note.controlling" to R.string.card_house_note_controlling,
         "house.note.assumed" to R.string.card_house_note_assumed,
         "house.note.countsBattery" to R.string.card_house_note_counts_battery,
+        "house.note.sellUnknown" to R.string.card_house_note_sell_unknown,
         "house.estimate.min_soc_assumed" to R.string.card_house_estimate_min_soc_assumed,
         "house.estimate.round_trip_assumed" to R.string.card_house_estimate_round_trip_assumed,
         "house.estimate.solar_in_house_history" to R.string.card_house_estimate_solar_in_house_history,
