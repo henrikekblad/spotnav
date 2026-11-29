@@ -136,11 +136,13 @@ lay_out_config() {
   rm -rf "$CONFIG/custom_components"
   mkdir -p "$CONFIG/custom_components"
   ln -s "$HA_REPO/custom_components/spotnav" "$CONFIG/custom_components/spotnav"
-  for demo in "$HA_TOOL"/demo_components/*/; do
+  # The fake spa and sauna come in the same way, as in the Home Assistant tool's own run.sh.
+  for demo in "$HA_TOOL"/demo_components/*/ "$HA_REPO"/tools/fake_devices/balboa/ "$HA_REPO"/tools/fake_devices/saunum/; do
     target="$CONFIG/custom_components/$(basename "$demo")"
     cp -r "${demo%/}" "$target"
     mv "$target/manifest.demo.json" "$target/manifest.json"
   done
+  [ -f "$CONFIG/automations.yaml" ] || echo "[]" > "$CONFIG/automations.yaml"
   cat > "$CONFIG/configuration.yaml" <<YAML
 http:
   server_host: 127.0.0.1
@@ -150,6 +152,8 @@ config:
 recorder:
 history:
 energy:
+mobile_app:
+automation: !include automations.yaml
 logger:
   default: warning
   logs:

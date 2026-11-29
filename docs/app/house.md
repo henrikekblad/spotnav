@@ -32,13 +32,14 @@ sun* or *Idle*.
 
 ![The Now box](../images/app-house-now.png)
 
-- **A live schematic** of the sun, the grid, the battery, the house, the car and the heat, with moving dots for the
-  power between them. The figures are read every 10 seconds while the page is in view.
-- **One sentence on the battery**, for example *The battery holds its charge until 17:00, then it covers the house
-  and stores the sun.* In test it reads *Only testing so far · SpotNav would …*.
-- **Today's money**: what the battery earned and what SpotNav saved today. *(own control)* is added when the
-  battery ran under its own control.
-- **Today's figures**: sun today, bought today (and sold), the battery, the car, the heat and the house.
+- **At the top:** how much of the power is your own now, the price now, and one sentence on what the power does.
+- **A live drawing** with the house in the middle and the sun, the grid, the battery and the car around it, those the
+  site has. The ring around the house shows its heat, its pool, spa and sauna, and the rest. A line is wider the more
+  power it carries, and its arrows show which way. They stand still when the phone's animations are off. **≈** marks
+  an estimated figure. The ring around the battery is its charge level.
+- **Beside each part:** what it does now and today's kWh: the sun's, bought and sold, in and out of the battery, and
+  charged to the car. Under the house is its own day, without the car.
+- **The battery's plan** in words. In test it reads *Only testing so far · SpotNav would …*.
 - **Notes** you can act on, for example a figure SpotNav had to assume so far.
 
 If the live figures stop coming (three reads in a row without an answer), they are taken away, so an old power is
@@ -67,8 +68,14 @@ battery and the grid. The note under the diagram says so.
 ## Energy chart
 
 For a day: the house's load per hour (measured before now, lighter for the forecast after), the sun as an area, and
-the heat. The car is hidden at first; tap it in the legend to show it. For a month or a year: a bar per day or per
-month.
+the heat. A line over the bars is the forecast, the median. Once enough hours have been scored, a band around it shows
+where an hour usually lands, from the 10th to the 90th percentile. The car is hidden at first; tap it in the legend to
+show it. Its planned charge is then a lighter bar on the hours ahead, at the same times as in the Plan. The median,
+the band and the planned charge need SpotNav for Home Assistant 3.0.0b10.
+
+For a month or a year: a bar per day or per month. A line under the chart says what the period cost, what it would
+have cost without the battery and what the sun gave, as far as they are known. A part that covers fewer days says how
+many. Tap the line for the details.
 
 Tap or drag on the chart for an hour's figures. Tap a part in the legend to hide or show it. The app remembers
 the choice.
@@ -89,7 +96,9 @@ have saved. That figure is worked out each night, after the day is over.
 ## Price and battery
 
 For a day only: the buy price with every fee and the sell price per hour, and the battery's charge level (dashed
-where it is the plan). It is shown where the site has a battery or prices.
+where it is the plan). It is shown where the site has a battery or prices. Where the price already includes tax or
+fees, the sell price may not be known: only the buy price is shown then, and the battery never sells. Set **Fixed
+price for sold power** under **Settings → Electricity price** to change that.
 
 ## Details
 

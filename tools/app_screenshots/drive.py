@@ -402,7 +402,7 @@ def language_pass(lang: str, docs: bool) -> None:
 
     settings_names = ("store-settings", "app-camera-frame", "app-reference-picture",
                       *(f"app-settings-{n}" for n in ("general", "display", "price", "vehicle", "charger", "site",
-                                                       "battery", "heat", "notifications", "home-assistant")))
+                                                       "battery", "heat", "notifications", "home-assistant", "support")))
     if need(*settings_names):
         step("settings")
         launch(lang)
@@ -455,6 +455,8 @@ def settings_pictures(lang: str, s: dict[str, str], docs: bool) -> None:
             ("app-settings-heat", exact(s["card_heat_settings_title"])),
             ("app-settings-notifications", exact(s["notify_section"])),
             ("app-settings-home-assistant", exact(s["home_assistant"])),
+            # The documentation and reporting an issue (the year with SpotNav only in its season).
+            ("app-settings-support", exact(s["card_settings_section_support"])),
         ]
         for name, title in sections:
             if not wanted(name):
@@ -492,7 +494,7 @@ def open_page(lang: str, title_key: str) -> None:
 
 def period(lang: str, key: str) -> None:
     """The page's period picker: Day, Month or Year (the card string [key])."""
-    tap(exact(strings(lang)[key]), scroll=False)
+    tap(exact(strings(lang)[key]))
     time.sleep(4)
 
 

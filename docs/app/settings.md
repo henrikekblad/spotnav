@@ -95,10 +95,7 @@ sources**.
 
 Shown where Home Assistant offers battery control (SpotNav 3.0 or newer).
 
-- **Battery control** and its state, for example *Off: SpotNav controls nothing yet and only shows what it would
-  do*, *Checking that the battery obeys (about 40 minutes)*, or *On: SpotNav runs the battery.* The switch is shown
-  here but turned on and off in Home Assistant.
-- **Mode**, which you can change here:
+- **Mode**. Tap it to change it; the dialog says what each mode does, the wear the plan counts and Balanced's margin:
   - **Self-consumption**: the battery charges from the sun and covers the house. No trading with the grid.
   - **Balanced**: also charges from the grid when it is cheap, and is used when it is expensive. Sells only surplus,
     and only when it is highly profitable (the house's need comes first).
@@ -106,14 +103,14 @@ Shown where Home Assistant offers battery control (SpotNav 3.0 or newer).
 
   While SpotNav does not control the battery, the mode only chooses which row is marked in the comparison on the
   house page.
-- **The grid-charge cap**, for example *At most 6 kW from the grid, so the fuse holds even if Home Assistant stops
-  (learned per phase)*. While the house's peaks are being learned, the battery does not charge from the grid.
 - **What is left before control**: the card's lines, in its words. First what nobody can act on (SpotNav cannot run
   this brand, the battery is read through another Home Assistant, something else runs it), then *N things left before
   SpotNav can control the battery* as a numbered list: disabled settings to turn on, the AI-mode takeover to accept,
   the hardware test, the control code, an integration to update. The hardware test, the control
   code and the tester sign-up are done in Home Assistant, and so is accepting the takeover, by an administrator: the
   app only tells what is needed. A need the app does not know is left out.
+
+Battery control is turned on and off in Home Assistant, by an administrator.
 
 ## Heating
 
@@ -147,6 +144,8 @@ the phone. With more than one home, each is listed with its chargers, and **Show
 [Getting started](getting-started.md).
 
 ## Support
+
+![The Support card](../images/app-settings-support.png)
 
 - **The year with SpotNav**: opens your year's story, while Home Assistant offers it.
 - **Documentation**: these pages, in the browser.
