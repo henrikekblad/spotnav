@@ -1223,7 +1223,7 @@
   <string name="card_house_legend" formatted="false">Diagrammets förklaring</string>
   <string name="card_house_legend_house" formatted="false">Huset</string>
   <string name="card_house_legend_heat" formatted="false">Värme</string>
-  <string name="card_house_legend_forecast" formatted="false">Prognos</string>
+  <string name="card_house_legend_forecast" formatted="false">Husets prognos</string>
   <string name="card_house_legend_sun" formatted="false">Sol</string>
   <string name="card_house_legend_sun_day" formatted="false">Sol · prickat = prognostjänsten</string>
   <string name="card_house_legend_battery" formatted="false">Batterinivå · streckat = plan</string>
@@ -1232,6 +1232,7 @@
   <string name="card_house_legend_car" formatted="false">Bil</string>
   <string name="card_house_chart_label" formatted="false">Huset, solen och batteriet: 12 timmar bakåt, 24 framåt</string>
   <string name="card_house_chart_description" formatted="false">Staplar: husets last per timme, uppmätt före nu och prognos efter (ljusare). Yta: solen. Kort linje över en passerad stapel: vad prognosen var för timmen.</string>
+  <string name="card_house_chart_description_car_planned" formatted="false">När bilen visas staplas dess planerade laddning i en ljusare nyans på timmarna framåt; prognoslinjen är huset utan bilen.</string>
   <string name="card_house_chart_price_label" formatted="false">Priser och batteriet: 12 timmar bakåt, 24 framåt</string>
   <string name="card_house_chart_price_description" formatted="false">Linjer: köppriset med alla avgifter och säljpriset per timme. Lila linje: batteriets laddnivå på högra axeln, streckad där den är planerad. Toner: planen laddar från nätet eller säljer till det.</string>
   <string name="card_house_hint" formatted="false">Tryck i diagrammet för en timmes siffror.</string>
@@ -1250,6 +1251,7 @@
   <string name="card_house_readout_action_hold" formatted="false">håller laddningen</string>
   <string name="card_house_readout_price" formatted="false">köp {buy} · sälj {sell}</string>
   <string name="card_house_readout_car" formatted="false">bil {kw}</string>
+  <string name="card_house_readout_car_planned" formatted="false">bil, planerat: {kw}</string>
   <string name="card_house_readout_price_buy" formatted="false">köp {buy}</string>
   <string name="card_house_readout_price_sell" formatted="false">sälj {sell}</string>
   <string name="card_house_now" formatted="false">Nu</string>
@@ -2122,8 +2124,8 @@
   <string name="card_grid_fee_band_weekends" formatted="false">Helger</string>
   <string name="card_grid_fee_band_saturday" formatted="false">Lördagar</string>
   <string name="card_grid_fee_band_sunday" formatted="false">Söndagar</string>
-  <string name="card_house_legend_forecast_median" formatted="false">Prognos (median)</string>
-  <string name="card_house_legend_forecast_band" formatted="false">Prognos (median, band 10–90 %)</string>
+  <string name="card_house_legend_forecast_median" formatted="false">Husets prognos (median)</string>
+  <string name="card_house_legend_forecast_band" formatted="false">Husets prognos (median, band 10–90 %)</string>
   <string name="card_house_legend_forecast_heat" formatted="false">Värmeprognos</string>
   <string name="card_house_legend_forecast_heat_band" formatted="false">Värmeprognos (band 10–90 %)</string>
   <string name="card_house_readout_heat_both" formatted="false">värme {kw} (prognos {forecast})</string>

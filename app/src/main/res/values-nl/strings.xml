@@ -1223,7 +1223,7 @@
   <string name="card_house_legend" formatted="false">Legenda</string>
   <string name="card_house_legend_house" formatted="false">Huis</string>
   <string name="card_house_legend_heat" formatted="false">Warmte</string>
-  <string name="card_house_legend_forecast" formatted="false">Prognose</string>
+  <string name="card_house_legend_forecast" formatted="false">Prognose huis</string>
   <string name="card_house_legend_sun" formatted="false">Zon</string>
   <string name="card_house_legend_sun_day" formatted="false">Zon · stippen = voorspellingsdienst</string>
   <string name="card_house_legend_battery" formatted="false">Batterijniveau · gestippeld = plan</string>
@@ -1232,6 +1232,7 @@
   <string name="card_house_legend_car" formatted="false">Auto</string>
   <string name="card_house_chart_label" formatted="false">Huis, zon en batterij: 12 uur terug, 24 vooruit</string>
   <string name="card_house_chart_description" formatted="false">Staven: het verbruik van het huis per uur, gemeten tot nu en daarna voorspeld (lichter). Vlak: de zon. Kort streepje boven een eerdere staaf: wat er voor dat uur voorspeld was.</string>
+  <string name="card_house_chart_description_car_planned" formatted="false">Als de auto getoond wordt, staat de geplande lading in een lichtere tint op de komende uren; de prognoselijn is het huis zonder auto.</string>
   <string name="card_house_chart_price_label" formatted="false">Prijzen en batterij: 12 uur terug, 24 vooruit</string>
   <string name="card_house_chart_price_description" formatted="false">Lijnen: de inkoopprijs met alle heffingen en de verkoopprijs per uur. Paarse lijn: het laadniveau van de batterij op de rechteras, gestippeld waar gepland. Tinten: het plan laadt uit het net of verkoopt eraan.</string>
   <string name="card_house_hint" formatted="false">Tik in de grafiek voor de cijfers van een uur.</string>
@@ -1250,6 +1251,7 @@
   <string name="card_house_readout_action_hold" formatted="false">houdt de lading vast</string>
   <string name="card_house_readout_price" formatted="false">inkoop {buy} · verkoop {sell}</string>
   <string name="card_house_readout_car" formatted="false">auto {kw}</string>
+  <string name="card_house_readout_car_planned" formatted="false">auto, gepland: {kw}</string>
   <string name="card_house_readout_price_buy" formatted="false">inkoop {buy}</string>
   <string name="card_house_readout_price_sell" formatted="false">verkoop {sell}</string>
   <string name="card_house_now" formatted="false">Nu</string>
@@ -2122,8 +2124,8 @@
   <string name="card_grid_fee_band_weekends" formatted="false">Weekenden</string>
   <string name="card_grid_fee_band_saturday" formatted="false">Zaterdagen</string>
   <string name="card_grid_fee_band_sunday" formatted="false">Zondagen</string>
-  <string name="card_house_legend_forecast_median" formatted="false">Prognose (mediaan)</string>
-  <string name="card_house_legend_forecast_band" formatted="false">Prognose (mediaan, band 10–90 %)</string>
+  <string name="card_house_legend_forecast_median" formatted="false">Prognose huis (mediaan)</string>
+  <string name="card_house_legend_forecast_band" formatted="false">Prognose huis (mediaan, band 10–90 %)</string>
   <string name="card_house_legend_forecast_heat" formatted="false">Warmteprognose</string>
   <string name="card_house_legend_forecast_heat_band" formatted="false">Warmteprognose (band 10–90 %)</string>
   <string name="card_house_readout_heat_both" formatted="false">warmte {kw} (prognose {forecast})</string>

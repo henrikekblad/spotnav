@@ -281,7 +281,8 @@ internal class HouseHistoryPanel(
                 view = view,
                 hidden = hiddenSet,
                 series = series,
-                label = words.say(if (priceTab) "house.chart.priceLabel" else "house.chart.label"),
+                label = if (priceTab) words.say("house.chart.priceLabel") else words.say("house.chart.label") +
+                    if (Series.CAR !in hiddenSet && hours.any { HouseGraph.carPlanned(it) > 0 }) ". ${words.say("house.chart.descriptionCarPlanned")}" else "",
                 nowWord = words.say("house.now"),
                 kw = { text.fixed(it, 1) },
                 price = { text.fixed(it, 0) },
@@ -313,7 +314,7 @@ internal class HouseHistoryPanel(
         // The area is the measured sun, then SpotNav's corrected forecast; the dotted line ahead is the service's own.
         val sunKey = if (hours.any { it.sunForecastKwh != null }) "house.legend.sunDay" else "house.legend.sun"
         if (shown.sun != null) add(BarSeries(Series.SUN, words.say(sunKey), colours.of(Tone.SUN)))
-        if (hours.any { (it.carKw ?: 0.0) > 0 }) add(BarSeries(Series.CAR, words.say("house.legend.car"), colours.of(Tone.CAR)))
+        if (hours.any { (it.carKw ?: 0.0) > 0 || HouseGraph.carPlanned(it) > 0 }) add(BarSeries(Series.CAR, words.say("house.legend.car"), colours.of(Tone.CAR)))
     }
 
     /**

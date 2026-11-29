@@ -90,6 +90,9 @@ internal object HouseGraph {
         return if (heat != null && heat > 0) heat else 0.0
     }
 
+    /** The planned charge in an hour (kW): 0 where none is planned or known. */
+    fun carPlanned(hour: House.Hour): Double = max(0.0, hour.carPlannedKw ?: 0.0)
+
     /** The tallest kW the energy view must reach with [hidden] parts left out (the scale follows what is shown). */
     fun energyTop(hours: List<House.Hour>, nowMs: Long, hidden: Set<String>): Double {
         val shown = { s: String -> s !in hidden }
@@ -108,7 +111,8 @@ internal object HouseGraph {
                 h.sunForecastKwh?.let { top = max(top, it) }
             }
             if (shown(Series.HEAT)) heatShown(h)?.let { top = max(top, it) }
-            if (shown(Series.CAR) && h.carKw != null) top = max(top, carBase(h, shown) + h.carKw)
+            // The planned charge stands on the measured part, which stands on the hour's bar.
+            if (shown(Series.CAR) && (h.carKw != null || carPlanned(h) > 0)) top = max(top, carBase(h, shown) + (h.carKw ?: 0.0) + carPlanned(h))
         }
         return top
     }
@@ -233,6 +237,9 @@ internal object HouseGraph {
         }
         if (view == ChartView.ENERGY && hour.carKw != null && hour.carKw > 0 && visible(Series.CAR)) {
             parts += words.say("house.readout.car", "kw" to text.kw(hour.carKw))
+        }
+        if (view == ChartView.ENERGY && carPlanned(hour) > 0 && visible(Series.CAR)) {
+            parts += words.say("house.readout.carPlanned", "kw" to text.kw(carPlanned(hour)))
         }
         val sun = sunShown(hour, nowMs)
         val past = hour.start.toEpochMilli() + HOUR_MS <= nowMs

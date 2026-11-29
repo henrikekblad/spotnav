@@ -340,11 +340,22 @@ internal class HouseDayChartView(
                     }
                     fill.alpha = 255
                 }
+                var carTop = HouseGraph.carBase(h, on)
                 if (carOn && h.carKw != null && h.carKw > 0) {
-                    val under = HouseGraph.carBase(h, on)
+                    val under = carTop
+                    carTop = under + h.carKw
                     fill.color = colours.of(Tone.CAR)
                     fill.alpha = 230
-                    rect.set(bx0, y(under + h.carKw), bx1, y(under))
+                    rect.set(bx0, y(carTop), bx1, y(under))
+                    canvas.drawRect(rect, fill)
+                    fill.alpha = 255
+                }
+                // The planned charge, lighter as the forecast bars are, on what stands under it.
+                val planned = HouseGraph.carPlanned(h)
+                if (carOn && planned > 0) {
+                    fill.color = colours.of(Tone.CAR)
+                    fill.alpha = 128
+                    rect.set(bx0, y(carTop + planned), bx1, y(carTop))
                     canvas.drawRect(rect, fill)
                     fill.alpha = 255
                 }

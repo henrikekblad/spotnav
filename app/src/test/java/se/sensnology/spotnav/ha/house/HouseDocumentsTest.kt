@@ -22,6 +22,16 @@ class HouseDocumentsTest {
 
     private fun house(name: String): House = (HouseRead.decode(HaFixtures.json("house/$name")) as SiteRead.Read).value
 
+    @Test fun theCarsPlannedChargeIsReadAndMayBeMissing() {
+        val json = HaFixtures.json("house/villa_battery_sun.json")
+        val hours = house("villa_battery_sun.json").hours
+        assertTrue(hours.any { it.carPlannedKw == 7.4 } && hours.any { it.carPlannedKw == 0.0 } && hours.any { it.carPlannedKw == null })
+        val raw = json.getJSONArray("hours")
+        for (i in 0 until raw.length()) raw.getJSONObject(i).remove("car_planned_kw")
+        val earlier = (HouseRead.decode(json) as SiteRead.Read).value
+        assertTrue(earlier.hours.all { it.carPlannedKw == null })
+    }
+
     @Test fun everyLiveFixtureIsListedAndDecodes() {
         // name -> grid kW, house kW, what the site has (sun, battery, car, heat), whether a car is plugged in
         val expected = mapOf(
@@ -194,7 +204,10 @@ class HouseDocumentsTest {
         assertEquals(setOf("version", "action", "api_version"), live.keys().asSequence().toSet())
         assertEquals("get_house_now", live.getString("action"))
         assertEquals(1, live.getInt("api_version"))
-        assertEquals(setOf("version", "action", "api_version"), HouseRead.payload().keys().asSequence().toSet())
+        assertEquals(setOf("version", "action", "api_version", "reads"), HouseRead.payload().keys().asSequence().toSet())
+        // Home Assistant leaves the cars' planned charge out of the hours for an app that does not ask.
+        val reads = HouseRead.payload().getJSONArray("reads")
+        assertTrue((0 until reads.length()).any { reads.getString(it) == "car_planned" })
         val past = HouseRead.payload(LocalDate.parse("2026-11-12"))
         assertEquals("get_house", past.getString("action"))
         assertEquals("2026-11-12", past.getString("date"))
