@@ -688,6 +688,8 @@
   <string name="ha_price_notice_zonneplan_not_loaded">Zonneplan est ajouté dans Home Assistant mais n\'a pas démarré.</string>
   <string name="ha_price_notice_zonneplan_no_tariff">Le capteur Zonneplan du tarif d\'électricité au quart d\'heure n\'est pas activé, donc %1$s n\'a pas de prix. Activez-le parmi les entités de l\'intégration Zonneplan.</string>
   <string name="ha_price_notice_zonneplan_area">Zonneplan est configuré dans Home Assistant. Pour planifier sur votre tarif Zonneplan, taxe sur l\'énergie et TVA comprises, choisissez la zone Netherlands – Zonneplan.</string>
+  <string name="ha_price_notice_add_supplier">Les prix pour %1$s viennent de l\'intégration %2$s de Home Assistant. Ajoutez l\'intégration dans Home Assistant.</string>
+  <string name="ha_price_notice_supplier_not_ready">%1$s est ajouté dans Home Assistant, mais SpotNav n\'en reçoit aucun prix. Ouvrez l\'intégration et vérifiez qu\'elle fonctionne et que ses capteurs sont activés.</string>
   <string name="ha_price_notice_source_missing">Il n\'y a pas de source de prix pour %1$s. Choisissez une autre zone.</string>
   <string name="ha_price_notice_add_entsoe_key">Les prix de %1$s viennent d\'ENTSO-E, avec votre propre clé gratuite. Ajoutez-la dans Home Assistant.</string>
   <string name="ha_price_notice_entsoe_key_rejected">ENTSO-E n\'a pas accepté la clé enregistrée. Saisissez-en une nouvelle dans Home Assistant.</string>
@@ -1495,6 +1497,7 @@
   <string name="card_house_note_controlling" formatted="false">SpotNav pilote la batterie selon le plan.</string>
   <string name="card_house_note_assumed" formatted="false">Supposé pour l\'instant : {list}.</string>
   <string name="card_house_note_counts_battery" formatted="false">La charge de la maison est mesurée comme le réseau moins les bornes : quand la batterie couvre la maison, elle paraît plus faible.</string>
+  <string name="card_house_note_sell_unknown" formatted="false">Le prix ne dit pas ce que rapporte un kWh vendu : la batterie ne vend donc jamais au réseau et l\'électricité vendue compte pour 0. Pour changer cela, indiquez « {field} » dans les réglages du prix.</string>
   <string name="card_house_estimate_min_soc_assumed" formatted="false">le niveau minimal de la batterie</string>
   <string name="card_house_estimate_round_trip_assumed" formatted="false">le rendement de la batterie</string>
   <string name="card_house_estimate_solar_in_house_history" formatted="false">le soleil dans l\'historique de la maison</string>

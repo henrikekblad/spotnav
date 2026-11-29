@@ -680,6 +680,8 @@
   <string name="ha_price_notice_zonneplan_not_loaded">Zonneplan ist in Home Assistant hinzugefügt, wurde aber nicht gestartet.</string>
   <string name="ha_price_notice_zonneplan_no_tariff">Der Zonneplan-Sensor für den Viertelstunden-Stromtarif ist nicht aktiviert, daher hat %1$s keine Preise. Aktiviere ihn unter den Entitäten der Zonneplan-Integration.</string>
   <string name="ha_price_notice_zonneplan_area">Zonneplan ist in Home Assistant eingerichtet. Wähle die Preiszone Netherlands – Zonneplan, um mit deinem Zonneplan-Tarif zu planen, Energiesteuer und MwSt. inklusive.</string>
+  <string name="ha_price_notice_add_supplier">Die Preise für %1$s kommen aus der Integration %2$s von Home Assistant. Füge die Integration in Home Assistant hinzu.</string>
+  <string name="ha_price_notice_supplier_not_ready">%1$s ist in Home Assistant hinzugefügt, aber SpotNav bekommt von dort keine Preise. Öffne die Integration und prüfe, ob sie funktioniert und ihre Sensoren aktiviert sind.</string>
   <string name="ha_price_notice_source_missing">Für %1$s gibt es keine Preisquelle. Wähle eine andere Preiszone.</string>
   <string name="ha_price_notice_add_entsoe_key">Die Preise für %1$s kommen von ENTSO-E, mit deinem eigenen kostenlosen Schlüssel. Füge ihn in Home Assistant hinzu.</string>
   <string name="ha_price_notice_entsoe_key_rejected">ENTSO-E hat den gespeicherten Schlüssel nicht akzeptiert. Gib in Home Assistant einen neuen ein.</string>
@@ -1487,6 +1489,7 @@
   <string name="card_house_note_controlling" formatted="false">SpotNav steuert die Batterie nach dem Plan.</string>
   <string name="card_house_note_assumed" formatted="false">Bisher angenommen: {list}.</string>
   <string name="card_house_note_counts_battery" formatted="false">Die Last des Hauses wird als Netz minus Ladegeräte gemessen; deckt die Batterie das Haus, wirkt sie kleiner.</string>
+  <string name="card_house_note_sell_unknown" formatted="false">Der Preis sagt nicht, was eine verkaufte kWh einbringt. Deshalb verkauft die Batterie nie ins Netz, und verkaufter Strom zählt als 0. Trage in den Preiseinstellungen „{field}“ ein, um das zu ändern.</string>
   <string name="card_house_estimate_min_soc_assumed" formatted="false">der niedrigste Ladestand der Batterie</string>
   <string name="card_house_estimate_round_trip_assumed" formatted="false">der Wirkungsgrad der Batterie</string>
   <string name="card_house_estimate_solar_in_house_history" formatted="false">die Sonne in der Hausgeschichte</string>

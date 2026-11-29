@@ -413,6 +413,16 @@ class HouseDetailsTest {
         assertTrue(sources.facts.any { it.startsWith("Batteri: Sigenergy SigenStor") })
         assertTrue(sources.notes.contains("Batteriet styrs av sin egen optimerare. SpotNav planerar bredvid bara för att jämföra och skriver inget till det.") || sources.notes.any { it.startsWith("Batteriet styrs av sin egen optimerare") })
         assertTrue(sources.notes.any { it.startsWith("Antaget tills vidare: batteriets lägsta nivå") })
+        // A sell price that is not known says what to do about it, once and only then, in every language.
+        assertTrue(sources.notes.none { it.contains("såld kWh") })
+        val from = house()
+        val unknown = from.copy(sources = from.sources!!.copy(batteryEstimates = from.sources!!.batteryEstimates + "sell_price_unknown"))
+        for (language in CardStringsXml.LANGUAGES) {
+            val words = CardStringsXml.words(language)
+            val said = HouseDetails.sections(text(language), Locale.forLanguageTag(language), history("villa_month.json"), unknown)
+                .section("how")!!.blocks.filterIsInstance<DetailBlock.Sources>().single().notes
+            assertEquals(language, 1, said.count { it.contains(words.say("supplier.sellFixed")) && !it.contains("{") })
+        }
         // Without the house's answer there are no sources.
         assertTrue(sections(history("villa_month.json")).section("how")!!.blocks.none { it is DetailBlock.Sources })
     }

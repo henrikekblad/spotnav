@@ -680,6 +680,8 @@
   <string name="ha_price_notice_zonneplan_not_loaded">Zonneplan er lagt til i Home Assistant, men startet ikke.</string>
   <string name="ha_price_notice_zonneplan_no_tariff">Zonneplans sensor for strømtariffen per kvarter er ikke slått på, så %1$s har ingen priser. Slå den på blant Zonneplan-integrasjonens entiteter.</string>
   <string name="ha_price_notice_zonneplan_area">Zonneplan er satt opp i Home Assistant. Velg området Netherlands – Zonneplan for å planlegge etter Zonneplan-tariffen din, med energiavgift og mva. inkludert.</string>
+  <string name="ha_price_notice_add_supplier">Prisene for %1$s kommer fra Home Assistants %2$s-integrasjon. Legg til integrasjonen i Home Assistant.</string>
+  <string name="ha_price_notice_supplier_not_ready">%1$s er lagt til i Home Assistant, men SpotNav får ingen priser fra den. Åpne den og sjekk at den virker og at sensorene er slått på.</string>
   <string name="ha_price_notice_source_missing">Det finnes ingen kilde for priser i %1$s. Velg et annet område.</string>
   <string name="ha_price_notice_add_entsoe_key">Prisene for %1$s kommer fra ENTSO-E med din egen gratis nøkkel. Legg den til i Home Assistant.</string>
   <string name="ha_price_notice_entsoe_key_rejected">ENTSO-E godtok ikke den lagrede nøkkelen. Skriv inn en ny i Home Assistant.</string>
@@ -1487,6 +1489,7 @@
   <string name="card_house_note_controlling" formatted="false">SpotNav styrer batteriet etter planen.</string>
   <string name="card_house_note_assumed" formatted="false">Antatt så langt: {list}.</string>
   <string name="card_house_note_counts_battery" formatted="false">Husets last måles som nettet minus laderne, så når batteriet dekker huset, ser lasten mindre ut.</string>
+  <string name="card_house_note_sell_unknown" formatted="false">Prisen sier ikke hva en solgt kWh gir, så batteriet selger aldri til nettet, og solgt strøm telles som 0. Angi «{field}» i prisinnstillingene for å endre det.</string>
   <string name="card_house_estimate_min_soc_assumed" formatted="false">batteriets laveste nivå</string>
   <string name="card_house_estimate_round_trip_assumed" formatted="false">batteriets virkningsgrad</string>
   <string name="card_house_estimate_solar_in_house_history" formatted="false">solen i husets historikk</string>

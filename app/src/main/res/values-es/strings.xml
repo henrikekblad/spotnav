@@ -688,6 +688,8 @@
   <string name="ha_price_notice_zonneplan_not_loaded">Zonneplan está añadido en Home Assistant, pero no se inició.</string>
   <string name="ha_price_notice_zonneplan_no_tariff">El sensor de Zonneplan de la tarifa eléctrica por cuarto de hora no está activado, así que %1$s no tiene precios. Actívalo entre las entidades de la integración Zonneplan.</string>
   <string name="ha_price_notice_zonneplan_area">Zonneplan está configurado en Home Assistant. Para planificar con tu tarifa de Zonneplan, con el impuesto sobre la energía y el IVA incluidos, elige la zona Netherlands – Zonneplan.</string>
+  <string name="ha_price_notice_add_supplier">Los precios de %1$s vienen de la integración %2$s de Home Assistant. Añade la integración en Home Assistant.</string>
+  <string name="ha_price_notice_supplier_not_ready">%1$s está añadido en Home Assistant, pero SpotNav no recibe precios de ahí. Abre la integración y comprueba que funciona y que sus sensores están activados.</string>
   <string name="ha_price_notice_source_missing">No hay ninguna fuente de precios para %1$s. Elige otra zona.</string>
   <string name="ha_price_notice_add_entsoe_key">Los precios de %1$s vienen de ENTSO-E, con tu propia clave gratuita. Añádela en Home Assistant.</string>
   <string name="ha_price_notice_entsoe_key_rejected">ENTSO-E no aceptó la clave guardada. Introduce una nueva en Home Assistant.</string>
@@ -1495,6 +1497,7 @@
   <string name="card_house_note_controlling" formatted="false">SpotNav controla la batería según el plan.</string>
   <string name="card_house_note_assumed" formatted="false">Supuesto por ahora: {list}.</string>
   <string name="card_house_note_counts_battery" formatted="false">La carga de la casa se mide como la red menos los cargadores: cuando la batería cubre la casa, parece menor.</string>
+  <string name="card_house_note_sell_unknown" formatted="false">El precio no dice cuánto se gana por cada kWh vendido, así que la batería nunca vende a la red y la electricidad vendida cuenta como 0. Para cambiarlo, indica «{field}» en los ajustes del precio.</string>
   <string name="card_house_estimate_min_soc_assumed" formatted="false">el nivel mínimo de la batería</string>
   <string name="card_house_estimate_round_trip_assumed" formatted="false">el rendimiento de la batería</string>
   <string name="card_house_estimate_solar_in_house_history" formatted="false">el sol en el historial de la casa</string>
