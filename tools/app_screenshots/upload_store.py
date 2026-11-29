@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Upload the store screenshots in fastlane/metadata/android/<locale>/images/phoneScreenshots/ to Google Play.
+"""Upload the store screenshots in fastlane/metadata/android/<locale>/images/phoneScreenshots/ to Google Play, and the
+feature graphic (images/featureGraphic.png) of each locale that has one.
 
 One Play edit for all locales: each locale's phone screenshots are replaced by the files in its folder (in
 name order), and the edit is committed with `changesNotSentForReview`, so the new pictures wait in Play
@@ -7,7 +8,8 @@ Console's store listing until they are sent for review there by hand. An app who
 review automatically refuses that parameter; the edit is then committed without it and goes for review at
 once, so send any draft release for review first. With `--update-texts` each chosen locale's title, short and full
 description are replaced by its folder's title.txt, short_description.txt and full_description.txt in the same edit;
-`--no-screenshots` leaves the pictures as they are. Nothing else in the listing changes.
+`--no-screenshots` leaves the screenshots as they are and `--no-feature-graphic` the feature graphic, which a locale
+without one of its own always keeps. Nothing else in the listing changes.
 
 The repository's locale folders are named as fastlane names them; Play's listing names two of them otherwise
 (en-US is the listing's British English, nb-NO its Norwegian), as the release workflow maps them too.
@@ -15,7 +17,8 @@ The repository's locale folders are named as fastlane names them; Play's listing
     upload_store.py --dry-run                      # check the files against Play's limits, contact nothing
     upload_store.py --key play.json                # upload (the release workflow's service account)
     upload_store.py --key play.json --locales sv-SE en-US
-    upload_store.py --key play.json --update-texts --no-screenshots   # the listing texts only
+    upload_store.py --key play.json --update-texts --no-screenshots --no-feature-graphic   # the texts only
+    upload_store.py --key play.json --no-screenshots   # the feature graphic only
 """
 
 from __future__ import annotations
@@ -33,6 +36,11 @@ PLAY_LOCALE = {"en-US": "en-GB", "nb-NO": "no-NO"}
 MIN_COUNT, MAX_COUNT = 2, 8
 MIN_SIDE, MAX_SIDE = 320, 3840
 MAX_BYTES = 8 * 1024 * 1024
+#: Play's feature graphic: exactly this size, a PNG without transparency here, at most 15 MB.
+FEATURE_SIZE = (1024, 500)
+FEATURE_MAX_BYTES = 15 * 1024 * 1024
+#: A PNG's colour type for RGB with no alpha channel, 8 bits a channel.
+PNG_RGB = 2
 
 
 def png_size(path: Path) -> tuple[int, int] | None:
@@ -62,6 +70,26 @@ def problems(files: list[Path]) -> list[str]:
             found.append(f"{path.name}: {width}x{height}, each side must be {MIN_SIDE} to {MAX_SIDE} px")
         if max(size) > 2 * min(size):
             found.append(f"{path.name}: {width}x{height}, the long side may be at most twice the short one")
+    return found
+
+
+def feature_graphic(locale_dir: Path) -> Path | None:
+    path = locale_dir / "images" / "featureGraphic.png"
+    return path if path.exists() else None
+
+
+def feature_problems(path: Path) -> list[str]:
+    size = png_size(path)
+    if size is None:
+        return [f"{path.name}: not a PNG"]
+    found = []
+    if size != FEATURE_SIZE:
+        found.append(f"{path.name}: {size[0]}x{size[1]}, must be {FEATURE_SIZE[0]}x{FEATURE_SIZE[1]} px")
+    head = path.read_bytes()[:26]
+    if head[24] != 8 or head[25] != PNG_RGB:
+        found.append(f"{path.name}: must be a 24-bit PNG without transparency")
+    if path.stat().st_size > FEATURE_MAX_BYTES:
+        found.append(f"{path.name}: larger than 15 MB")
     return found
 
 
@@ -100,10 +128,12 @@ def main() -> int:
         help="replace a listed language's title, short and full description with its folder's",
     )
     parser.add_argument("--no-screenshots", action="store_true", help="leave the screenshots as they are")
+    parser.add_argument("--no-feature-graphic", action="store_true", help="leave the feature graphic as it is")
     args = parser.parse_args()
 
     locales = args.locales or sorted(p.name for p in ROOT.iterdir() if p.is_dir())
     plan: dict[str, list[Path]] = {}
+    graphics: dict[str, Path] = {}
     repo_locale: dict[str, str] = {}
     failed = False
     for locale in locales:
@@ -116,6 +146,13 @@ def main() -> int:
             for problem in problems(files):
                 print(f"  {problem}")
                 failed = True
+        graphic = None if args.no_feature_graphic else feature_graphic(ROOT / locale)
+        if graphic is not None:
+            print(f"{locale} -> {play}: {graphic.name}")
+            for problem in feature_problems(graphic):
+                print(f"  {problem}")
+                failed = True
+            graphics[play] = graphic
         if args.update_texts and listing_texts(ROOT / locale) is None:
             failed = True
         plan[play] = files
@@ -159,6 +196,13 @@ def main() -> int:
                 texts = listing_texts(ROOT / repo_locale[play])
                 edits.listings().update(packageName=PACKAGE, editId=edit_id, language=play, body=texts).execute()
                 print(f"{play}: title and descriptions updated from {repo_locale[play]}")
+            if play in graphics:
+                # Play keeps one feature graphic a language: an upload replaces it.
+                edits.images().upload(
+                    packageName=PACKAGE, editId=edit_id, language=play, imageType="featureGraphic",
+                    media_body=MediaFileUpload(str(graphics[play]), mimetype="image/png"),
+                ).execute()
+                print(f"{play}: feature graphic uploaded")
             if args.no_screenshots:
                 continue
             edits.images().deleteall(

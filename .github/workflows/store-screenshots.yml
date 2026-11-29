@@ -3,8 +3,9 @@ name: Upload store screenshots
 # Started by hand (Actions → Upload store screenshots → Run workflow), only after the pictures in
 # fastlane/metadata/android/<locale>/images/phoneScreenshots/ have been looked at. Each chosen locale's phone
 # screenshots in Play are replaced by those files (and, with update_texts, its title and descriptions by the folder's
-# texts), saved in Play Console without being sent for review: they go
-# for review with the next submission made there. Nothing else in the listing changes.
+# texts), and the feature graphic (images/featureGraphic.png) of a locale that has one replaces its graphic in Play.
+# All of it is saved in Play Console without being sent for review: it goes for review with the next submission made
+# there (an app whose changes Play sends for review automatically is sent at once). Nothing else in the listing changes.
 on:
   workflow_dispatch:
     inputs:
@@ -26,6 +27,10 @@ on:
         default: false
       screenshots:
         description: "Upload the screenshots (off: leave them as they are)"
+        type: boolean
+        default: true
+      feature_graphic:
+        description: "Upload the feature graphic of each locale that has one (off: leave it as it is)"
         type: boolean
         default: true
 
@@ -50,12 +55,14 @@ jobs:
           CREATE_LISTINGS: ${{ inputs.create_listings }}
           UPDATE_TEXTS: ${{ inputs.update_texts }}
           SCREENSHOTS: ${{ inputs.screenshots }}
+          FEATURE_GRAPHIC: ${{ inputs.feature_graphic }}
         run: |
           args=()
           if [ -n "$LOCALES" ]; then args+=(--locales $LOCALES); fi
           if [ "$CREATE_LISTINGS" = "true" ]; then args+=(--create-listings); fi
           if [ "$UPDATE_TEXTS" = "true" ]; then args+=(--update-texts); fi
           if [ "$SCREENSHOTS" = "false" ]; then args+=(--no-screenshots); fi
+          if [ "$FEATURE_GRAPHIC" = "false" ]; then args+=(--no-feature-graphic); fi
           if [ "$DRY_RUN" = "true" ]; then
             python tools/app_screenshots/upload_store.py --dry-run "${args[@]}"
             exit 0
