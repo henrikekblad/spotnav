@@ -7,7 +7,9 @@ import android.graphics.Canvas
 import android.graphics.DashPathEffect
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.RadialGradient
 import android.graphics.RectF
+import android.graphics.Shader
 import android.graphics.Typeface
 import android.os.SystemClock
 import android.text.TextPaint
@@ -29,7 +31,9 @@ import kotlin.math.sin
  * way. A line without power is a thin dashed idle line. The kW stands beside its line, "≈" before an estimated one.
  * The house has its whole figure in the middle and a ring of its parts (heat, the pool with the spa and the sauna, the
  * rest); the battery its level as a ring and its icon filled to it. Two captions at each node: its state now and
- * today's kWh. The view's description says it all in words, so nothing is colour or motion alone.
+ * today's kWh. Depth as the card's: a soft shadow under the nodes, the house's ring and the lines, a light from the top
+ * left on the nodes and the house, a light edge on the ring and a light stripe along the lines. The shadows need
+ * Android 9 (a hardware canvas draws none before it); the rest is drawn on every version. The view's description says it all in words, so nothing is colour or motion alone.
  *
  * A fresh [NowPicture] changes the figures, widths and speeds in place: each line keeps how far its chevrons have run,
  * so they never jump back on a refresh. They run only while [running] (the page is in view) and the view is shown.
@@ -60,7 +64,24 @@ internal class HouseSchematicView(context: Context, private val colours: SiteCol
     private val idlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE; strokeWidth = 1.5f; strokeCap = Paint.Cap.ROUND; pathEffect = DashPathEffect(floatArrayOf(3f, 5f), 0f)
     }
-    private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND }
+    private val linePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND
+        setShadowLayer(LINE_SHADOW_RADIUS, 0f, 1.5f, LINE_SHADOW)
+    }
+    private val discPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+        setShadowLayer(NODE_SHADOW_RADIUS, 0f, 2.5f, NODE_SHADOW)
+    }
+    private val trackPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        setShadowLayer(NODE_SHADOW_RADIUS, 0f, 2.5f, NODE_SHADOW)
+    }
+    /** The light from the top left on a circle of radius 1 in the origin; scaled to each node, so a frame makes none. */
+    private val lightPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.FILL
+        shader = RadialGradient(-0.3f, -0.4f, 1.5f, 0x29FFFFFF, 0x1A000000, Shader.TileMode.CLAMP)
+    }
+    private val sheenPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeWidth = 2f; color = WHITE; alpha = 46 }
     private val stripePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; color = WHITE; alpha = 71 }
     private val chevronPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE; strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND; color = WHITE; alpha = 217
@@ -197,12 +218,14 @@ internal class HouseSchematicView(context: Context, private val colours: SiteCol
                     canvas.drawArc(arc, -90f, (soc * 3.6).toFloat(), false, ringPaint)
                 }
             }
-            fillPaint.color = colours.card
-            canvas.drawCircle(spot.x, spot.y, SchematicLayout.NODE_R * k, fillPaint)
+            // The disc reaches the rim's outer edge, so the shadow is the whole node's.
+            discPaint.color = colours.card
+            canvas.drawCircle(spot.x, spot.y, (SchematicLayout.NODE_R + 1.25f) * k, discPaint)
             ringPaint.strokeCap = Paint.Cap.BUTT
             ringPaint.strokeWidth = 2.5f * k
             ringPaint.color = tone
             canvas.drawCircle(spot.x, spot.y, SchematicLayout.NODE_R * k, ringPaint)
+            light(canvas, spot.x, spot.y, (SchematicLayout.NODE_R - 1.5f) * k)
             canvas.save()
             canvas.translate(spot.x - 12f * k, spot.y - 12f * k)
             canvas.scale(k, k)
@@ -222,8 +245,9 @@ internal class HouseSchematicView(context: Context, private val colours: SiteCol
         val ringR = SchematicLayout.RING_R * k
         ringPaint.strokeCap = Paint.Cap.BUTT
         ringPaint.strokeWidth = SchematicLayout.RING_W * k
-        ringPaint.color = colours.of(Energy.RING)
-        canvas.drawCircle(house.x, house.y, ringR, ringPaint)
+        trackPaint.strokeWidth = SchematicLayout.RING_W * k
+        trackPaint.color = colours.of(Energy.RING)
+        canvas.drawCircle(house.x, house.y, ringR, trackPaint)
         val parts = shown.figures.parts.filter { it.kw > 0 }
         val whole = parts.sumOf { it.kw }
         if (whole > 0) {
@@ -240,6 +264,8 @@ internal class HouseSchematicView(context: Context, private val colours: SiteCol
         }
         fillPaint.color = colours.card
         canvas.drawCircle(house.x, house.y, SchematicLayout.INNER_R * k, fillPaint)
+        light(canvas, house.x, house.y, SchematicLayout.INNER_R * k)
+        canvas.drawCircle(house.x - 1f, house.y - 1.5f, ringR, sheenPaint)
         canvas.save()
         canvas.translate(house.x - 7.44f * k, house.y - 24.44f * k)
         canvas.scale(0.62f * k, 0.62f * k)
@@ -268,6 +294,14 @@ internal class HouseSchematicView(context: Context, private val colours: SiteCol
         }
         canvas.restore()
         if (flowing && moving && running && isShown) postInvalidateDelayed(FRAME_MS)
+    }
+
+    private fun light(canvas: Canvas, x: Float, y: Float, radius: Float) {
+        canvas.save()
+        canvas.translate(x, y)
+        canvas.scale(radius, radius)
+        canvas.drawCircle(0f, 0f, 1f, lightPaint)
+        canvas.restore()
     }
 
     /** Words in a part's colour, a third toward the text colour, so they keep their contrast on both screens. */
@@ -326,6 +360,12 @@ internal class HouseSchematicView(context: Context, private val colours: SiteCol
 
     private companion object {
         const val WHITE = 0xFFFFFFFF.toInt()
+        // The card's drop shadows: black at 28 % (nodes) and 22 % of a line drawn at 90 %. Android's blur is
+        // radius * 0.577 + 0.5, so these radii are the card's 2.5 and 1.2.
+        const val NODE_SHADOW = 0x47000000
+        const val LINE_SHADOW = 0x32000000
+        const val NODE_SHADOW_RADIUS = 3.46f
+        const val LINE_SHADOW_RADIUS = 1.21f
         const val FRAME_MS = 33L
         /** A frame after a pause moves the chevrons no further than this. */
         const val MAX_FRAME_MS = 100L
