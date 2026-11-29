@@ -1,0 +1,7 @@
+Nouveautés de la 3.4 :
+- Graphique d'énergie : prévision plus lisse avec sa plage habituelle, et charge prévue de la voiture
+- Le coût d'un mois ou d'une année
+- Assistance dans les réglages : documentation et signalement d'un problème
+- Ce qui manque à la batterie avant que SpotNav puisse la piloter
+- La vue Maintenant a le même relief que la carte
+- Nouvelle prévision et charge prévue : SpotNav pour Home Assistant 3.0.0b10 requis

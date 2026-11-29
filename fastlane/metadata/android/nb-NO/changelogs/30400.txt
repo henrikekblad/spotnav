@@ -1,0 +1,7 @@
+Nytt i 3.4:
+- Energigrafen: en jevnere prognose med vanlig intervall, og bilens planlagte lading
+- Hva en måned eller et år kostet
+- Support i Innstillinger: dokumentasjon og feilrapporter
+- Hva hjemmebatteriet trenger før SpotNav kan styre det
+- Nå-boksen har samme dybde som kortet
+- Den nye prognosen og planlagt lading krever SpotNav for Home Assistant 3.0.0b10

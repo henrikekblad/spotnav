@@ -1,0 +1,7 @@
+New in 3.4:
+- Energy graph: a smoother forecast with its usual range, and the car's planned charge
+- What a month or a year cost
+- Support in Settings: documentation and reporting an issue
+- What your home battery still needs before SpotNav can control it
+- The Now box has the same depth as the card
+- The new forecast and the planned charge need SpotNav for Home Assistant 3.0.0b10

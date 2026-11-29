@@ -1,0 +1,7 @@
+Uutta versiossa 3.4:
+- Energiakaavio: tasaisempi ennuste tavallisine vaihteluväleineen ja auton suunniteltu lataus
+- Mitä kuukausi tai vuosi maksoi
+- Tuki asetuksissa: ohjeet ja ongelmasta ilmoittaminen
+- Mitä kotiakku vielä tarvitsee, ennen kuin SpotNav voi ohjata sitä
+- Nyt-näkymässä on sama syvyys kuin kortissa
+- Uusi ennuste ja suunniteltu lataus vaativat SpotNavin Home Assistant -version 3.0.0b10

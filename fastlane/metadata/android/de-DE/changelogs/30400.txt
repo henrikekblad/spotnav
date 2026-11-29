@@ -1,0 +1,7 @@
+Neu in 3.4:
+- Energiediagramm: ruhigere Prognose mit üblichem Bereich und die geplante Ladung des Autos
+- Was ein Monat oder ein Jahr gekostet hat
+- Support in den Einstellungen: Dokumentation und Fehler melden
+- Was der Hausbatterie noch fehlt, bevor SpotNav sie steuern kann
+- Die Jetzt-Box wirkt so räumlich wie in der Karte
+- Neue Prognose und geplante Ladung brauchen SpotNav für Home Assistant 3.0.0b10
