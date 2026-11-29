@@ -1236,7 +1236,7 @@
   <string name="card_house_legend" formatted="false">Chart legend</string>
   <string name="card_house_legend_house" formatted="false">House</string>
   <string name="card_house_legend_heat" formatted="false">Heat</string>
-  <string name="card_house_legend_forecast" formatted="false">Forecast</string>
+  <string name="card_house_legend_forecast" formatted="false">House forecast</string>
   <string name="card_house_legend_sun" formatted="false">Sun</string>
   <string name="card_house_legend_sun_day" formatted="false">Sun · dotted = forecast service</string>
   <string name="card_house_legend_battery" formatted="false">Battery level · dashed = plan</string>
@@ -1245,6 +1245,7 @@
   <string name="card_house_legend_car" formatted="false">Car</string>
   <string name="card_house_chart_label" formatted="false">The house, the sun and the battery: 12 hours back, 24 ahead</string>
   <string name="card_house_chart_description" formatted="false">Bars: the house\'s load per hour, measured before now and forecast after (lighter). Area: the sun. A short line over a past bar: what was forecast for that hour.</string>
+  <string name="card_house_chart_description_car_planned" formatted="false">With the car shown, its planned charge is stacked in a lighter shade on the hours ahead; the forecast line is the house without the car.</string>
   <string name="card_house_chart_price_label" formatted="false">Prices and the battery: 12 hours back, 24 ahead</string>
   <string name="card_house_chart_price_description" formatted="false">Lines: the buy price with every fee and the sell price per hour. Violet line: the battery\'s charge level on the right axis, dashed where planned. Tints: the plan charges from the grid or sells to it.</string>
   <string name="card_house_hint" formatted="false">Tap the chart for an hour\'s figures.</string>
@@ -1263,6 +1264,7 @@
   <string name="card_house_readout_action_hold" formatted="false">holds its charge</string>
   <string name="card_house_readout_price" formatted="false">buy {buy} · sell {sell}</string>
   <string name="card_house_readout_car" formatted="false">car {kw}</string>
+  <string name="card_house_readout_car_planned" formatted="false">car, planned: {kw}</string>
   <string name="card_house_readout_price_buy" formatted="false">buy {buy}</string>
   <string name="card_house_readout_price_sell" formatted="false">sell {sell}</string>
   <string name="card_house_now" formatted="false">Now</string>
@@ -2135,8 +2137,8 @@
   <string name="card_grid_fee_band_weekends" formatted="false">Weekends</string>
   <string name="card_grid_fee_band_saturday" formatted="false">Saturdays</string>
   <string name="card_grid_fee_band_sunday" formatted="false">Sundays</string>
-  <string name="card_house_legend_forecast_median" formatted="false">Forecast (median)</string>
-  <string name="card_house_legend_forecast_band" formatted="false">Forecast (median, band 10–90 %)</string>
+  <string name="card_house_legend_forecast_median" formatted="false">House forecast (median)</string>
+  <string name="card_house_legend_forecast_band" formatted="false">House forecast (median, band 10–90 %)</string>
   <string name="card_house_legend_forecast_heat" formatted="false">Heat forecast</string>
   <string name="card_house_legend_forecast_heat_band" formatted="false">Heat forecast (band 10–90 %)</string>
   <string name="card_house_readout_heat_both" formatted="false">heat {kw} (forecast {forecast})</string>

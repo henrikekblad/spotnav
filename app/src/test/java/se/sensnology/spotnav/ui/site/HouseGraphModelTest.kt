@@ -124,6 +124,25 @@ class HouseGraphModelTest {
         assertEquals(2.0, HouseGraph.energyTop(hours, Long.MAX_VALUE, Series.hiddenByDefault(ChartView.ENERGY)), 1e-9)
     }
 
+    @Test fun theCarsPlannedChargeStandsOnItsMeasuredPartAndIsSaidOnItsOwn() {
+        val hour = house().hours.first { it.houseKw != null }.copy(houseKw = 2.0, carKw = 1.0, carPlannedKw = 4.0)
+        assertEquals(7.0, HouseGraph.energyTop(listOf(hour), Long.MAX_VALUE, emptySet()), 1e-9)
+        val ahead = hour.copy(carKw = null)
+        assertEquals(6.0, HouseGraph.energyTop(listOf(ahead), Long.MAX_VALUE, emptySet()), 1e-9)
+        val hidden = Series.hiddenByDefault(ChartView.ENERGY)
+        assertEquals(2.0, HouseGraph.energyTop(listOf(ahead), Long.MAX_VALUE, hidden), 1e-9)
+        fun said(h: House.Hour, view: ChartView, without: Set<String>) = HouseGraph.hourWords(text("en"), h, house().zone, 0, view, without)
+        val words = said(ahead, ChartView.ENERGY, emptySet())
+        assertTrue(words, words.contains("car, planned: 4"))
+        assertFalse(said(ahead, ChartView.ENERGY, hidden).contains("planned:"))
+        assertFalse(said(ahead, ChartView.PRICE, emptySet()).contains("planned:"))
+        // Nothing planned, nothing known and an earlier Home Assistant say and draw nothing.
+        for (none in listOf(0.0, null)) {
+            assertEquals(0.0, HouseGraph.carPlanned(ahead.copy(carPlannedKw = none)), 0.0)
+            assertFalse(said(ahead.copy(carPlannedKw = none), ChartView.ENERGY, emptySet()).contains("planned:"))
+        }
+    }
+
     @Test fun theAxisIsWholeNiceSteps() {
         assertEquals(1.0, HouseGraph.axisTop(0.9, 3).first, 1e-9)
         val (top, step) = HouseGraph.axisTop(3.1, 3)

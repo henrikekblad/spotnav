@@ -1223,7 +1223,7 @@
   <string name="card_house_legend" formatted="false">Kaavion selite</string>
   <string name="card_house_legend_house" formatted="false">Talo</string>
   <string name="card_house_legend_heat" formatted="false">Lämpö</string>
-  <string name="card_house_legend_forecast" formatted="false">Ennuste</string>
+  <string name="card_house_legend_forecast" formatted="false">Talon ennuste</string>
   <string name="card_house_legend_sun" formatted="false">Aurinko</string>
   <string name="card_house_legend_sun_day" formatted="false">Aurinko · pisteviiva = ennustepalvelu</string>
   <string name="card_house_legend_battery" formatted="false">Akun taso · katkoviiva = suunnitelma</string>
@@ -1232,6 +1232,7 @@
   <string name="card_house_legend_car" formatted="false">Auto</string>
   <string name="card_house_chart_label" formatted="false">Talo, aurinko ja akku: 12 tuntia taakse, 24 eteen</string>
   <string name="card_house_chart_description" formatted="false">Pylväät: talon kulutus tunneittain, mitattu ennen tätä hetkeä ja ennuste sen jälkeen (vaaleampi). Alue: aurinko. Lyhyt viiva menneen pylvään päällä: tunnin ennuste.</string>
+  <string name="card_house_chart_description_car_planned" formatted="false">Kun auto näytetään, sen suunniteltu lataus pinotaan vaaleampana sävynä tuleville tunneille; ennusteviiva on talo ilman autoa.</string>
   <string name="card_house_chart_price_label" formatted="false">Hinnat ja akku: 12 tuntia taakse, 24 eteen</string>
   <string name="card_house_chart_price_description" formatted="false">Viivat: ostohinta kaikkine maksuineen ja myyntihinta tunneittain. Violetti viiva: akun varaus oikealla akselilla, katkoviivalla suunniteltu. Sävyt: suunnitelma lataa verkosta tai myy verkkoon.</string>
   <string name="card_house_hint" formatted="false">Napauta kaaviota nähdäksesi tunnin luvut.</string>
@@ -1250,6 +1251,7 @@
   <string name="card_house_readout_action_hold" formatted="false">pitää varauksen</string>
   <string name="card_house_readout_price" formatted="false">osto {buy} · myynti {sell}</string>
   <string name="card_house_readout_car" formatted="false">auto {kw}</string>
+  <string name="card_house_readout_car_planned" formatted="false">auto, suunniteltu: {kw}</string>
   <string name="card_house_readout_price_buy" formatted="false">osto {buy}</string>
   <string name="card_house_readout_price_sell" formatted="false">myynti {sell}</string>
   <string name="card_house_now" formatted="false">Nyt</string>
@@ -2122,8 +2124,8 @@
   <string name="card_grid_fee_band_weekends" formatted="false">Viikonloput</string>
   <string name="card_grid_fee_band_saturday" formatted="false">Lauantait</string>
   <string name="card_grid_fee_band_sunday" formatted="false">Sunnuntait</string>
-  <string name="card_house_legend_forecast_median" formatted="false">Ennuste (mediaani)</string>
-  <string name="card_house_legend_forecast_band" formatted="false">Ennuste (mediaani, vaihteluväli 10–90 %)</string>
+  <string name="card_house_legend_forecast_median" formatted="false">Talon ennuste (mediaani)</string>
+  <string name="card_house_legend_forecast_band" formatted="false">Talon ennuste (mediaani, vaihteluväli 10–90 %)</string>
   <string name="card_house_legend_forecast_heat" formatted="false">Lämpöennuste</string>
   <string name="card_house_legend_forecast_heat_band" formatted="false">Lämpöennuste (vaihteluväli 10–90 %)</string>
   <string name="card_house_readout_heat_both" formatted="false">lämpö {kw} (ennuste {forecast})</string>

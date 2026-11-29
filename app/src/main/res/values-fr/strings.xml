@@ -1231,7 +1231,7 @@
   <string name="card_house_legend" formatted="false">Légende</string>
   <string name="card_house_legend_house" formatted="false">Maison</string>
   <string name="card_house_legend_heat" formatted="false">Chauffage</string>
-  <string name="card_house_legend_forecast" formatted="false">Prévision</string>
+  <string name="card_house_legend_forecast" formatted="false">Prévision de la maison</string>
   <string name="card_house_legend_sun" formatted="false">Soleil</string>
   <string name="card_house_legend_sun_day" formatted="false">Soleil · points = service de prévision</string>
   <string name="card_house_legend_battery" formatted="false">Niveau de batterie · pointillé = plan</string>
@@ -1240,6 +1240,7 @@
   <string name="card_house_legend_car" formatted="false">Voiture</string>
   <string name="card_house_chart_label" formatted="false">Maison, soleil et batterie : 12 heures en arrière, 24 en avant</string>
   <string name="card_house_chart_description" formatted="false">Barres : la consommation de la maison par heure, mesurée jusqu’à maintenant puis prévue (plus claire). Aire : le soleil. Petit trait au-dessus d’une barre passée : la prévision pour cette heure.</string>
+  <string name="card_house_chart_description_car_planned" formatted="false">Avec la voiture affichée, sa charge prévue est empilée dans une teinte plus claire sur les heures à venir ; la ligne de prévision est la maison sans la voiture.</string>
   <string name="card_house_chart_price_label" formatted="false">Prix et batterie : 12 heures en arrière, 24 en avant</string>
   <string name="card_house_chart_price_description" formatted="false">Lignes : le prix d\'achat avec toutes les taxes et le prix de vente par heure. Ligne violette : le niveau de la batterie sur l\'axe de droite, en pointillé là où il est planifié. Teintes : le plan charge sur le réseau ou y vend.</string>
   <string name="card_house_hint" formatted="false">Touchez le graphique pour les chiffres d\'une heure.</string>
@@ -1258,6 +1259,7 @@
   <string name="card_house_readout_action_hold" formatted="false">garde sa charge</string>
   <string name="card_house_readout_price" formatted="false">achat {buy} · vente {sell}</string>
   <string name="card_house_readout_car" formatted="false">voiture {kw}</string>
+  <string name="card_house_readout_car_planned" formatted="false">voiture, prévu : {kw}</string>
   <string name="card_house_readout_price_buy" formatted="false">achat {buy}</string>
   <string name="card_house_readout_price_sell" formatted="false">vente {sell}</string>
   <string name="card_house_now" formatted="false">Maint.</string>
@@ -2130,8 +2132,8 @@
   <string name="card_grid_fee_band_weekends" formatted="false">Week-ends</string>
   <string name="card_grid_fee_band_saturday" formatted="false">Samedis</string>
   <string name="card_grid_fee_band_sunday" formatted="false">Dimanches</string>
-  <string name="card_house_legend_forecast_median" formatted="false">Prévision (médiane)</string>
-  <string name="card_house_legend_forecast_band" formatted="false">Prévision (médiane, bande 10–90 %)</string>
+  <string name="card_house_legend_forecast_median" formatted="false">Prévision de la maison (médiane)</string>
+  <string name="card_house_legend_forecast_band" formatted="false">Prévision de la maison (médiane, bande 10–90 %)</string>
   <string name="card_house_legend_forecast_heat" formatted="false">Prévision du chauffage</string>
   <string name="card_house_legend_forecast_heat_band" formatted="false">Prévision du chauffage (bande 10–90 %)</string>
   <string name="card_house_readout_heat_both" formatted="false">chauffage {kw} (prévision {forecast})</string>

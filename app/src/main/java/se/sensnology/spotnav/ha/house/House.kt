@@ -1,6 +1,7 @@
 package se.sensnology.spotnav.ha.house
 
 import org.json.JSONObject
+import se.sensnology.spotnav.ha.client.WebhookReads
 import se.sensnology.spotnav.ha.client.WriteEnvelope
 import java.time.Instant
 import java.time.LocalDate
@@ -56,7 +57,12 @@ internal data class House(
         val houseBandHighKw: Double? = null,
         /** The heat forecast's learnt band (p10, p90); `null` while it learns and from a Home Assistant before 3.0.0b10. */
         val heatBandLowKw: Double? = null,
-        val heatBandHighKw: Double? = null
+        val heatBandHighKw: Double? = null,
+        /**
+         * The cars' planned charge (the hour's mean kW, the Plan's own windows), never part of [carKw]: `0` where nothing
+         * is planned, `null` in a past hour, where no plan is known and from a Home Assistant before 3.0.0b10.
+         */
+        val carPlannedKw: Double? = null
     )
 
     data class Sun(val status: String, val daysLeft: Int?)
@@ -136,9 +142,10 @@ internal data class House(
 internal object HouseRead {
     const val API_VERSION = 1
 
-    /** [date]: a past day; `null` asks for today. */
+    /** [date]: a past day; `null` asks for today. The `reads` are what brings the hours' `car_planned_kw`. */
     fun payload(date: LocalDate? = null): JSONObject = JSONObject().apply {
         put("version", 1)
+        WebhookReads.put(this)
         put("action", "get_house")
         put("api_version", API_VERSION)
         date?.let { put("date", it.toString()) }
@@ -230,7 +237,8 @@ internal object HouseRead {
             houseBandLowKw = additive(json, "house_band_low_kw", null) { numberOrNull(it, "hour.house_band_low_kw") },
             houseBandHighKw = additive(json, "house_band_high_kw", null) { numberOrNull(it, "hour.house_band_high_kw") },
             heatBandLowKw = additive(json, "heat_band_low_kw", null) { numberOrNull(it, "hour.heat_band_low_kw") },
-            heatBandHighKw = additive(json, "heat_band_high_kw", null) { numberOrNull(it, "hour.heat_band_high_kw") }
+            heatBandHighKw = additive(json, "heat_band_high_kw", null) { numberOrNull(it, "hour.heat_band_high_kw") },
+            carPlannedKw = additive(json, "car_planned_kw", null) { numberOrNull(it, "hour.car_planned_kw") }
         )
     }
 
