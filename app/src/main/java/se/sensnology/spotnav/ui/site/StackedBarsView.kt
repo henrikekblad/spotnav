@@ -299,7 +299,7 @@ internal object LegendRow {
                 alpha = if (hidden) 0.6f else 1f
                 compoundDrawablePadding = scope.dp(6)
                 gravity = android.view.Gravity.CENTER_VERTICAL
-                minHeight = scope.dp(if (toggles) 36 else 22)
+                minHeight = scope.dp(if (toggles) 28 else 22)
                 setCompoundDrawablesRelativeWithIntrinsicBounds(swatch(scope, series, density), null, null, null)
                 if (toggles) {
                     isClickable = true
