@@ -40,8 +40,9 @@ private const val PLAN_DOCS_URL = "https://spotnav.sensnology.se/docs/home-assis
  * The battery and heat cards of a paired charger's Settings, drawn only where the charger's Home Assistant offers them
  * (`capabilities.battery_control`, `capabilities.get_heat`). What the webhook lets the app change is written: the
  * battery mode, the cooler night and the offsets of the stored zones and indoor sensors. The control switches
- * ("Batteristyrning", "Styr värmen") and the entity choices are shown read-only, with a line saying where they are
- * changed. Each write is followed by a fresh read, and a refusal is worded as the card words it.
+ * ("Batteristyrning", "Styr värmen") are shown read-only; the entity choices are Home Assistant's setup, one line that
+ * opens it, and only a zone or a water heater that waits on something is shown. Each write is followed by a fresh
+ * read, and a refusal is worded as the card words it.
  */
 internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLayout) : ViewScope(scope) {
     private val container = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
@@ -52,6 +53,8 @@ internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLay
     private var exportCurtail: ExportCurtail? = null
     private var homeAssistantUrl: String? = null
     private var priorityHeard: (SitePriority?) -> Unit = {}
+    /** The site's card, which shows the export switch where there is no battery card; `null` where none is drawn. */
+    private var exportTaker: ((ExportCurtail?) -> Unit)? = null
     private var notice: String? = null
     private val text get() = SiteSettingsText(cardWords(), AppLanguageSettings.numberLocale(activity))
 
@@ -72,9 +75,11 @@ internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLay
         heatWrite: (HeatWrite.Request, (HeatWrite.Outcome) -> Unit) -> Unit,
         viewRead: ((SiteRead<SiteView>) -> Unit) -> Unit = { done -> done(SiteRead.Failed(null)) },
         homeAssistant: String? = null,
-        onPriority: (SitePriority?) -> Unit = {}
+        onPriority: (SitePriority?) -> Unit = {},
+        onExport: ((ExportCurtail?) -> Unit)? = null
     ) {
         priorityHeard = onPriority
+        exportTaker = onExport
         readBattery = battery
         readHeat = heatRead
         writeHeat = heatWrite
@@ -130,46 +135,39 @@ internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLay
         container.removeAllViews()
         val offered = capabilities ?: return
         // The battery card only where the site has a battery: its own section in Home Assistant adds one.
-        if (offered.batteryControl && battery?.let(SiteSettingsShown::batteryCard) == true) addBatteryCard()
+        val batteryShown = offered.batteryControl && battery?.let(SiteSettingsShown::batteryCard) == true
+        val export = exportCurtail?.takeIf { offered.getHouse && it.found }
+        // No export at negative prices sits with the home battery; without one in the site's card, or its own card
+        // where no site card is drawn.
+        val taken = exportHeard(export?.takeIf { !batteryShown })
+        if (batteryShown) addBatteryCard(export)
         if (offered.getHeat && heat != null) addHeatCard()
         if (offered.getHeat) (heat as? SiteRead.Read)?.value?.let(::addLoadCards)
-        priority?.takeIf { offered.getHouse && it.rows.isNotEmpty() }?.let(::addPriorityCard)
-        exportCurtail?.takeIf { offered.getHouse && it.found }?.let(::addExportCard)
+        if (!batteryShown && !taken) export?.let(::addExportCard)
     }
 
     // --- no export at negative prices ---------------------------------------------------------------
 
-    /**
-     * "No export at negative prices", read-only as the card shows it to someone who is no administrator (the card's
-     * Solar section): on or off, what it does, while off what exporting at a negative price cost lately, the beta
-     * note for an untested brand and at most one line the person can act on. An administrator switches it in Home
-     * Assistant; no webhook writes it. Only where an export limit SpotNav can run is found.
-     */
+    /** Hand [block] to the site's card; `false` where there is none to take it (a home without a charger). */
+    private fun exportHeard(block: ExportCurtail?): Boolean {
+        val taker = exportTaker ?: return false
+        taker(block)
+        return true
+    }
+
+    /** "No export at negative prices" in its own card: only where neither a battery card nor a site card holds it. */
     private fun addExportCard(block: ExportCurtail) {
-        val words = cardWords()
-        val card = card(container, words.say("exportCurtail.title"), R.drawable.ic_solar)
-        settingRow(
-            card.body, words.say("exportCurtail.title"), words.say(if (block.enabled) "settings.value.on" else "settings.value.off"),
-            words.say("exportCurtail.help")
-        )
-        listOfNotNull(text.exportSaving(block), text.exportBeta(block), text.exportNeed(block)).forEach {
-            card.body.addView(muted(it, top = 4, bottom = 4))
-        }
-        card.body.addView(muted(t(R.string.site_admin_in_home_assistant), top = 4))
+        val card = card(container, cardWords().say("exportCurtail.title"), R.drawable.ic_solar)
+        exportRows(card.body, block, text)
+        changedInHomeAssistant(card.body, homeAssistantUrl)
     }
 
     // --- the priority list ------------------------------------------------------------------------
 
-    /** The site's priority list, read-only as the card shows it to someone who is no administrator: set in Home Assistant. */
-    private fun addPriorityCard(list: SitePriority) {
-        val words = cardWords()
-        val card = card(container, words.say("site.priority.title"), R.drawable.ic_now_house)
-        card.body.addView(muted(words.say("site.priority.intro"), top = 4, bottom = 4))
-        SitePriorityText.lines(words, list).forEach { line ->
-            card.body.addView(TextView(context).apply { text = line; textSize = 15f; setTextColor(dark); setPadding(0, dp(3), 0, dp(3)) })
-        }
-        // Read-only like every other admin setting in the app: one plain line, no button.
-        card.body.addView(muted(t(R.string.site_admin_in_home_assistant), top = 4))
+    /** The places in the site's priority list of the loads a card shows ([kind] `heat`, `pool`, `battery`, ...). */
+    private fun addPriorityRows(body: LinearLayout, kind: String) {
+        if (capabilities?.getHouse != true) return
+        priorityRows(body, SettingsTrim.places(priority, SettingsTrim.PRIORITY_KINDS[kind].orEmpty()))
     }
 
     private fun muted(text: String, top: Int = 0, bottom: Int = 0) = TextView(context).apply {
@@ -193,12 +191,16 @@ internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLay
      * brand still being tested (read only), and under them only a line that has something to say: a battery mirrored
      * from another Home Assistant, a fact the plan needs in a disabled entity, a cold battery's preheating.
      */
-    private fun addBatteryCard() {
+    private fun addBatteryCard(export: ExportCurtail?) {
         val words = cardWords()
         val card = card(container, words.say("battery.title"), R.drawable.ic_now_battery)
         val status = (battery as? BatteryControlRead.Outcome.Status)?.status
         if (status == null) {
             card.body.addView(muted(words.say("battery.failed"), top = 8))
+            export?.let {
+                exportRows(card.body, it, text)
+                changedInHomeAssistant(card.body, homeAssistantUrl)
+            }
             return
         }
         val modeLabel = words.say("battery.modeLabel")
@@ -213,6 +215,11 @@ internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLay
         text.factsLine(status)?.let { card.body.addView(muted("$it ${t(R.string.site_admin_in_home_assistant)}", top = 2, bottom = 4)) }
         text.preheatLine(status)?.let { card.body.addView(muted(it, top = 2, bottom = 4)) }
         addNeeds(card.body, needs)
+        addPriorityRows(card.body, "battery")
+        export?.let { exportRows(card.body, it, text) }
+        if (export != null || SettingsTrim.places(priority, SettingsTrim.PRIORITY_KINDS.getValue("battery")).isNotEmpty()) {
+            changedInHomeAssistant(card.body, homeAssistantUrl)
+        }
         notice?.let { card.body.addView(muted(it, top = 4)) }
     }
 
@@ -305,7 +312,6 @@ internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLay
             card.body.addView(muted(t(R.string.site_settings_heat_failed), top = 8))
             return
         }
-        val none = words.say("heat.settings.none")
         val body = card.body
         // Nothing heat-related found: one row, and where heating is added.
         if (!SiteSettingsShown.heatRows(settings)) {
@@ -330,17 +336,8 @@ internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLay
                 )
             }
         }
-        val sensors = settings.indoorSensors
-        settingRow(
-            body, words.say("heat.settings.indoor"),
-            when {
-                sensors.isEmpty() -> none
-                sensors.size <= 2 -> sensors.joinToString(", ") { named(settings, it) }
-                else -> words.say("heat.settings.indoorCount", "count" to sensors.size.toString())
-            }
-        )
         // Each chosen sensor's room aim against the house: a cooler upstairs, a sensor that reads warm.
-        for (sensor in if (comfort) sensors else emptyList()) {
+        for (sensor in if (comfort) settings.indoorSensors else emptyList()) {
             val label = text.roomName(named(settings, sensor))
             val current = settings.indoorOffsetOf(sensor)
             settingRow(body, label, text.signedDegrees(current), onTap = {
@@ -349,39 +346,19 @@ internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLay
                 }
             })
         }
-        settingRow(body, words.say("heat.settings.outdoor"), settings.outdoorSensor?.let { named(settings, it) } ?: words.say("heat.settings.outdoorAuto"))
-        settingRow(
-            body, words.say("heat.settings.meter"),
-            settings.meterEntity?.let { named(settings, it) } ?: words.say("heat.settings.meterNone"),
-            if (settings.meterEntity == null) words.say("heat.settings.meterHelp") else null
-        )
-        settingRow(body, words.say("heat.settings.path"), text.pathName(settings.controlPath))
-        if (settings.controlPath != "none") settingRow(body, words.say("heat.settings.control"), settings.controlEntity?.let { named(settings, it) } ?: none)
-        text.secondEntityLabel(settings.controlPath)?.let { label -> settingRow(body, label, settings.controlEntityB?.let { named(settings, it) } ?: none) }
-        settingRow(body, words.say("heat.settings.hotWater"), settings.hotWaterEntity?.let { named(settings, it) } ?: none, words.say("heat.settings.hotWaterHelp"))
-        settingRow(
-            body, words.say("heat.settings.zones"),
-            if (settings.zones.isEmpty()) words.say("heat.settings.zonesNone") else settings.zones.size.toString()
-        )
-        // Each zone: watched, or set by SpotNav from the person's own setting (an administrator's opt-in in Home Assistant, so
-        // read only here); a zone's offset no longer acts, so it is not shown. The line under it says what SpotNav holds.
+        // The sensors, path, zones and water heater are Home Assistant's setup: a zone or the water heater only while
+        // it waits on something, with the line saying what.
         val hold = text.hold(settings)
         for (zone in settings.zones) {
-            settingRow(
-                body, named(settings, zone.entityId),
-                words.say(if (zone.control) "heat.settings.zoneControlled" else "heat.settings.zoneWatched"),
-                settings.zoneStatus[zone.entityId]?.let(hold::zoneLine)
-            )
+            val status = settings.zoneStatus[zone.entityId]
+            if (!SettingsTrim.zoneShown(status)) continue
+            settingRow(body, named(settings, zone.entityId), words.say("heat.settings.zoneControlled"), status?.let(hold::zoneLine))
         }
-        // The plain water heater: its switch, the opt-in (read only) with its line, and the optional tank sensor.
-        val heater = settings.waterHeater
-        settingRow(body, words.say("heat.settings.waterHeater"), heater?.let { named(settings, it.entityId) } ?: none, words.say("heat.settings.waterHeaterHelp"))
-        if (heater != null) {
+        settings.waterHeater?.takeIf { SettingsTrim.waterHeaterShown(it, settings.waterHeaterStatus) }?.let { heater ->
             settingRow(
-                body, words.say("heat.settings.waterHeaterControl"), words.say(if (heater.control) "settings.value.on" else "settings.value.off"),
+                body, words.say("heat.settings.waterHeaterControl"), words.say("settings.value.on"),
                 settings.waterHeaterStatus?.let { hold.waterHeaterLine(it, heater.control) }
             )
-            settingRow(body, words.say("heat.settings.tankSensor"), heater.tankSensor?.let { named(settings, it) } ?: none)
         }
         if (comfort) settingRow(body, words.say("heat.settings.night"), text.nightValue(settings.night), onTap = { editNight(settings) })
         // Only from a Home Assistant that has the setting.
@@ -396,20 +373,23 @@ internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLay
                 }
             )
         }
-        body.addView(muted(t(R.string.site_settings_in_home_assistant), top = 2))
+        addPriorityRows(body, "heat")
+        changedInHomeAssistant(body, homeAssistantUrl)
         notice?.let { body.addView(muted(it, top = 4)) }
     }
 
     /**
-     * The Pool, Spa and Bastu cards, each only where the load is set up, with the card's rows: an administrator's
-     * settings in Home Assistant, so read only, with the line under them on what SpotNav would do.
+     * The Pool, Spa and Bastu cards, each only where the load is set up: whether SpotNav controls it, the line on what
+     * it would do, a missing safety measure, its place in the priority list, and one line saying the rest is changed
+     * in Home Assistant.
      */
     private fun addLoadCards(settings: HeatSettings) {
         for (section in LoadSettingsRows(cardWords(), AppLanguageSettings.numberLocale(activity)).sections(settings)) {
             val card = card(container, section.title, R.drawable.ic_now_heat)
-            section.rows.forEach { settingRow(card.body, it.label, it.value) }
-            section.help?.let { card.body.addView(muted(it, top = 2, bottom = 2)) }
-            card.body.addView(muted(t(R.string.site_settings_loads_in_home_assistant), top = 2))
+            settingRow(card.body, section.status.label, section.status.value, section.help)
+            section.warnings.forEach { settingRow(card.body, it.label, it.value) }
+            addPriorityRows(card.body, section.kind)
+            changedInHomeAssistant(card.body, homeAssistantUrl)
         }
     }
 

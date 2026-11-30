@@ -33,28 +33,24 @@ class LoadSettingsRowsTest {
         assertEquals(emptyList<LoadSettingsRows.Section>(), sv.sections(plain))
     }
 
-    @Test fun eachSetUpLoadHasTheCardsRows() {
+    @Test fun eachSetUpLoadShowsOneStatusRowAndItsPlanLine() {
         val sections = sv.sections(read("heat_card/controlled.json")).associateBy { it.kind }
         assertEquals(listOf("pool", "spa", "sauna"), sections.keys.toList())
-        val pool = sections.getValue("pool").rows.associate { it.label to it.value }
-        assertEquals("Efter vattentemperaturen", pool["Filtrering per dygn"])
-        assertEquals("1,6 kW, angiven", pool["Poolvärmepumpens effekt"])
-        assertEquals("På", pool["Styr cirkulationen"])
-        assertEquals("Av", pool["Styr poolens värmepump"])
-        val spa = sections.getValue("spa").rows.associate { it.label to it.value }
-        assertEquals("30,0 °C", spa["Mellan baden"])
-        assertEquals("3,0 kW, angiven", spa["Spavärmarens effekt"])
-        assertEquals("Av", spa["Styr spat"])
-        val sauna = sections.getValue("sauna").rows.associate { it.label to it.value }
-        // A relay sauna without its declared safety measure: the declaration, and no control row.
-        assertEquals("Nej, eller vet inte", sauna["Aggregatets eget säkerhetsskydd"])
-        assertNull(sauna["Styr bastun"])
+        // The pool's circulation is SpotNav's: controlled. The spa and the sauna are only watched.
+        assertEquals(LoadSettingsRows.Row("Pool", "Styrs"), sections.getValue("pool").status)
+        assertEquals("Bevakas", sections.getValue("spa").status.value)
+        assertEquals("Bevakas", sections.getValue("sauna").status.value)
+        // The setup rows are gone: no warnings for the pool and the spa, and each keeps the line on what SpotNav would do.
+        assertEquals(emptyList<LoadSettingsRows.Row>(), sections.getValue("pool").warnings)
+        assertEquals(emptyList<LoadSettingsRows.Row>(), sections.getValue("spa").warnings)
+        assertTrue(sections.getValue("pool").help != null && sections.getValue("spa").help != null)
     }
 
-    @Test fun thePowerIsEnteredLearnedOrTypical() {
-        assertEquals("2,0 kW, angiven", sv.powerWords(2.0, 3.0, "learned"))
-        assertEquals("3,0 kW, inlärd", sv.powerWords(null, 3.0, "learned"))
-        assertEquals("3,0 kW, vanligt värde tills den är inlärd", sv.powerWords(null, 3.0, "typical"))
-        assertEquals("Inte angiven", sv.powerWords(null, null, null))
+    @Test fun aRelaySaunaWithoutItsSafetyMeasureStaysInView() {
+        val sauna = sv.sections(read("heat_card/controlled.json")).first { it.kind == "sauna" }
+        assertEquals(listOf(LoadSettingsRows.Row("Aggregatets eget säkerhetsskydd", "Nej, eller vet inte")), sauna.warnings)
+        // Declared: nothing to warn about.
+        val declared = read("heat_card/controlled.json").let { it.copy(sauna = it.sauna!!.copy(safetyDeclared = true)) }
+        assertEquals(emptyList<LoadSettingsRows.Row>(), sv.sections(declared).first { it.kind == "sauna" }.warnings)
     }
 }

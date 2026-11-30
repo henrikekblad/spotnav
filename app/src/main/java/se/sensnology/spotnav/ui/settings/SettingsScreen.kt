@@ -115,7 +115,6 @@ internal class SettingsScreen(shell: ScreenShell) : ScreenPart(shell) {
         // A holder of this build of the screen: `show` builds the screen anew each time it is called.
         val sunHolder = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
         sunSetting = sunHolder
-        displayCard.body.addView(sunHolder)
         // The market and its money: controls while unpaired, an overview while paired.
         val priceCard = card(content, t(R.string.section_electricity_price), R.drawable.ic_price_table)
         // The charger these settings are for: the one the main screen shows, or with several paired
@@ -191,6 +190,8 @@ internal class SettingsScreen(shell: ScreenShell) : ScreenPart(shell) {
         // Widget appearance, not operation: in the Display card, under the chart's time axis.
         val display = addWidgetDisplayControls(displayCard.body, old) { applyLocal() }
         if (display.offered) readShowPlan = { display.showPlan() }
+        // The display's niche rows go under "Visa mer", last in the card.
+        displayCard.body.addView(sunHolder)
         // The instance, everything it hands over, and where the integration comes from.
         // A paired charger's vehicles, charger, site and solar come after the phone's own settings
         // and right before the Home Assistant card, in the order the Home Assistant card has them.
@@ -206,6 +207,7 @@ internal class SettingsScreen(shell: ScreenShell) : ScreenPart(shell) {
         }
         val pairedCards = settingsProfile?.let {
             PairedSettingsCards(scope = this, parent = content, chargerName = chargerName(it), chargerTabs = chargerTabs)
+                .apply { homeAssistantUrl = it.baseUrl }
         }
         // The home battery and the heat, after the site's cards: drawn only where Home Assistant offers them.
         val siteCards = (settingsProfile ?: shownSite)?.let { SiteSettingsCards(scope = this, parent = content) }
@@ -401,7 +403,9 @@ internal class SettingsScreen(shell: ScreenShell) : ScreenPart(shell) {
                 viewRead = { done -> session.siteView(done) },
                 homeAssistant = settingsProfile.baseUrl,
                 // A 3.0 list in place of the old priority controls; without one they stay.
-                onPriority = { pairedCards.setPriorityList(it) }
+                onPriority = { pairedCards.setPriorityList(it) },
+                // Without a battery card, no export at negative prices goes in the site's card.
+                onExport = { pairedCards.setExport(it) }
             )
             pairedCards.attachGuest { amountKwh, done ->
                 session.updateGuest(amountKwh) { outcome ->
@@ -693,13 +697,16 @@ internal class SettingsScreen(shell: ScreenShell) : ScreenPart(shell) {
         if (!offered) return
         val preference = ChartSunPreference.of(context)
         val names = listOf(t(R.string.site_on), t(R.string.site_off))
-        settingRow(holder, t(R.string.chart_sun), names[if (preference.shown()) 0 else 1]) {
+        // A chart nicety most never change: under "Visa mer".
+        val more = foldBody()
+        settingRow(more, t(R.string.chart_sun), names[if (preference.shown()) 0 else 1]) {
             chooseOne(t(R.string.chart_sun), names, if (preference.shown()) 0 else 1, intro = t(R.string.chart_sun_help)) { index, done ->
                 done(null)
                 preference.save(index == 0)
                 showSunSetting(true)
             }
         }
+        showMoreFold(holder, "display", more)
     }
 
     /**
