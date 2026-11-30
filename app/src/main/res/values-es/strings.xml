@@ -1367,6 +1367,10 @@
   <string name="site_settings_heat_failed">No se pudieron leer los ajustes de calefacción.</string>
   <string name="site_settings_loads_in_home_assistant">Estas opciones las cambia un administrador en Home Assistant: los ajustes de la tarjeta de calor.</string>
   <string name="site_admin_in_home_assistant">Lo cambia un administrador en Home Assistant.</string>
+  <string name="settings_changed_in_home_assistant">Se cambia en Home Assistant.</string>
+  <string name="settings_show_more">Mostrar más</string>
+  <string name="settings_more_fees">Más cargos</string>
+  <string name="priority_place">%1$d de %2$d</string>
   <string name="site_settings_heat_add_in_home_assistant">La calefacción se configura en Home Assistant: Ajustes → Calefacción en la tarjeta de la casa o de la calefacción.</string>
   <string name="site_settings_offset_home_in_home_assistant">Responde en Home Assistant: en los ajustes de la tarjeta de calor, como administrador.</string>
   <!-- House details and Intäkt (step A4) -->

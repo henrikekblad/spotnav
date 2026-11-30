@@ -159,6 +159,9 @@ internal object PairedOverview {
         /** Whether the start and stop row shows (a missing name reads as not specified). */
         val showsStartStop: Boolean get() = summary != null
 
+        /** Whether start and stop is missing: the one setup row the settings keep in view, as something is wrong. */
+        val startStopMissing: Boolean get() = summary != null && summary.startStopName == null
+
         /** How the current is set in the integration's own words, or `null` to keep the two-word answer. */
         val summaryPath: DashboardSummary.CurrentPath? get() = summary?.currentPath
 

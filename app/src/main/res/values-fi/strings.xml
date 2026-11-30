@@ -1359,6 +1359,10 @@
   <string name="site_settings_heat_failed">Lämmön asetuksia ei voitu lukea.</string>
   <string name="site_settings_loads_in_home_assistant">Näitä asetuksia muuttaa ylläpitäjä Home Assistantissa: lämpökortin asetuksista.</string>
   <string name="site_admin_in_home_assistant">Ylläpitäjä muuttaa tämän Home Assistantissa.</string>
+  <string name="settings_changed_in_home_assistant">Muutetaan Home Assistantissa.</string>
+  <string name="settings_show_more">Näytä lisää</string>
+  <string name="settings_more_fees">Muut maksut</string>
+  <string name="priority_place">%1$d / %2$d</string>
   <string name="site_settings_heat_add_in_home_assistant">Lämmitys otetaan käyttöön Home Assistantissa: Asetukset → Lämmitys talo- tai lämmityskortilla.</string>
   <string name="site_settings_offset_home_in_home_assistant">Vastaa Home Assistantissa: lämpökortin asetuksissa, ylläpitäjänä.</string>
   <!-- House details and Intäkt (step A4) -->

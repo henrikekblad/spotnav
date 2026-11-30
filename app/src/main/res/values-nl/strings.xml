@@ -1359,6 +1359,10 @@
   <string name="site_settings_heat_failed">De verwarmingsinstellingen konden niet worden gelezen.</string>
   <string name="site_settings_loads_in_home_assistant">Deze instellingen wijzigt een beheerder in Home Assistant: de instellingen van de warmtekaart.</string>
   <string name="site_admin_in_home_assistant">Een beheerder wijzigt dit in Home Assistant.</string>
+  <string name="settings_changed_in_home_assistant">Wordt gewijzigd in Home Assistant.</string>
+  <string name="settings_show_more">Meer tonen</string>
+  <string name="settings_more_fees">Overige kosten</string>
+  <string name="priority_place">%1$d van %2$d</string>
   <string name="site_settings_heat_add_in_home_assistant">Verwarming stel je in Home Assistant in: Instellingen → Verwarming op de huis- of verwarmingskaart.</string>
   <string name="site_settings_offset_home_in_home_assistant">Antwoord in Home Assistant: in de instellingen van de warmtekaart, als beheerder.</string>
   <!-- House details and Intäkt (step A4) -->

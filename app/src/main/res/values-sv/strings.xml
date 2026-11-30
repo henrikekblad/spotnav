@@ -1359,6 +1359,10 @@
   <string name="site_settings_heat_failed">Värmeinställningarna kunde inte läsas.</string>
   <string name="site_settings_loads_in_home_assistant">De här inställningarna ändras av en administratör i Home Assistant: värmekortets inställningar.</string>
   <string name="site_admin_in_home_assistant">Ändras av en administratör i Home Assistant.</string>
+  <string name="settings_changed_in_home_assistant">Ändras i Home Assistant.</string>
+  <string name="settings_show_more">Visa mer</string>
+  <string name="settings_more_fees">Fler avgifter</string>
+  <string name="priority_place">%1$d av %2$d</string>
   <string name="site_settings_heat_add_in_home_assistant">Värme ställs in i Home Assistant: Inställningar → Värme på hus- eller värmekortet.</string>
   <string name="site_settings_offset_home_in_home_assistant">Svara i Home Assistant: värmekortets inställningar, som administratör.</string>
   <!-- House details and Intäkt (step A4) -->

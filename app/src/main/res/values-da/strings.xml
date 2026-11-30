@@ -1359,6 +1359,10 @@
   <string name="site_settings_heat_failed">Varmeindstillingerne kunne ikke læses.</string>
   <string name="site_settings_loads_in_home_assistant">Disse indstillinger ændres af en administrator i Home Assistant: varmekortets indstillinger.</string>
   <string name="site_admin_in_home_assistant">Ændres af en administrator i Home Assistant.</string>
+  <string name="settings_changed_in_home_assistant">Ændres i Home Assistant.</string>
+  <string name="settings_show_more">Vis mere</string>
+  <string name="settings_more_fees">Flere afgifter</string>
+  <string name="priority_place">%1$d af %2$d</string>
   <string name="site_settings_heat_add_in_home_assistant">Varme sættes op i Home Assistant: Indstillinger → Varme på hus- eller varmekortet.</string>
   <string name="site_settings_offset_home_in_home_assistant">Svar i Home Assistant: varmekortets indstillinger, som administrator.</string>
   <!-- House details and Intäkt (step A4) -->

@@ -1359,6 +1359,10 @@
   <string name="site_settings_heat_failed">Die Heizungseinstellungen konnten nicht gelesen werden.</string>
   <string name="site_settings_loads_in_home_assistant">Diese Einstellungen ändert ein Administrator in Home Assistant: in den Einstellungen der Wärmekarte.</string>
   <string name="site_admin_in_home_assistant">Wird von einem Administrator in Home Assistant geändert.</string>
+  <string name="settings_changed_in_home_assistant">Wird in Home Assistant geändert.</string>
+  <string name="settings_show_more">Mehr anzeigen</string>
+  <string name="settings_more_fees">Weitere Gebühren</string>
+  <string name="priority_place">%1$d von %2$d</string>
   <string name="site_settings_heat_add_in_home_assistant">Die Heizung wird in Home Assistant eingerichtet: Einstellungen → Heizung auf der Haus- oder Heizungskarte.</string>
   <string name="site_settings_offset_home_in_home_assistant">Antworte in Home Assistant: in den Einstellungen der Wärmekarte, als Administrator.</string>
   <!-- House details and Intäkt (step A4) -->

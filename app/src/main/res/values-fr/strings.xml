@@ -1367,6 +1367,10 @@
   <string name="site_settings_heat_failed">Les réglages du chauffage n\'ont pas pu être lus.</string>
   <string name="site_settings_loads_in_home_assistant">Ces réglages sont modifiés par un administrateur dans Home Assistant : les réglages de la carte chaleur.</string>
   <string name="site_admin_in_home_assistant">Un administrateur le modifie dans Home Assistant.</string>
+  <string name="settings_changed_in_home_assistant">Se modifie dans Home Assistant.</string>
+  <string name="settings_show_more">Afficher plus</string>
+  <string name="settings_more_fees">Autres frais</string>
+  <string name="priority_place">%1$d sur %2$d</string>
   <string name="site_settings_heat_add_in_home_assistant">Le chauffage se configure dans Home Assistant : Paramètres → Chauffage sur la carte de la maison ou du chauffage.</string>
   <string name="site_settings_offset_home_in_home_assistant">Répondez dans Home Assistant : dans les réglages de la carte chauffage, en administrateur.</string>
   <!-- House details and Intäkt (step A4) -->

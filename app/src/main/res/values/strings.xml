@@ -1372,6 +1372,10 @@
   <string name="site_settings_heat_failed">The heat settings could not be read.</string>
   <string name="site_settings_loads_in_home_assistant">These settings are changed by an administrator in Home Assistant: the heat card\'s settings.</string>
   <string name="site_admin_in_home_assistant">An administrator changes it in Home Assistant.</string>
+  <string name="settings_changed_in_home_assistant">Changed in Home Assistant.</string>
+  <string name="settings_show_more">Show more</string>
+  <string name="settings_more_fees">More fees</string>
+  <string name="priority_place">%1$d of %2$d</string>
   <string name="site_settings_heat_add_in_home_assistant">Heating is set up in Home Assistant: Settings → Heating on the house or heat card.</string>
   <string name="site_settings_offset_home_in_home_assistant">Answer in Home Assistant: the heat card\'s settings, as an administrator.</string>
   <!-- House details and Intäkt (step A4) -->
