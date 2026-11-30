@@ -90,7 +90,7 @@ internal data class HouseHistory(
         val savingBattery: Double? = null,
         val savingCar: Double? = null,
         val savingHeat: Double? = null,
-        /** What the battery earned under its own control, and what SpotNav's plan would have earned on the same days. */
+        /** A day's: the battery's arbitrage; a month's or a year's: its saving against no battery over the reviewed days (`null` on an unreviewed day), and what SpotNav's plan would have saved. */
         val ownBattery: Double? = null,
         val wouldBattery: Double? = null,
         /** What the sun gave in the bucket (minor unit): a site without a battery's hours, or a reviewed day's figure;
@@ -107,7 +107,7 @@ internal data class HouseHistory(
         val carControlledDays: Int? = null
     )
 
-    /** What the battery's own control earned over the period's such days, and what SpotNav's plan would have (`null`: none reviewed). */
+    /** The battery's own saving against no battery over the period's reviewed days, and what the plan would have saved; an older Home Assistant sends the arbitrage here. */
     /** What the sun gave over [days] of the period's [periodDays] days before today ([estimatedDays] of them estimated); minor unit. */
     data class Sun(val gave: Double, val days: Int, val periodDays: Int, val estimatedDays: Int)
 

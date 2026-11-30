@@ -76,7 +76,12 @@ internal object HouseEarn {
         parts(history).filter { it != EarnPart.WOULD || wouldDrawn(history) }.map { part ->
             val word = text.words.say(part.word)
             val total = partTotal(history, part)
-            part to (if (total == null) word else "$word ${text.amount(total, money)}")
+            val said = if (total == null) word else "$word ${text.amount(total, money)}"
+            // The battery's own saving counts reviewed days only: a month or a year says over how many, as its period line.
+            val control = history.ownControl
+            part to if (part == EarnPart.OWN && total != null && control != null && history.period != HistoryKind.DAY) {
+                text.words.say("house.periodLine.days", "part" to said, "days" to control.days.toString())
+            } else said
         }
 
     /** The legend as the bars' series: the plan's figure hatched. */
@@ -114,9 +119,11 @@ internal object HouseEarn {
                 slots += 1
             }
             // The battery's figure explained in place of its two parts, where the backend kept it.
+            // A month's or a year's own part is the saving against no battery, not that trade, so it is said beside it.
+            val day = history.period == HistoryKind.DAY
             val flow = bucket.batteryFlow?.takeIf { EarnPart.BATTERY in drawn || EarnPart.OWN in drawn }?.let { HouseGraph.flowWords(text, it, money) }
             val said = figures
-                .filter { (part, _) -> flow == null || (part != EarnPart.BATTERY && part != EarnPart.OWN) }
+                .filter { (part, _) -> flow == null || (part != EarnPart.BATTERY && (part != EarnPart.OWN || !day)) }
                 .map { (part, value) -> "${text.words.say(part.word)} ${text.amount(value, money)}" }
                 .toMutableList()
             if (flow != null) said.add(0, flow)
@@ -141,14 +148,15 @@ internal object HouseEarn {
         val hourly = parts.filter { it !in DAY_PARTS }
         if (day && !hasBars(history, hourly) && hourly.isNotEmpty() && !running) notes += words.say("house.earn.note.noHours")
         if (EarnPart.OWN in parts) {
+            // The own part is the review's saving against no battery, a whole day's: a day's hours show its trade.
             val control = history.ownControl
-            if (control != null && control.would != null) {
-                if (day) notes += words.say("house.earn.note.wouldDay", "amount" to text.amount(control.would, money))
-                else if (control.wouldDays < control.days) {
-                    notes += words.say("house.earn.note.wouldDays", "reviewed" to control.wouldDays.toString(), "days" to control.days.toString())
-                }
-            } else if (control != null) {
-                notes += words.say(if (running && day) "house.earn.note.wouldTonight" else "house.earn.note.wouldNone")
+            if (day && history.buckets.any { it.ownBattery != null }) notes += words.say("house.earn.note.ownHours")
+            if (control == null) {
+                notes += words.say(if (running && day) "house.earn.note.ownTonight" else "house.earn.note.ownNone")
+            } else if (day) {
+                if (control.would != null) notes += words.say("house.earn.note.wouldDay", "amount" to text.amount(control.would, money))
+            } else {
+                notes += words.say("house.earn.note.ownDays", "days" to control.days.toString())
             }
         }
         if (EarnPart.CAR in parts) notes += words.say(if (day) "house.earn.note.carHour" else "house.earn.note.carDay")

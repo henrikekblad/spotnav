@@ -40,18 +40,18 @@ class HouseEarnTest {
         val month = history("villa_month.json")
         // The battery under its own control: its own part and the plan's would-be figure, no arbitrage of SpotNav's.
         assertEquals(listOf(EarnPart.OWN, EarnPart.HEAT, EarnPart.CAR, EarnPart.SUN, EarnPart.WOULD), HouseEarn.parts(month))
-        assertEquals(2625.0, HouseEarn.partTotal(month, EarnPart.OWN)!!, 0.0)
-        assertEquals(3225.0, HouseEarn.partTotal(month, EarnPart.WOULD)!!, 0.0)
+        assertEquals(2400.0, HouseEarn.partTotal(month, EarnPart.OWN)!!, 0.0)
+        assertEquals(3000.0, HouseEarn.partTotal(month, EarnPart.WOULD)!!, 0.0)
         assertEquals(1960.0, HouseEarn.partTotal(month, EarnPart.CAR)!!, 0.0)
         assertEquals(120.0, HouseEarn.partTotal(month, EarnPart.HEAT)!!, 0.0)
         assertNull(HouseEarn.partTotal(month, EarnPart.BATTERY))
         // The headline never counts what the plan would have earned: nothing was done.
-        assertEquals(2625.0 + 120 + 1960 + 9100, HouseEarn.total(month, emptySet())!!, 0.0)
+        assertEquals(2400.0 + 120 + 1960 + 9100, HouseEarn.total(month, emptySet())!!, 0.0)
         assertEquals(2080.0, HouseEarn.total(month, setOf("own", "sun"))!!, 0.0)
         assertNull(HouseEarn.total(month, setOf("own", "heat", "car", "sun")))
         val own = controlled(month)
         assertEquals(listOf(EarnPart.BATTERY, EarnPart.HEAT, EarnPart.CAR, EarnPart.SUN), HouseEarn.parts(own))
-        assertEquals(4705.0, HouseEarn.total(own, setOf("sun"))!!, 0.0)
+        assertEquals(4480.0, HouseEarn.total(own, setOf("sun"))!!, 0.0)
     }
 
     @Test fun anAnswerFromAHomeAssistantBeforeThePartsHasNothingToShowAndANonsenseOneIsRefused() {
@@ -81,9 +81,9 @@ class HouseEarnTest {
         assertEquals(2, day.slotCount)
         assertTrue(day.words, day.words.startsWith("tors 12 nov"))
         assertTrue(day.words, day.words.contains("urladdat 5,0 kWh, värt 15 kr, minus 11 kr"))
-        assertTrue(day.words, day.words.endsWith(" · Värme 0,60 kr · Bil 2,70 kr · Sol 7,00 kr · SpotNav skulle ha sparat 4,75 kr"))
+        assertTrue(day.words, day.words.endsWith(" · Värme 0,60 kr · Bil 2,70 kr · Sol 7,00 kr · SpotNav skulle ha sparat 5,00 kr"))
         // Today (the 16th) is not reviewed yet: no would-be lane; a day before any figure says so.
-        assertEquals(listOf(listOf("own", "car")), lanes(all.first { it.key == "2026-11-16" }).map { it.first })
+        assertEquals(listOf(listOf("car")), lanes(all.first { it.key == "2026-11-16" }).map { it.first })
         assertEquals("sön 1 nov: ingen siffra", all[0].words)
         assertTrue(all[0].lanes.isEmpty())
         // A part hidden leaves the stack; with the plan's figure hidden the stack takes the bar's whole width.
@@ -124,41 +124,42 @@ class HouseEarnTest {
         val month = history("villa_month.json")
         val legend = HouseEarn.legend(month, text(), month.money)
         assertEquals(
-            listOf("Batteri, egen styrning 26 kr", "Värme 1,20 kr", "Bil 20 kr", "Sol 91 kr", "SpotNav skulle ha sparat 32 kr"),
+            listOf("Batteri, egen styrning 24 kr (6 d)", "Värme 1,20 kr", "Bil 20 kr", "Sol 91 kr", "SpotNav skulle ha sparat 30 kr"),
             legend.map { it.second }
         )
         assertEquals(EarnPart.WOULD, legend.last().first)
         // A day's hours have the plan's figure in words alone: no toggle for it.
         val day = history("villa_day.json")
         assertFalse(HouseEarn.legend(day, text(), day.money).any { it.first == EarnPart.WOULD })
-        assertTrue(HouseEarn.notes(text(), day, emptySet(), day.money).any { it.startsWith("På batteriet skulle SpotNav ha sparat 4,75 kr") })
+        assertTrue(HouseEarn.notes(text(), day, emptySet(), day.money).any { it.startsWith("På batteriet skulle SpotNav ha sparat 5,00 kr") })
     }
 
     @Test fun theNotesSayWhatEachFigureCounts() {
         val month = history("villa_month.json")
         assertEquals(
-            "Vad SpotNav skulle ha sparat är känt för 6 av 7 dagar; övriga räknas som de gick. " +
+            "Batteri, egen styrning är vad batteriet sparade mot inget batteri, med förlusterna, samma som Batteriet sparade. Bara granskade dagar räknas (6). " +
                 "Bilens besparing räknas på dagen då laddningen startade. Värmens besparing är en uppskattning.",
             HouseEarn.notes(text(), month, setOf("sun"), month.money).joinToString(" ")
         )
         assertFalse(HouseEarn.notes(text(), month, setOf("car"), month.money).joinToString(" ").contains("Bilens"))
         val day = history("villa_day.json").let { it.copy(saving = it.saving!!.copy(heat = 60.0, heatDays = 1, total = 360.0)) }
         assertEquals(
-            "På batteriet skulle SpotNav ha sparat 4,75 kr den här dagen. Bilens besparing ligger på timmen då laddningen startade. " +
+            "Timmarna visar batteriets handel före förluster. Dagens summa är vad batteriet sparade mot inget batteri, med förlusterna och växelriktarens egen förbrukning. " +
+                "På batteriet skulle SpotNav ha sparat 5,00 kr den här dagen. Bilens besparing ligger på timmen då laddningen startade. " +
                 "Värmens besparing är en uppskattning för hela dagen och ritas inte per timme.",
             HouseEarn.notes(text(), day, setOf("sun"), day.money).joinToString(" ")
         )
         // The running day is reviewed tonight; a period with no day reviewed says it is not known.
-        val running = day.copy(today = day.date, ownControl = day.ownControl!!.copy(would = null, wouldDays = 0))
-        assertEquals("Vad SpotNav skulle ha sparat på batteriet räknas ut i natt.", HouseEarn.notes(text(), running, emptySet(), day.money)[0])
+        val running = day.copy(today = day.date, ownControl = null)
+        assertEquals("Vad batteriet sparade i dag mot inget batteri, och vad SpotNav skulle ha sparat, räknas ut i natt.", HouseEarn.notes(text(), running, emptySet(), day.money)[1])
         val past = running.copy(today = day.date.plusDays(5))
-        assertEquals("Vad SpotNav skulle ha sparat på batteriet är inte känt för perioden.", HouseEarn.notes(text(), past, emptySet(), day.money)[0])
+        assertEquals("Dagen är inte granskad, så vad batteriet sparade mot inget batteri är inte känt.", HouseEarn.notes(text(), past, emptySet(), day.money)[1])
         // An older day: its hours are no longer kept, its sums are.
         val old = day.copy(buckets = day.buckets.map { it.copy(saving = null, savingCar = null, ownBattery = null) }, today = day.date.plusDays(5))
         assertNull(bars(old))
-        assertEquals(735.0, HouseEarn.total(old, setOf("sun"))!!, 0.0)
+        assertEquals(760.0, HouseEarn.total(old, setOf("sun"))!!, 0.0)
         // The sun is a whole day's figure, like the heat: it does not make up for the hours.
-        assertEquals(735.0 + 700, HouseEarn.total(old, emptySet())!!, 0.0)
+        assertEquals(760.0 + 700, HouseEarn.total(old, emptySet())!!, 0.0)
         assertTrue(HouseEarn.notes(text(), old, emptySet(), day.money)[0].startsWith("Den här dagen saknar timvärden (de sparas i 40 dagar)."))
     }
 
@@ -168,8 +169,8 @@ class HouseEarnTest {
         assertEquals(listOf(EarnPart.OWN, EarnPart.HEAT, EarnPart.CAR, EarnPart.SUN, EarnPart.WOULD), HouseEarn.parts(month))
         assertEquals(700.0, month.buckets.first { it.key == "2026-11-03" }.sunGave!!, 0.0)
         assertEquals(9100.0, HouseEarn.partTotal(month, EarnPart.SUN)!!, 0.0)
-        assertEquals(2625.0 + 120 + 1960 + 9100, HouseEarn.total(month, emptySet())!!, 0.0)
-        assertEquals(2625.0 + 120 + 1960, HouseEarn.total(month, setOf("sun"))!!, 0.0)
+        assertEquals(2400.0 + 120 + 1960 + 9100, HouseEarn.total(month, emptySet())!!, 0.0)
+        assertEquals(2400.0 + 120 + 1960, HouseEarn.total(month, setOf("sun"))!!, 0.0)
         assertTrue(HouseEarn.legend(month, text(), month.money).any { it.first == EarnPart.SUN && it.second == "Sol 91 kr" })
         val day12 = bars(month)!!.first { it.key == "2026-11-12" }
         assertEquals(listOf(listOf("own", "heat", "car", "sun") to 0, listOf("would") to 1), lanes(day12))

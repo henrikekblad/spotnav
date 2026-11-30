@@ -1361,9 +1361,10 @@
   <string name="card_house_earn_bar_none" formatted="false">{when}: ingen siffra</string>
   <string name="card_house_earn_note_no_hours" formatted="false">Den här dagen saknar timvärden (de sparas i 40 dagar).</string>
   <string name="card_house_earn_note_would_day" formatted="false">På batteriet skulle SpotNav ha sparat {amount} den här dagen.</string>
-  <string name="card_house_earn_note_would_days" formatted="false">Vad SpotNav skulle ha sparat är känt för {reviewed} av {days} dagar; övriga räknas som de gick.</string>
-  <string name="card_house_earn_note_would_tonight" formatted="false">Vad SpotNav skulle ha sparat på batteriet räknas ut i natt.</string>
-  <string name="card_house_earn_note_would_none" formatted="false">Vad SpotNav skulle ha sparat på batteriet är inte känt för perioden.</string>
+  <string name="card_house_earn_note_own_hours" formatted="false">Timmarna visar batteriets handel före förluster. Dagens summa är vad batteriet sparade mot inget batteri, med förlusterna och växelriktarens egen förbrukning.</string>
+  <string name="card_house_earn_note_own_tonight" formatted="false">Vad batteriet sparade i dag mot inget batteri, och vad SpotNav skulle ha sparat, räknas ut i natt.</string>
+  <string name="card_house_earn_note_own_none" formatted="false">Dagen är inte granskad, så vad batteriet sparade mot inget batteri är inte känt.</string>
+  <string name="card_house_earn_note_own_days" formatted="false">Batteri, egen styrning är vad batteriet sparade mot inget batteri, med förlusterna, samma som Batteriet sparade. Bara granskade dagar räknas ({days}).</string>
   <string name="card_house_earn_note_car_hour" formatted="false">Bilens besparing ligger på timmen då laddningen startade.</string>
   <string name="card_house_earn_note_car_day" formatted="false">Bilens besparing räknas på dagen då laddningen startade.</string>
   <string name="card_house_earn_note_heat_day" formatted="false">Värmens besparing är en uppskattning för hela dagen och ritas inte per timme.</string>

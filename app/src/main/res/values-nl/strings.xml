@@ -1361,9 +1361,10 @@
   <string name="card_house_earn_bar_none" formatted="false">{when}: geen cijfer</string>
   <string name="card_house_earn_note_no_hours" formatted="false">Deze dag heeft geen uurwaarden (ze worden 40 dagen bewaard).</string>
   <string name="card_house_earn_note_would_day" formatted="false">Met de batterij zou SpotNav deze dag {amount} hebben bespaard.</string>
-  <string name="card_house_earn_note_would_days" formatted="false">Wat SpotNav zou hebben bespaard is bekend voor {reviewed} van {days} dagen; de overige tellen zoals ze gingen.</string>
-  <string name="card_house_earn_note_would_tonight" formatted="false">Wat SpotNav met de batterij zou hebben bespaard wordt vannacht berekend.</string>
-  <string name="card_house_earn_note_would_none" formatted="false">Wat SpotNav met de batterij zou hebben bespaard is voor deze periode niet bekend.</string>
+  <string name="card_house_earn_note_own_hours" formatted="false">De uren tonen de handel van de batterij vóór verliezen. Het dagtotaal is wat de batterij bespaarde tegenover geen batterij, met de verliezen en het eigen verbruik van de omvormer.</string>
+  <string name="card_house_earn_note_own_tonight" formatted="false">Wat de batterij vandaag bespaarde tegenover geen batterij, en wat SpotNav zou hebben bespaard, wordt vannacht berekend.</string>
+  <string name="card_house_earn_note_own_none" formatted="false">Deze dag is niet beoordeeld, dus wat de batterij bespaarde tegenover geen batterij is niet bekend.</string>
+  <string name="card_house_earn_note_own_days" formatted="false">Batterij, eigen sturing is wat de batterij bespaarde tegenover geen batterij, met de verliezen, hetzelfde als De batterij bespaarde. Alleen beoordeelde dagen tellen ({days}).</string>
   <string name="card_house_earn_note_car_hour" formatted="false">De besparing van de auto staat in het uur waarin het laden begon.</string>
   <string name="card_house_earn_note_car_day" formatted="false">De besparing van de auto telt op de dag waarop het laden begon.</string>
   <string name="card_house_earn_note_heat_day" formatted="false">De besparing van de warmte is een schatting voor de hele dag en heeft geen uurstaaf.</string>

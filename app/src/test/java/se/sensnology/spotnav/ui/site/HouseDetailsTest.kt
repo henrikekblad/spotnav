@@ -82,9 +82,9 @@ class HouseDetailsTest {
         assertEquals(74.0, month.review!!.perfect!!.shares["balanced"]!!, 1.0)
         assertEquals(0.5, month.forecast.house!!.mae, 0.0)
         assertNull(month.forecast.soc)
-        assertEquals(7, month.ownControl!!.days)
+        assertEquals(6, month.ownControl!!.days)
         assertEquals(1960.0, month.saving!!.car!!, 0.0)
-        assertEquals(375.0, month.buckets.first { it.key == "2026-11-12" }.ownBattery!!, 0.0)
+        assertEquals(400.0, month.buckets.first { it.key == "2026-11-12" }.ownBattery!!, 0.0)
         assertNull(history("house_alone_year.json").review)
         // Each day's ways against no battery, who controlled it, and the days SpotNav controlled the car.
         val last = month.review!!.byDay.last()
