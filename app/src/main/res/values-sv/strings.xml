@@ -441,6 +441,9 @@
   <string name="notify_group_spa">Spa</string>
   <string name="notify_group_sauna">Bastu</string>
   <string name="notify_event_pool_season">Poolsäsongen</string>
+  <string name="notify_group_safety">Säkerhet</string>
+  <string name="notify_event_safety">Säkerhetsmeddelanden</string>
+  <string name="notify_safety_title">SpotNav · Säkerhet</string>
   <string name="notify_at_risk_help">Också ett spabad eller ett bastupass som inte blir klart till sin tid.</string>
   <string name="notify_pool_season_title">SpotNav · Pool</string>
   <string name="notify_pool_season_message">Vattnet har legat runt 10 °C i tre dagar – dags att stänga poolsäsongen?</string>

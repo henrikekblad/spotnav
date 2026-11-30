@@ -441,6 +441,9 @@
   <string name="notify_group_spa">Whirlpool</string>
   <string name="notify_group_sauna">Sauna</string>
   <string name="notify_event_pool_season">Poolsaison</string>
+  <string name="notify_group_safety">Sicherheit</string>
+  <string name="notify_event_safety">Sicherheitsmeldungen</string>
+  <string name="notify_safety_title">SpotNav · Sicherheit</string>
   <string name="notify_at_risk_help">Auch ein Whirlpool-Bad oder ein Saunagang, der nicht rechtzeitig fertig wird.</string>
   <string name="notify_pool_season_title">SpotNav · Pool</string>
   <string name="notify_pool_season_message">Das Wasser liegt seit drei Tagen bei etwa 10 °C – Zeit, die Poolsaison zu schließen?</string>
