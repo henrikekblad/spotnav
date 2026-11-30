@@ -22,7 +22,9 @@ internal object PhoneNotificationsEdit {
      * Home Assistant lists, has it.
      */
     fun groups(loads: PhoneNotifications.Loads, events: List<String> = emptyList()): List<EventGroup> = buildList {
-        if (loads.chargers > 0) add(EventGroup(Group.CHARGING, CHARGER_EVENTS))
+        // (The charger's unread current is a charger's event of a Home Assistant that lists it.)
+        val unread = listOf(PhoneNotificationsCall.CHARGER_UNREAD).filter { it in events }
+        if (loads.chargers > 0) add(EventGroup(Group.CHARGING, CHARGER_EVENTS + unread))
         if (loads.pool) add(EventGroup(Group.POOL, listOf(PhoneNotificationsCall.POOL_SEASON)))
         if (loads.chargers == 0 && loads.spa) {
             add(EventGroup(Group.SPA, listOf(NotificationEvent.PLAN_AT_RISK.wire)))

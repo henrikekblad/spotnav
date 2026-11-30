@@ -443,6 +443,8 @@
   <string name="notify_event_pool_season">Allaskausi</string>
   <string name="notify_group_safety">Turvallisuus</string>
   <string name="notify_event_safety">Turvallisuusilmoitukset</string>
+  <string name="notify_event_charger_unread">Laturin omaa virtaa ei voi lukea</string>
+  <string name="notify_safety_help">Kun SpotNavin hoitamaa suojausta ei voida varmistaa: mitä tarkistaa tai tehdä. Home Assistant lähettää ilmoituksen, joten jos Home Assistant itse pysähtyy, ilmoitusta ei voida lähettää.</string>
   <string name="notify_safety_title">SpotNav · Turvallisuus</string>
   <string name="notify_at_risk_help">Myös poreallas tai saunavuoro, joka ei ehdi valmiiksi ajallaan.</string>
   <string name="notify_pool_season_title">SpotNav · Allas</string>

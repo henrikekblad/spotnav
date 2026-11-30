@@ -58,6 +58,8 @@ class PhoneNotificationsEditTest {
             PhoneNotificationsEdit.groups(loads(chargers = 0), listOf("safety"))
         )
         assertEquals(emptyList<PhoneNotificationsEdit.EventGroup>(), PhoneNotificationsEdit.groups(loads(chargers = 0), listOf("pool_season")))
+        // The charger's unread current is one of the charger's events, where Home Assistant lists it.
+        assertEquals(chargerEvents + "charger_unread", PhoneNotificationsEdit.groups(loads(), listOf("charger_unread")).single().events)
         assertTrue(PhoneNotificationsEdit.atRiskHelp(loads(spa = true), "plan_at_risk"))
         assertFalse(PhoneNotificationsEdit.atRiskHelp(loads(), "plan_at_risk"))
         assertFalse(PhoneNotificationsEdit.atRiskHelp(loads(chargers = 0, spa = true), "plan_at_risk"))
@@ -102,7 +104,7 @@ class PhoneNotificationsEditTest {
             }
         }
         assertEquals("Av", NotificationsOverview.phone(read.copy(on = false), instant = false, texts = sv))
-        assertEquals("Var 15:e minut · 5 av 9 händelser", NotificationsOverview.phone(read, instant = false, texts = sv))
-        assertEquals("Direkt · 6 av 10 händelser", NotificationsOverview.phone(read.copy(loads = loads(pool = true)), instant = true, texts = sv))
+        assertEquals("Var 15:e minut · 6 av 10 händelser", NotificationsOverview.phone(read, instant = false, texts = sv))
+        assertEquals("Direkt · 7 av 11 händelser", NotificationsOverview.phone(read.copy(loads = loads(pool = true)), instant = true, texts = sv))
     }
 }

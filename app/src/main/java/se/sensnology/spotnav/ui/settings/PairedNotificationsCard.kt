@@ -180,6 +180,7 @@ internal class PairedNotificationsCard(scope: ViewScope, parent: LinearLayout, b
     private fun phoneEventName(event: String): String? = when (event) {
         PhoneNotificationsCall.POOL_SEASON -> t(R.string.notify_event_pool_season)
         PhoneNotificationsCall.SAFETY -> t(R.string.notify_event_safety)
+        PhoneNotificationsCall.CHARGER_UNREAD -> t(R.string.notify_event_charger_unread)
         else -> NotificationEvent.of(event)?.let { eventName(it) }
     }
 
@@ -210,6 +211,7 @@ internal class PairedNotificationsCard(scope: ViewScope, parent: LinearLayout, b
                 val name = phoneEventName(event) ?: continue
                 eventBoxes += event to checkbox(name, event in value.events).also { body.addView(it) }
                 if (PhoneNotificationsEdit.atRiskHelp(value.loads, event)) body.addView(muted(t(R.string.notify_at_risk_help), bottom = 4))
+                if (event == PhoneNotificationsCall.SAFETY) body.addView(muted(t(R.string.notify_safety_help), bottom = 4))
             }
         }
         val chargerBoxes = if (PhoneNotificationsEdit.asksChargers(value)) {

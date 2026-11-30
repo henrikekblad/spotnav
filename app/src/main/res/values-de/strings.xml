@@ -443,6 +443,8 @@
   <string name="notify_event_pool_season">Poolsaison</string>
   <string name="notify_group_safety">Sicherheit</string>
   <string name="notify_event_safety">Sicherheitsmeldungen</string>
+  <string name="notify_event_charger_unread">Der eigene Strom der Wallbox ist nicht lesbar</string>
+  <string name="notify_safety_help">Wenn ein Schutz, den SpotNav ausführt, nicht bestätigt werden kann: was zu prüfen oder zu tun ist. Gesendet von Home Assistant; wenn Home Assistant selbst stoppt, kann keine Meldung gesendet werden.</string>
   <string name="notify_safety_title">SpotNav · Sicherheit</string>
   <string name="notify_at_risk_help">Auch ein Whirlpool-Bad oder ein Saunagang, der nicht rechtzeitig fertig wird.</string>
   <string name="notify_pool_season_title">SpotNav · Pool</string>

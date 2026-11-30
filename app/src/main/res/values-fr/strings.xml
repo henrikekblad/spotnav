@@ -449,6 +449,8 @@
   <string name="notify_event_pool_season">Saison de la piscine</string>
   <string name="notify_group_safety">Sécurité</string>
   <string name="notify_event_safety">Avis de sécurité</string>
+  <string name="notify_event_charger_unread">Le courant de la borne ne peut pas être lu</string>
+  <string name="notify_safety_help">Lorsqu’une protection assurée par SpotNav ne peut pas être vérifiée : ce qu’il faut contrôler ou faire. Envoyé par Home Assistant : si Home Assistant lui-même s’arrête, aucun avis ne peut être envoyé.</string>
   <string name="notify_safety_title">SpotNav · Sécurité</string>
   <string name="notify_at_risk_help">Aussi un bain de spa ou une séance de sauna qui ne sera pas prêt à temps.</string>
   <string name="notify_pool_season_title">SpotNav · Piscine</string>

@@ -443,6 +443,8 @@
   <string name="notify_event_pool_season">Poolsæsonen</string>
   <string name="notify_group_safety">Sikkerhed</string>
   <string name="notify_event_safety">Sikkerhedsbeskeder</string>
+  <string name="notify_event_charger_unread">Laderens egen strøm kan ikke aflæses</string>
+  <string name="notify_safety_help">Når en beskyttelse, som SpotNav står for, ikke kan bekræftes: hvad du skal kontrollere eller gøre. Sendes af Home Assistant, så hvis Home Assistant selv stopper, kan der ikke sendes nogen besked.</string>
   <string name="notify_safety_title">SpotNav · Sikkerhed</string>
   <string name="notify_at_risk_help">Også et spabad eller et saunabad, der ikke bliver klar til tiden.</string>
   <string name="notify_pool_season_title">SpotNav · Pool</string>
