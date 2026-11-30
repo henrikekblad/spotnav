@@ -2165,4 +2165,7 @@
   <string name="card_heat_load_no_later" formatted="false">Binnen de komende twee dagen past geen later tijdstip.</string>
   <string name="card_heat_load_invalid" formatted="false">Die waarde kan niet worden gebruikt.</string>
   <string name="card_heat_load_not_supported" formatted="false">Het is op deze locatie niet meer ingesteld.</string>
+  <string name="card_house_flow_heading" formatted="false">Energie vandaag tot nu</string>
+  <string name="card_house_flow_heading_day" formatted="false">Energie {day}</string>
+  <string name="card_house_flow_through" formatted="false">Tot {time}.</string>
 </resources>

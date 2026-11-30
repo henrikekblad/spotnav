@@ -2165,4 +2165,7 @@
   <string name="card_heat_load_no_later" formatted="false">Ingen senare tid ryms de närmaste två dygnen.</string>
   <string name="card_heat_load_invalid" formatted="false">Det värdet går inte att använda.</string>
   <string name="card_heat_load_not_supported" formatted="false">Den är inte längre inställd på den här platsen.</string>
+  <string name="card_house_flow_heading" formatted="false">Energi i dag hittills</string>
+  <string name="card_house_flow_heading_day" formatted="false">Energi {day}</string>
+  <string name="card_house_flow_through" formatted="false">Fram till {time}.</string>
 </resources>

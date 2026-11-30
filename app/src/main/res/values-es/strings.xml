@@ -2173,4 +2173,7 @@
   <string name="card_heat_load_no_later" formatted="false">Ninguna hora posterior cabe en los próximos dos días.</string>
   <string name="card_heat_load_invalid" formatted="false">Ese valor no se puede usar.</string>
   <string name="card_heat_load_not_supported" formatted="false">Ya no está configurado en este sitio.</string>
+  <string name="card_house_flow_heading" formatted="false">Energía hoy hasta ahora</string>
+  <string name="card_house_flow_heading_day" formatted="false">Energía {day}</string>
+  <string name="card_house_flow_through" formatted="false">Hasta las {time}.</string>
 </resources>

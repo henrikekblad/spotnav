@@ -99,6 +99,7 @@ internal class HousePage(
     private val sankey = SankeyView(context, text, colours.energy).apply { onOpen = ::openLoads }
     private val tiles = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
     private val flowHint = note()
+    private val flowThrough = note()
     private val flowTitle = cardTitle("")
     private val flowGroup = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
@@ -199,6 +200,7 @@ internal class HousePage(
         body.addView(learning, wide().apply { topMargin = dp(4) })
         flowGroup.addView(cardHeading(R.drawable.ic_tab_flow, flowTitle), wide())
         flowGroup.addView(flowStatus, wide().apply { topMargin = dp(8) })
+        flowGroup.addView(flowThrough, wide().apply { topMargin = dp(4) })
         flowGroup.addView(sankey, wide().apply { topMargin = dp(8) })
         flowGroup.addView(tiles, wide().apply { topMargin = dp(8) })
         flowGroup.addView(flowHint, wide().apply { topMargin = dp(8) })
@@ -332,9 +334,14 @@ internal class HousePage(
 
     /** The Energy flow box: its heading, then the diagram, or the line saying why there is none, or the tiles. */
     private fun renderFlow(house: House) {
-        flowTitle.text = words.say("house.tab.flow")
         val content = FlowModel.content(choice, house, flowHistory(), flowFailure())
+        flowTitle.text = FlowModel.heading(text, choice, content)
         flowStatus.visibility = View.GONE
+        flowThrough.visibility = View.GONE
+        FlowModel.throughNote(text, choice, content, house.zone)?.let {
+            flowThrough.text = it
+            flowThrough.visibility = View.VISIBLE
+        }
         sankey.visibility = View.GONE
         tiles.visibility = View.GONE
         flowHint.visibility = View.GONE

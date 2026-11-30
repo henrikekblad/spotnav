@@ -3,6 +3,9 @@ package se.sensnology.spotnav.ui.site
 import se.sensnology.spotnav.ha.house.House
 import se.sensnology.spotnav.ha.house.HouseHistory
 import se.sensnology.spotnav.ha.house.HouseLoads
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
 
 /** What the Energy flow tab shows for the shown period. */
 internal sealed interface FlowContent {
@@ -71,6 +74,28 @@ internal object FlowModel {
         }
         return FlowContent.Diagram(flow, past = !running || choice.period != HistoryPeriod.DAY)
     }
+
+    /**
+     * The box's heading, as the card's day flow (`house-view.ts` `energyFlowBlock`): "Energi i dag hittills" for today,
+     * "Energi tis 12 nov" for an earlier day; a month or a year keeps the box's name.
+     */
+    fun heading(text: SiteText, choice: PeriodChoice, content: FlowContent): String {
+        if (choice.period != HistoryPeriod.DAY) return text.words.say("house.tab.flow")
+        if (choice.date == null) return text.words.say("house.flow.heading")
+        val day = (content as? FlowContent.Diagram)?.flow?.date ?: choice.date
+        return text.words.say("house.flow.headingDay", "day" to dateLabel(text, day))
+    }
+
+    /** Today's diagram says up to when it is drawn ("Fram till 14:05."); any other period, or no diagram, nothing. */
+    fun throughNote(text: SiteText, choice: PeriodChoice, content: FlowContent, zone: ZoneId): String? {
+        if (choice.period != HistoryPeriod.DAY || choice.date != null) return null
+        val flow = (content as? FlowContent.Diagram)?.flow ?: return null
+        return text.words.say("house.flow.through", "time" to text.clock(flow.through, zone))
+    }
+
+    /** A day as the card's `dateLabel` writes it: "tis 12 nov". */
+    private fun dateLabel(text: SiteText, day: LocalDate): String =
+        DateTimeFormatter.ofPattern("EEE d MMM", text.locale).format(day).replace(".", "")
 
     /** A history that was refused: its stable code, or none. Unsupported where the integration lacks the action or this version. */
     class FlowFailure(val code: String?, val unsupportedVersion: Boolean = false) {

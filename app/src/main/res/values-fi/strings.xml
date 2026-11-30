@@ -2165,4 +2165,7 @@
   <string name="card_heat_load_no_later" formatted="false">Mikään myöhempi aika ei mahdu seuraavan kahden vuorokauden sisään.</string>
   <string name="card_heat_load_invalid" formatted="false">Tätä arvoa ei voi käyttää.</string>
   <string name="card_heat_load_not_supported" formatted="false">Sitä ei ole enää otettu käyttöön tässä kohteessa.</string>
+  <string name="card_house_flow_heading" formatted="false">Energia tänään tähän mennessä</string>
+  <string name="card_house_flow_heading_day" formatted="false">Energia {day}</string>
+  <string name="card_house_flow_through" formatted="false">Klo {time} asti.</string>
 </resources>
