@@ -207,7 +207,8 @@ internal class PhoneNotificationsSync(
          * [NotReadyNotifications]).
          */
         val SHOWS: List<String> =
-            NotificationEvent.entries.map { it.wire } + PhoneNotificationsCall.POOL_SEASON + PhoneNotificationsCall.SAFETY + PhoneNotificationsCall.HEAT_AT_RISK
+            NotificationEvent.entries.map { it.wire } + PhoneNotificationsCall.POOL_SEASON + PhoneNotificationsCall.SAFETY + PhoneNotificationsCall.CHARGER_UNREAD +
+                PhoneNotificationsCall.HEAT_AT_RISK
 
         /**
          * The write that carries this phone's own choice ([on], [events]) into [value]: its charger events replaced,

@@ -254,7 +254,8 @@ internal object LocalNotifications {
             val told = answer != null && !answer.deliveredByCompanion
             val chosen = answer != null && answer.loads.pool && answer.wants(PhoneNotificationsCall.POOL_SEASON)
             // A Home Assistant before the safety notices lists no such event: nothing is read for it.
-            val safety = told && answer != null && answer.wants(PhoneNotificationsCall.SAFETY)
+            val safety = told && answer != null &&
+                (answer.wants(PhoneNotificationsCall.SAFETY) || answer.wants(PhoneNotificationsCall.CHARGER_UNREAD))
             val heat = if (chosen || safety) (HomeAssistantClient.heat(door.settings) as? SiteRead.Read)?.value else null
             // An unread heat page keeps what is shown until the next check.
             if ((chosen || safety) && heat == null) continue

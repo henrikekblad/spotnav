@@ -87,9 +87,9 @@ internal class LocalNotificationStore(private val store: KeyValueStore) {
         if (posted) store.putString(POOL_SEASON + door, "true") else store.remove(POOL_SEASON + door)
 
     /** The safety notices this phone shows for one Home Assistant ([door]): each case's key and when it was last posted (ms). */
-    fun safetyPosted(door: String): Map<String, Long> = SafetyNotifications.decode(store.getString(SAFETY + door))
+    fun safetyPosted(door: String): Map<String, String> = SafetyNotifications.decode(store.getString(SAFETY + door))
 
-    fun setSafetyPosted(door: String, posted: Map<String, Long>) =
+    fun setSafetyPosted(door: String, posted: Map<String, String>) =
         if (posted.isEmpty()) store.remove(SAFETY + door) else store.putString(SAFETY + door, SafetyNotifications.encode(posted))
 
     fun snapshot(localId: String): NotificationSnapshot? =

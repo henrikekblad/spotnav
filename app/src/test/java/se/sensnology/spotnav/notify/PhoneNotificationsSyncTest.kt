@@ -148,7 +148,7 @@ class PhoneNotificationsSyncTest {
         assertEquals(false, set.getBoolean("on"))
         // The charger events as this phone chose them; the pool's season and the safety notices kept as Home Assistant has them.
         val events = set.getJSONArray("events").let { list -> (0 until list.length()).map { list.getString(it) } }
-        assertEquals(listOf("plan_stopped", "pool_season", "safety"), events)
+        assertEquals(listOf("plan_stopped", "pool_season", "safety", "charger_unread"), events)
         // Once only.
         harness.sync.read(door)
         assertEquals(3, harness.bodies.size)

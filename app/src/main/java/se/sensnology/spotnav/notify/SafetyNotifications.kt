@@ -17,7 +17,17 @@ import java.time.ZoneId
  * carry it: `{code: "safety", params: {case, key, title, message, since, urgent}}`, the words already in Home
  * Assistant's language. [key] tells two of one [case] apart.
  */
-internal data class SafetyCase(val case: String, val key: String, val title: String, val message: String, val urgent: Boolean) {
+internal data class SafetyCase(
+    val case: String,
+    val key: String,
+    val title: String,
+    val message: String,
+    val urgent: Boolean,
+    /** The phone event that tells it (`safety`, or the charger's own `charger_unread`). */
+    val event: String = "safety",
+    /** When Home Assistant last told the phones (its text, `null` until one took it or from one that does not say). */
+    val toldAt: String? = null
+) {
     companion object {
         const val NOTE = "safety"
         private const val CHARGER_UNREAD = "charger_unread"
@@ -27,39 +37,57 @@ internal data class SafetyCase(val case: String, val key: String, val title: Str
             val case = note.params["case"] as? String ?: return@mapNotNull null
             val key = (note.params["key"] as? String)?.takeIf { it.isNotEmpty() } ?: case
             val message = (note.params["message"] as? String)?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
-            SafetyCase(case, key, (note.params["title"] as? String).orEmpty(), message, note.params["urgent"] == true)
+            SafetyCase(
+                case, key, (note.params["title"] as? String).orEmpty(), message, note.params["urgent"] == true,
+                event = note.params["event"] as? String ?: if (case == CHARGER_UNREAD) CHARGER_UNREAD else NOTE,
+                toldAt = note.params["told_at"] as? String
+            )
         }
 
         /**
-         * The cases this phone is told: all of them, but a charger's only where the phone follows that charger (its key
-         * is `charger_unread:<Home Assistant's id of the charger>`).
+         * The cases this phone is told: those whose event it wants, and a charger's only where the phone follows that
+         * charger (its key is `charger_unread:<Home Assistant's id of the charger>`).
          */
         fun told(cases: List<SafetyCase>, answer: PhoneNotifications): List<SafetyCase> = cases.filter { item ->
-            item.case != CHARGER_UNREAD || answer.follows(item.key.substringAfter(':', "").takeIf { it.isNotEmpty() })
+            answer.wants(item.event) &&
+                (item.case != CHARGER_UNREAD || answer.follows(item.key.substringAfter(':', "").takeIf { it.isNotEmpty() }))
         }
     }
 }
 
 /**
  * When this phone's own safety notices are posted, posted again or taken off, as Home Assistant does it for a
- * Companion phone: once when a case begins, again once a day while it lasts, taken off when it is gone from the notes
- * or the phone no longer wants the event; a case that is not urgent is not posted between 22:00 and 07:00 (told at the
- * first check after). Pure: [posted] is when each case was last posted, by its key.
+ * Companion phone: once when a case begins, again when Home Assistant tells it again (its `told_at` changed: the daily
+ * reminder, or its words changed), taken off when it is gone from the notes or the phone no longer wants the event.
+ * A Home Assistant that does not say when it told (`told_at` missing) is reminded of by this phone's own day. A
+ * case that is not urgent is not posted between 22:00 and 07:00, and no reminder is (told at the first check after).
+ * Pure: [posted] is what each case was last posted for, by its key ([mark]).
  */
 internal object SafetyNotice {
     data class Step(val post: List<SafetyCase>, val retire: List<String>)
 
     const val REMIND_MS = 24 * 60 * 60 * 1000L
 
-    fun step(cases: List<SafetyCase>, chosen: Boolean, posted: Map<String, Long>, now: Instant, zone: ZoneId): Step {
+    /** What a posted case is kept as: Home Assistant's `told_at` with the case, else this phone's own time (ms). */
+    fun mark(item: SafetyCase, now: Instant): String = item.toldAt?.let { "${item.case}@$it" } ?: now.toEpochMilli().toString()
+
+    fun step(cases: List<SafetyCase>, chosen: Boolean, posted: Map<String, String>, now: Instant, zone: ZoneId): Step {
         val standing = if (chosen) cases.distinctBy { it.key } else emptyList()
         val keys = standing.map { it.key }.toSet()
         val clock = now.atZone(zone).toLocalTime()
         val quiet = clock >= QUIET_FROM || clock < QUIET_UNTIL
         val post = standing.filter { item ->
-            val at = posted[item.key]
-            val due = at == null || now.toEpochMilli() - at >= REMIND_MS || now.toEpochMilli() < at
-            due && (item.urgent || !quiet)
+            val kept = posted[item.key]
+            val own = kept?.toLongOrNull()
+            val first = kept == null
+            val again = when {
+                first -> false
+                // Posted before Home Assistant said when it told (the wake-up came first): that telling is this one.
+                item.toldAt != null && own != null -> now.toEpochMilli() - own >= REMIND_MS
+                item.toldAt != null -> kept != mark(item, now)
+                else -> own == null || now.toEpochMilli() - own >= REMIND_MS || now.toEpochMilli() < own
+            }
+            (first && (item.urgent || !quiet)) || (again && !quiet)
         }
         return Step(post, posted.keys.filter { it !in keys })
     }
@@ -90,7 +118,11 @@ internal object SafetyNotifications {
             posted.remove(key)
         }
         if (step.post.isNotEmpty() && LocalNotifications.allowed(context)) {
-            step.post.forEach { item -> if (post(context, door.key, item)) posted[item.key] = now.toEpochMilli() }
+            step.post.forEach { item -> if (post(context, door.key, item)) posted[item.key] = SafetyNotice.mark(item, now) }
+        }
+        // What was posted before Home Assistant said when it told is that telling: kept by it from here on.
+        cases.forEach { item ->
+            if (item.toldAt != null && posted[item.key]?.toLongOrNull() != null) posted[item.key] = SafetyNotice.mark(item, now)
         }
         store.setSafetyPosted(door.key, posted)
     }
@@ -115,11 +147,17 @@ internal object SafetyNotifications {
         }
     }
 
-    /** The kept map of one Home Assistant's posted cases (`key -> when, ms`), as text and back; anything else reads as none. */
-    fun encode(posted: Map<String, Long>): String = JSONObject().apply { posted.forEach { (key, at) -> put(key, at) } }.toString()
+    /** The kept map of one Home Assistant's posted cases (`key -> what it was posted for`), as text and back; anything else reads as none. */
+    fun encode(posted: Map<String, String>): String = JSONObject().apply { posted.forEach { (key, at) -> put(key, at) } }.toString()
 
-    fun decode(raw: String?): Map<String, Long> = runCatching {
+    fun decode(raw: String?): Map<String, String> = runCatching {
         val json = JSONObject(raw ?: return emptyMap())
-        json.keys().asSequence().mapNotNull { key -> (json.opt(key) as? Number)?.let { key to it.toLong() } }.toMap()
+        json.keys().asSequence().mapNotNull { key ->
+            when (val value = json.opt(key)) {
+                is String -> key to value
+                is Number -> key to value.toLong().toString()
+                else -> null
+            }
+        }.toMap()
     }.getOrDefault(emptyMap())
 }
