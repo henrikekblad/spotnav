@@ -1943,7 +1943,6 @@
   <string name="card_house_plan_run_sauna_hold" formatted="false">Sauna ready</string>
   <string name="site_set_in_home_assistant">Set up in Home Assistant</string>
   <string name="load_press_failed">That did not go through. Try again in a while.</string>
-  <string name="load_press_rate_limited">Pressed a moment ago: try again in ten minutes.</string>
   <string name="card_heat_use_loads_note" formatted="false">The pool, spa and sauna are counted from when they ran and their power.</string>
   <string name="card_heat_pool_dial" formatted="false">Pool water target</string>
   <string name="card_heat_spa_dial" formatted="false">Bathing temperature</string>
@@ -2175,4 +2174,8 @@
   <string name="card_house_earn_part_sun" formatted="false">Sun</string>
   <string name="card_house_earn_note_sun" formatted="false">The sun\'s part is the sun\'s energy the house used, at the price then, plus what was sold: what the sun gave, not something SpotNav did.</string>
   <string name="card_house_earn_note_sun_day" formatted="false">The sun\'s part is the sun\'s energy the house used, at the price then, plus what was sold: what the sun gave, not something SpotNav did. It is a figure for the whole day and has no hourly bar.</string>
+  <string name="card_heat_load_rate_limited" formatted="false">Pressed a moment ago; try again in a few minutes.</string>
+  <string name="card_heat_load_no_later" formatted="false">No later time fits within the next two days.</string>
+  <string name="card_heat_load_invalid" formatted="false">That value cannot be used.</string>
+  <string name="card_heat_load_not_supported" formatted="false">It is no longer set up on this site.</string>
 </resources>

@@ -1930,7 +1930,6 @@
   <string name="card_house_plan_run_sauna_hold" formatted="false">Sauna klaar</string>
   <string name="site_set_in_home_assistant">Instellen in Home Assistant</string>
   <string name="load_press_failed">Dat is niet gelukt. Probeer het zo nog eens.</string>
-  <string name="load_press_rate_limited">Net al ingedrukt: probeer het over tien minuten nog eens.</string>
   <string name="card_heat_use_loads_note" formatted="false">Zwembad, spa en sauna worden berekend uit wanneer ze liepen en hun vermogen.</string>
   <string name="card_heat_pool_dial" formatted="false">Doel voor het zwembadwater</string>
   <string name="card_heat_spa_dial" formatted="false">Badtemperatuur</string>
@@ -2162,4 +2161,8 @@
   <string name="card_house_earn_part_sun" formatted="false">Zon</string>
   <string name="card_house_earn_note_sun" formatted="false">Het deel van de zon is de zonne-energie die het huis gebruikte, tegen de prijs van toen, plus wat werd verkocht: wat de zon opleverde, niet iets wat SpotNav deed.</string>
   <string name="card_house_earn_note_sun_day" formatted="false">Het deel van de zon is de zonne-energie die het huis gebruikte, tegen de prijs van toen, plus wat werd verkocht: wat de zon opleverde, niet iets wat SpotNav deed. Het geldt voor de hele dag en heeft geen uurstaaf.</string>
+  <string name="card_heat_load_rate_limited" formatted="false">Zojuist ingedrukt; probeer het over een paar minuten opnieuw.</string>
+  <string name="card_heat_load_no_later" formatted="false">Binnen de komende twee dagen past geen later tijdstip.</string>
+  <string name="card_heat_load_invalid" formatted="false">Die waarde kan niet worden gebruikt.</string>
+  <string name="card_heat_load_not_supported" formatted="false">Het is op deze locatie niet meer ingesteld.</string>
 </resources>

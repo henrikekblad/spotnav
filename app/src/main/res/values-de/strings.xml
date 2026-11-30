@@ -1930,7 +1930,6 @@
   <string name="card_house_plan_run_sauna_hold" formatted="false">Sauna bereit</string>
   <string name="site_set_in_home_assistant">In Home Assistant einstellen</string>
   <string name="load_press_failed">Das hat nicht geklappt. Versuche es gleich noch einmal.</string>
-  <string name="load_press_rate_limited">Gerade erst gedrückt: versuche es in zehn Minuten noch einmal.</string>
   <string name="card_heat_use_loads_note" formatted="false">Pool, Whirlpool und Sauna werden aus ihren Laufzeiten und ihrer Leistung berechnet.</string>
   <string name="card_heat_pool_dial" formatted="false">Ziel für das Poolwasser</string>
   <string name="card_heat_spa_dial" formatted="false">Badetemperatur</string>
@@ -2162,4 +2161,8 @@
   <string name="card_house_earn_part_sun" formatted="false">Sonne</string>
   <string name="card_house_earn_note_sun" formatted="false">Der Teil der Sonne ist die Sonnenenergie, die das Haus verbraucht hat, zum damaligen Preis, plus das Verkaufte: was die Sonne gebracht hat, nicht etwas, das SpotNav getan hat.</string>
   <string name="card_house_earn_note_sun_day" formatted="false">Der Teil der Sonne ist die Sonnenenergie, die das Haus verbraucht hat, zum damaligen Preis, plus das Verkaufte: was die Sonne gebracht hat, nicht etwas, das SpotNav getan hat. Er gilt für den ganzen Tag und hat keinen Stundenbalken.</string>
+  <string name="card_heat_load_rate_limited" formatted="false">Gerade erst gedrückt; versuche es in ein paar Minuten erneut.</string>
+  <string name="card_heat_load_no_later" formatted="false">In den nächsten zwei Tagen passt keine spätere Zeit.</string>
+  <string name="card_heat_load_invalid" formatted="false">Dieser Wert kann nicht verwendet werden.</string>
+  <string name="card_heat_load_not_supported" formatted="false">Sie ist an diesem Standort nicht mehr eingerichtet.</string>
 </resources>

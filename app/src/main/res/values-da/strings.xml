@@ -1930,7 +1930,6 @@
   <string name="card_house_plan_run_sauna_hold" formatted="false">Saunaen er klar</string>
   <string name="site_set_in_home_assistant">Indstil i Home Assistant</string>
   <string name="load_press_failed">Det gik ikke igennem. Prøv igen om lidt.</string>
-  <string name="load_press_rate_limited">Trykket for lidt siden: prøv igen om ti minutter.</string>
   <string name="card_heat_use_loads_note" formatted="false">Pool, spa og sauna regnes ud fra, hvornår de kørte, og deres effekt.</string>
   <string name="card_heat_pool_dial" formatted="false">Mål for poolvandet</string>
   <string name="card_heat_spa_dial" formatted="false">Badetemperatur</string>
@@ -2162,4 +2161,8 @@
   <string name="card_house_earn_part_sun" formatted="false">Sol</string>
   <string name="card_house_earn_note_sun" formatted="false">Solens del er solenergien huset brugte, til prisen dengang, plus det der blev solgt: hvad solen gav, ikke noget SpotNav gjorde.</string>
   <string name="card_house_earn_note_sun_day" formatted="false">Solens del er solenergien huset brugte, til prisen dengang, plus det der blev solgt: hvad solen gav, ikke noget SpotNav gjorde. Den gælder hele dagen og tegnes ikke pr. time.</string>
+  <string name="card_heat_load_rate_limited" formatted="false">Trykket for lidt siden; prøv igen om et par minutter.</string>
+  <string name="card_heat_load_no_later" formatted="false">Ingen senere tid er plads til de næste to døgn.</string>
+  <string name="card_heat_load_invalid" formatted="false">Den værdi kan ikke bruges.</string>
+  <string name="card_heat_load_not_supported" formatted="false">Den er ikke længere indstillet på dette sted.</string>
 </resources>

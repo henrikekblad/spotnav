@@ -1930,7 +1930,6 @@
   <string name="card_house_plan_run_sauna_hold" formatted="false">Bastun är klar</string>
   <string name="site_set_in_home_assistant">Ställ in i Home Assistant</string>
   <string name="load_press_failed">Det gick inte fram. Försök igen om en stund.</string>
-  <string name="load_press_rate_limited">Tryckt nyss: försök igen om tio minuter.</string>
   <string name="card_heat_use_loads_note" formatted="false">Pool, spa och bastu räknas från när de gick och deras effekt.</string>
   <string name="card_heat_pool_dial" formatted="false">Poolvattnets mål</string>
   <string name="card_heat_spa_dial" formatted="false">Badtemperatur</string>
@@ -2162,4 +2161,8 @@
   <string name="card_house_earn_part_sun" formatted="false">Sol</string>
   <string name="card_house_earn_note_sun" formatted="false">Solens del är solenergin huset använde, till priset då, plus det som såldes: vad solen gav, inte något SpotNav gjorde.</string>
   <string name="card_house_earn_note_sun_day" formatted="false">Solens del är solenergin huset använde, till priset då, plus det som såldes: vad solen gav, inte något SpotNav gjorde. Den gäller hela dagen och ritas inte per timme.</string>
+  <string name="card_heat_load_rate_limited" formatted="false">Trycktes nyss; försök igen om några minuter.</string>
+  <string name="card_heat_load_no_later" formatted="false">Ingen senare tid ryms de närmaste två dygnen.</string>
+  <string name="card_heat_load_invalid" formatted="false">Det värdet går inte att använda.</string>
+  <string name="card_heat_load_not_supported" formatted="false">Den är inte längre inställd på den här platsen.</string>
 </resources>

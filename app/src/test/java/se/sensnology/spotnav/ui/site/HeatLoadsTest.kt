@@ -148,8 +148,23 @@ class HeatLoadsTest {
         )
         assertEquals(HeatLoadPress.Outcome.Unsupported, HeatLoadPress.answer(400, """{"ok": false, "error": "Unsupported action"}"""))
         assertEquals(HeatLoadPress.Outcome.Failed(null), HeatLoadPress.answer(null, null))
-        assertEquals("Försök", HeatLoadsText.pressError(HeatLoadPress.Outcome.Refused("spotnav_invalid_value"), "Försök", "Vänta"))
-        assertEquals("Vänta", HeatLoadsText.pressError(HeatLoadPress.Outcome.Refused("spotnav_rate_limited"), "Försök", "Vänta"))
+        val sv = CardStringsXml.words("sv")
+        fun said(code: String) = HeatLoadsText.pressError(HeatLoadPress.Outcome.Refused(code), sv, "Försök")
+        assertEquals("Trycktes nyss; försök igen om några minuter.", said("spotnav_rate_limited"))
+        assertEquals("Ingen senare tid ryms de närmaste två dygnen.", said("spotnav_no_later_bath"))
+        assertEquals("Ingen senare tid ryms de närmaste två dygnen.", said("spotnav_no_later_session"))
+        assertEquals("Det värdet går inte att använda.", said("spotnav_invalid_value"))
+        assertEquals("Den är inte längre inställd på den här platsen.", said("spotnav_not_supported"))
+        // A refusal the card has no sentence for, and a press that never got an answer: the plain one.
+        assertEquals("Försök", said("spotnav_something_new"))
+        assertEquals("Försök", HeatLoadsText.pressError(HeatLoadPress.Outcome.Failed(null), sv, "Försök"))
+        assertEquals(null, HeatLoadsText.pressError(HeatLoadPress.Outcome.Done, sv, "Försök"))
+        for (language in CardStringsXml.LANGUAGES) {
+            val words = CardStringsXml.words(language)
+            for (code in listOf("spotnav_rate_limited", "spotnav_no_later_bath", "spotnav_invalid_value", "spotnav_not_supported")) {
+                assertTrue("$language $code", HeatLoadsText.pressError(HeatLoadPress.Outcome.Refused(code), words, "x") != "x")
+            }
+        }
     }
 
     @Test fun theUseViewHasThePoolsTheSpasAndTheSaunasPartsAndSaysTheyAreCounted() {

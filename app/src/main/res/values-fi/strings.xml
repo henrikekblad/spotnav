@@ -1930,7 +1930,6 @@
   <string name="card_house_plan_run_sauna_hold" formatted="false">Sauna on valmis</string>
   <string name="site_set_in_home_assistant">Määritä Home Assistantissa</string>
   <string name="load_press_failed">Se ei mennyt perille. Yritä hetken päästä uudelleen.</string>
-  <string name="load_press_rate_limited">Painettu hetki sitten: yritä uudelleen kymmenen minuutin päästä.</string>
   <string name="card_heat_use_loads_note" formatted="false">Uima-allas, poreallas ja sauna lasketaan käyntiajoista ja tehosta.</string>
   <string name="card_heat_pool_dial" formatted="false">Altaan veden tavoite</string>
   <string name="card_heat_spa_dial" formatted="false">Kylpylämpötila</string>
@@ -2162,4 +2161,8 @@
   <string name="card_house_earn_part_sun" formatted="false">Aurinko</string>
   <string name="card_house_earn_note_sun" formatted="false">Auringon osuus on talon käyttämä aurinkoenergia sen hetken hintaan sekä myyty energia: mitä aurinko antoi, ei mitään, mitä SpotNav teki.</string>
   <string name="card_house_earn_note_sun_day" formatted="false">Auringon osuus on talon käyttämä aurinkoenergia sen hetken hintaan sekä myyty energia: mitä aurinko antoi, ei mitään, mitä SpotNav teki. Se koskee koko päivää, eikä sitä piirretä tunneittain.</string>
+  <string name="card_heat_load_rate_limited" formatted="false">Painettu juuri; yritä uudelleen muutaman minuutin päästä.</string>
+  <string name="card_heat_load_no_later" formatted="false">Mikään myöhempi aika ei mahdu seuraavan kahden vuorokauden sisään.</string>
+  <string name="card_heat_load_invalid" formatted="false">Tätä arvoa ei voi käyttää.</string>
+  <string name="card_heat_load_not_supported" formatted="false">Sitä ei ole enää otettu käyttöön tässä kohteessa.</string>
 </resources>

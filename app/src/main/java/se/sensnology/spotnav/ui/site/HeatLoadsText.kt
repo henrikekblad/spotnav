@@ -3,6 +3,7 @@ package se.sensnology.spotnav.ui.site
 import se.sensnology.spotnav.ha.heat.Heat
 import se.sensnology.spotnav.ha.heat.HeatLoadPress
 import se.sensnology.spotnav.ha.heat.HeatLoads
+import se.sensnology.spotnav.ui.common.CardWords
 import java.time.DayOfWeek
 import java.time.Instant
 import java.time.ZoneId
@@ -282,12 +283,24 @@ internal class HeatLoadsText(private val text: SiteText, private val now: Instan
     }
 
     companion object {
-        /** A press's refusal in words, or `null` when it took. */
-        fun pressError(outcome: HeatLoadPress.Outcome, failed: String, rateLimited: String): String? = when (outcome) {
+        /**
+         * A press's refusal in words, or `null` when it took: the card's sentence for each refusal it names (`loadErrorKey`
+         * in `heat-card.ts`), and [failed] for anything else.
+         */
+        fun pressError(outcome: HeatLoadPress.Outcome, words: CardWords, failed: String): String? = when (outcome) {
             HeatLoadPress.Outcome.Done -> null
-            is HeatLoadPress.Outcome.Refused -> if (outcome.code == HeatLoadPress.RATE_LIMITED) rateLimited else failed
+            is HeatLoadPress.Outcome.Refused -> REFUSALS[outcome.code]?.let { words.say(it) } ?: failed
             else -> failed
         }
+
+        /** The refusal codes the card has a sentence of its own for. */
+        private val REFUSALS = mapOf(
+            HeatLoadPress.RATE_LIMITED to "heat.load.rateLimited",
+            "spotnav_no_later_bath" to "heat.load.noLater",
+            "spotnav_no_later_session" to "heat.load.noLater",
+            "spotnav_invalid_value" to "heat.load.invalid",
+            "spotnav_not_supported" to "heat.load.notSupported",
+        )
 
         private val POOL_WHY = setOf("sun", "cheap", "need", "extra")
         private val DEADLINE_WHY = setOf("sun", "cheap", "bath", "now", "floor")
