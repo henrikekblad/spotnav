@@ -563,6 +563,34 @@ internal object HouseNowModel {
     fun daysLeft(text: SiteText, days: Int): String =
         text.words.say("learning.daysLeft.${if (days == 1) "one" else "other"}", "days" to days.toString())
 
+    /**
+     * The heat pump's line (the card's `heatLine`): with more than one meter that could be it, which, and where to
+     * choose; a chosen sensor that is neither power nor energy; else the shown day's heat beside the house's whole load.
+     * `null` without a meter, or one found with no hour measured yet. A meter's name is its entity, as the card says it
+     * where it has no friendly name.
+     */
+    fun heatLine(text: SiteText, house: House): String? {
+        val heat = house.heat ?: return null
+        val words = text.words
+        return when (heat.status) {
+            "ambiguous" -> words.say("house.heat.ambiguous", "names" to heat.candidates.joinToString(", "))
+            "unusable" -> words.say("house.heat.unusable")
+            "found" -> heat.day?.let { day ->
+                val past = house.day != null && !house.day.today
+                words.say(
+                    if (past) "house.heat.dayPast" else "house.heat.day",
+                    "heat" to text.kwh(day.heatKwh), "house" to text.kwh(day.houseKwh),
+                    "share" to if (day.houseKwh > 0) text.percent(day.heatKwh / day.houseKwh * 100) else "–"
+                )
+            }
+            else -> null
+        }
+    }
+
+    /** The heat meter's line under Now: as on the card, only where the meter needs choosing (read only here). */
+    fun nowHeatLine(text: SiteText, house: House): String? =
+        house.heat?.takeIf { it.status == "ambiguous" || it.status == "unusable" }?.let { heatLine(text, house) }
+
     /** One line per learning period that holds something back now; none when nothing is held back. */
     fun learningLines(text: SiteText, house: House): List<String> = house.learning.filter { it.what == "phase_peaks" }.map { hold ->
         val left = daysLeft(text, hold.daysLeft)

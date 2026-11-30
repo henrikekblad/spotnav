@@ -1930,7 +1930,6 @@
   <string name="card_house_plan_run_sauna_hold" formatted="false">Bastun är klar</string>
   <string name="site_set_in_home_assistant">Ställ in i Home Assistant</string>
   <string name="load_press_failed">Det gick inte fram. Försök igen om en stund.</string>
-  <string name="load_press_rate_limited">Tryckt nyss: försök igen om tio minuter.</string>
   <string name="card_heat_use_loads_note" formatted="false">Pool, spa och bastu räknas från när de gick och deras effekt.</string>
   <string name="card_heat_pool_dial" formatted="false">Poolvattnets mål</string>
   <string name="card_heat_spa_dial" formatted="false">Badtemperatur</string>
@@ -2159,4 +2158,20 @@
   <string name="ha_price_provider_price_sensor">Priser från en sensor som du valt</string>
   <string name="card_house_period_line_saved" formatted="false">batteriet sparade {amount}</string>
   <string name="card_house_period_line_days" formatted="false">{part} ({days} d)</string>
+  <string name="card_house_earn_part_sun" formatted="false">Sol</string>
+  <string name="card_house_earn_note_sun" formatted="false">Solens del är solenergin huset använde, till priset då, plus det som såldes: vad solen gav, inte något SpotNav gjorde.</string>
+  <string name="card_house_earn_note_sun_day" formatted="false">Solens del är solenergin huset använde, till priset då, plus det som såldes: vad solen gav, inte något SpotNav gjorde. Den gäller hela dagen och ritas inte per timme.</string>
+  <string name="card_heat_load_rate_limited" formatted="false">Trycktes nyss; försök igen om några minuter.</string>
+  <string name="card_heat_load_no_later" formatted="false">Ingen senare tid ryms de närmaste två dygnen.</string>
+  <string name="card_heat_load_invalid" formatted="false">Det värdet går inte att använda.</string>
+  <string name="card_heat_load_not_supported" formatted="false">Den är inte längre inställd på den här platsen.</string>
+  <string name="card_house_flow_heading" formatted="false">Energi i dag hittills</string>
+  <string name="card_house_flow_heading_day" formatted="false">Energi {day}</string>
+  <string name="card_house_flow_through" formatted="false">Fram till {time}.</string>
+  <string name="card_house_sources_round_trip_learned" formatted="false">Verkningsgrad (tur och retur): {pct}, inlärd</string>
+  <string name="card_house_sources_round_trip_assumed" formatted="false">Verkningsgrad (tur och retur): antagen {pct}</string>
+  <string name="card_house_heat_day" formatted="false">Värme i dag: {heat} av husets {house} ({share})</string>
+  <string name="card_house_heat_day_past" formatted="false">Värme den dagen: {heat} av husets {house} ({share})</string>
+  <string name="card_house_heat_ambiguous" formatted="false">Flera mätare kan vara värmepumpens ({names}): välj den under Inställningar, Anläggning.</string>
+  <string name="card_house_heat_unusable" formatted="false">Den valda värmepumpsmätaren är varken en effekt- eller energisensor: välj en annan under Inställningar, Anläggning.</string>
 </resources>

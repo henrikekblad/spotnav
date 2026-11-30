@@ -219,7 +219,7 @@ internal class HeatLoadBoxes(
     private fun sendAll(kind: String, bodies: List<org.json.JSONObject>, done: (String?) -> Unit) {
         if (bodies.isEmpty()) { done(null); return }
         session.heatLoadPress(bodies.first()) { outcome ->
-            val error = HeatLoadsText.pressError(outcome, t(R.string.load_press_failed), t(R.string.load_press_rate_limited))
+            val error = HeatLoadsText.pressError(outcome, words, t(R.string.load_press_failed))
             if (error != null || bodies.size == 1) {
                 done(error)
                 reread()
@@ -239,7 +239,7 @@ internal class HeatLoadBoxes(
         session.heatLoadPress(body) { outcome ->
             busy = null
             after()
-            HeatLoadsText.pressError(outcome, t(R.string.load_press_failed), t(R.string.load_press_rate_limited))?.let { errors[kind] = it }
+            HeatLoadsText.pressError(outcome, words, t(R.string.load_press_failed))?.let { errors[kind] = it }
             render(shown)
             // Whatever came of it, what Home Assistant holds is read at once.
             reread()

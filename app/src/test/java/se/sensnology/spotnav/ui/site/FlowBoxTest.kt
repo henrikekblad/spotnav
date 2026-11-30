@@ -153,6 +153,30 @@ class FlowBoxTest {
         assertTrue(FlowModel.content(PeriodChoice(HistoryPeriod.DAY), house(), null, null) is FlowContent.Diagram)
     }
 
+    @Test fun theBoxIsHeadedByItsDayAndTodaySaysUpToWhenItIsDrawn() {
+        val today = PeriodChoice(HistoryPeriod.DAY)
+        val now = house()
+        val drawn = FlowModel.content(today, now, null, null)
+        assertEquals("Energi i dag hittills", FlowModel.heading(text(), today, drawn))
+        assertEquals("Fram till 17:00.", FlowModel.throughNote(text(), today, drawn, now.zone))
+        // Today before anything can be drawn: the waiting line, no time.
+        val f = now.energyFlow!!
+        val early = now.copy(energyFlow = f.copy(nodes = f.nodes.map { it.copy(kwh = 0.0) }, links = emptyList()))
+        assertNull(FlowModel.throughNote(text(), today, FlowModel.content(today, early, null, null), now.zone))
+        // An earlier day is named by its date and says no time; a month keeps the box's name.
+        val past = PeriodChoice(HistoryPeriod.DAY, java.time.LocalDate.parse("2026-11-15"))
+        val pastContent = FlowModel.content(past, now, history("villa_day.json"), null)
+        assertEquals("Energi sön 15 nov", FlowModel.heading(text(), past, pastContent))
+        assertNull(FlowModel.throughNote(text(), past, pastContent, now.zone))
+        val month = PeriodChoice(HistoryPeriod.MONTH)
+        assertEquals("Energiflöde", FlowModel.heading(text(), month, FlowModel.content(month, now, history("villa_month.json"), null)))
+        for (language in CardStringsXml.LANGUAGES) {
+            val t = text(language)
+            listOf(FlowModel.heading(t, today, drawn), FlowModel.heading(t, past, pastContent), FlowModel.throughNote(t, today, drawn, now.zone)!!)
+                .forEach { assertTrue("$language: $it", it.isNotBlank() && !it.contains("{")) }
+        }
+    }
+
     @Test fun whatTheTabShowsForEachPeriodAndState() {
         val day = PeriodChoice(HistoryPeriod.DAY)
         val month = PeriodChoice(HistoryPeriod.MONTH)

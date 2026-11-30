@@ -88,10 +88,14 @@ internal data class House(
         val mode: String,
         val madeAt: Instant?,
         val horizonEnd: Instant?,
-        val now: Now?
+        val now: Now?,
+        /** The battery's round-trip efficiency (%) and whether it was learnt; `null` from a Home Assistant before it. */
+        val roundTrip: RoundTrip? = null
     ) {
         /** The action SpotNav's control runs (`null`: none) and the measured power (kW, + charging). */
         data class Now(val action: String?, val powerKw: Double?)
+
+        data class RoundTrip(val pct: Double, val learned: Boolean)
     }
 
     /** The day's money in the minor unit. */
@@ -140,8 +144,14 @@ internal data class House(
 
     data class ShownDay(val date: LocalDate, val today: Boolean, val first: LocalDate, val hasData: Boolean)
 
-    /** The heat pump's meter: `found`, `ambiguous`, `unusable` or a newer word. */
-    data class Heat(val status: String, val name: String?)
+    /**
+     * The heat pump's meter: `found`, `ambiguous`, `unusable` or a newer word; with `ambiguous` the [candidates] that
+     * could be it; [day] is the shown day's heat beside the house's whole load over the same completed hours. Both are
+     * empty from a Home Assistant before them.
+     */
+    data class Heat(val status: String, val name: String?, val candidates: List<String> = emptyList(), val day: HeatDay? = null)
+
+    data class HeatDay(val date: LocalDate, val hours: Int, val heatKwh: Double, val houseKwh: Double)
 }
 
 internal object HouseRead {
@@ -222,7 +232,18 @@ internal object HouseRead {
                 )
             },
             heat = objOrNull(json.opt("heat"), "heat")?.let {
-                House.Heat(status = text(it.opt("status"), "heat.status"), name = textOrNull(it.opt("name"), "heat.name"))
+                House.Heat(
+                    status = text(it.opt("status"), "heat.status"), name = textOrNull(it.opt("name"), "heat.name"),
+                    candidates = additive(it, "candidates", emptyList()) { raw -> list(raw, "heat.candidates").map { id -> text(id, "heat.candidate") } },
+                    day = additive(it, "day", null) { raw ->
+                        objOrNull(raw, "heat.day")?.let { d ->
+                            House.HeatDay(
+                                date = day(d.opt("date"), "heat.day.date"), hours = count(d.opt("hours"), "heat.day.hours"),
+                                heatKwh = number(d.opt("heat_kwh"), "heat.day.heat_kwh"), houseKwh = number(d.opt("house_kwh"), "heat.day.house_kwh")
+                            )
+                        }
+                    }
+                )
             },
             saving = objOrNull(json.opt("saving"), "saving")?.let(::saving),
             sources = HouseSources.decode(json)
@@ -274,6 +295,11 @@ internal object HouseRead {
                     action = textOrNull(it.opt("action"), "battery.now.action"),
                     powerKw = numberOrNull(it.opt("power_kw"), "battery.now.power_kw")
                 )
+            },
+            roundTrip = additive(json, "round_trip", null) { value ->
+                objOrNull(value, "battery.round_trip")?.let {
+                    House.Battery.RoundTrip(pct = number(it.opt("pct"), "round_trip.pct"), learned = flag(it.opt("learned"), "round_trip.learned"))
+                }
             }
         )
     }

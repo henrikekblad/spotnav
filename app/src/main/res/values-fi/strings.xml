@@ -1930,7 +1930,6 @@
   <string name="card_house_plan_run_sauna_hold" formatted="false">Sauna on valmis</string>
   <string name="site_set_in_home_assistant">Määritä Home Assistantissa</string>
   <string name="load_press_failed">Se ei mennyt perille. Yritä hetken päästä uudelleen.</string>
-  <string name="load_press_rate_limited">Painettu hetki sitten: yritä uudelleen kymmenen minuutin päästä.</string>
   <string name="card_heat_use_loads_note" formatted="false">Uima-allas, poreallas ja sauna lasketaan käyntiajoista ja tehosta.</string>
   <string name="card_heat_pool_dial" formatted="false">Altaan veden tavoite</string>
   <string name="card_heat_spa_dial" formatted="false">Kylpylämpötila</string>
@@ -2159,4 +2158,20 @@
   <string name="ha_price_provider_price_sensor">Hinnat valitsemaltasi anturilta</string>
   <string name="card_house_period_line_saved" formatted="false">akku säästi {amount}</string>
   <string name="card_house_period_line_days" formatted="false">{part} ({days} pv)</string>
+  <string name="card_house_earn_part_sun" formatted="false">Aurinko</string>
+  <string name="card_house_earn_note_sun" formatted="false">Auringon osuus on talon käyttämä aurinkoenergia sen hetken hintaan sekä myyty energia: mitä aurinko antoi, ei mitään, mitä SpotNav teki.</string>
+  <string name="card_house_earn_note_sun_day" formatted="false">Auringon osuus on talon käyttämä aurinkoenergia sen hetken hintaan sekä myyty energia: mitä aurinko antoi, ei mitään, mitä SpotNav teki. Se koskee koko päivää, eikä sitä piirretä tunneittain.</string>
+  <string name="card_heat_load_rate_limited" formatted="false">Painettu juuri; yritä uudelleen muutaman minuutin päästä.</string>
+  <string name="card_heat_load_no_later" formatted="false">Mikään myöhempi aika ei mahdu seuraavan kahden vuorokauden sisään.</string>
+  <string name="card_heat_load_invalid" formatted="false">Tätä arvoa ei voi käyttää.</string>
+  <string name="card_heat_load_not_supported" formatted="false">Sitä ei ole enää otettu käyttöön tässä kohteessa.</string>
+  <string name="card_house_flow_heading" formatted="false">Energia tänään tähän mennessä</string>
+  <string name="card_house_flow_heading_day" formatted="false">Energia {day}</string>
+  <string name="card_house_flow_through" formatted="false">Klo {time} asti.</string>
+  <string name="card_house_sources_round_trip_learned" formatted="false">Hyötysuhde (lataus ja purku): {pct}, opittu</string>
+  <string name="card_house_sources_round_trip_assumed" formatted="false">Hyötysuhde (lataus ja purku): oletettu {pct}</string>
+  <string name="card_house_heat_day" formatted="false">Lämpö tänään: {heat} talon {house} kulutuksesta ({share})</string>
+  <string name="card_house_heat_day_past" formatted="false">Lämpö sinä päivänä: {heat} talon {house} kulutuksesta ({share})</string>
+  <string name="card_house_heat_ambiguous" formatted="false">Useampi mittari voi olla lämpöpumpun ({names}): valitse se kohdassa Asetukset, Kohde.</string>
+  <string name="card_house_heat_unusable" formatted="false">Valittu lämpöpumpun mittari ei ole teho- eikä energia-anturi: valitse toinen kohdassa Asetukset, Kohde.</string>
 </resources>

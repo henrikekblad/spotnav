@@ -1930,7 +1930,6 @@
   <string name="card_house_plan_run_sauna_hold" formatted="false">Sauna klaar</string>
   <string name="site_set_in_home_assistant">Instellen in Home Assistant</string>
   <string name="load_press_failed">Dat is niet gelukt. Probeer het zo nog eens.</string>
-  <string name="load_press_rate_limited">Net al ingedrukt: probeer het over tien minuten nog eens.</string>
   <string name="card_heat_use_loads_note" formatted="false">Zwembad, spa en sauna worden berekend uit wanneer ze liepen en hun vermogen.</string>
   <string name="card_heat_pool_dial" formatted="false">Doel voor het zwembadwater</string>
   <string name="card_heat_spa_dial" formatted="false">Badtemperatuur</string>
@@ -2159,4 +2158,20 @@
   <string name="ha_price_provider_price_sensor">Prijzen van een sensor die je hebt gekozen</string>
   <string name="card_house_period_line_saved" formatted="false">de batterij bespaarde {amount}</string>
   <string name="card_house_period_line_days" formatted="false">{part} ({days} d)</string>
+  <string name="card_house_earn_part_sun" formatted="false">Zon</string>
+  <string name="card_house_earn_note_sun" formatted="false">Het deel van de zon is de zonne-energie die het huis gebruikte, tegen de prijs van toen, plus wat werd verkocht: wat de zon opleverde, niet iets wat SpotNav deed.</string>
+  <string name="card_house_earn_note_sun_day" formatted="false">Het deel van de zon is de zonne-energie die het huis gebruikte, tegen de prijs van toen, plus wat werd verkocht: wat de zon opleverde, niet iets wat SpotNav deed. Het geldt voor de hele dag en heeft geen uurstaaf.</string>
+  <string name="card_heat_load_rate_limited" formatted="false">Zojuist ingedrukt; probeer het over een paar minuten opnieuw.</string>
+  <string name="card_heat_load_no_later" formatted="false">Binnen de komende twee dagen past geen later tijdstip.</string>
+  <string name="card_heat_load_invalid" formatted="false">Die waarde kan niet worden gebruikt.</string>
+  <string name="card_heat_load_not_supported" formatted="false">Het is op deze locatie niet meer ingesteld.</string>
+  <string name="card_house_flow_heading" formatted="false">Energie vandaag tot nu</string>
+  <string name="card_house_flow_heading_day" formatted="false">Energie {day}</string>
+  <string name="card_house_flow_through" formatted="false">Tot {time}.</string>
+  <string name="card_house_sources_round_trip_learned" formatted="false">Rendement (laden en ontladen): {pct}, geleerd</string>
+  <string name="card_house_sources_round_trip_assumed" formatted="false">Rendement (laden en ontladen): aangenomen {pct}</string>
+  <string name="card_house_heat_day" formatted="false">Warmte vandaag: {heat} van {house} van het huis ({share})</string>
+  <string name="card_house_heat_day_past" formatted="false">Warmte die dag: {heat} van {house} van het huis ({share})</string>
+  <string name="card_house_heat_ambiguous" formatted="false">Meer dan één meter kan die van de warmtepomp zijn ({names}): kies hem bij Instellingen, Locatie.</string>
+  <string name="card_house_heat_unusable" formatted="false">De gekozen warmtepompmeter is geen vermogens- of energiesensor: kies een andere bij Instellingen, Locatie.</string>
 </resources>

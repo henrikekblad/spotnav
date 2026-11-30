@@ -99,6 +99,7 @@ internal class HousePage(
     private val sankey = SankeyView(context, text, colours.energy).apply { onOpen = ::openLoads }
     private val tiles = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
     private val flowHint = note()
+    private val flowThrough = note()
     private val flowTitle = cardTitle("")
     private val flowGroup = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
@@ -134,6 +135,7 @@ internal class HousePage(
     private val money = line()
     private val notes = note()
     private val learning = note()
+    private val heatMeter = line()
     private val body = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
         setPadding(dp(14), dp(12), dp(14), dp(12))
@@ -197,8 +199,10 @@ internal class HousePage(
         body.addView(money, wide().apply { topMargin = dp(6) })
         body.addView(notes, wide().apply { topMargin = dp(6) })
         body.addView(learning, wide().apply { topMargin = dp(4) })
+        body.addView(heatMeter, wide().apply { topMargin = dp(4) })
         flowGroup.addView(cardHeading(R.drawable.ic_tab_flow, flowTitle), wide())
         flowGroup.addView(flowStatus, wide().apply { topMargin = dp(8) })
+        flowGroup.addView(flowThrough, wide().apply { topMargin = dp(4) })
         flowGroup.addView(sankey, wide().apply { topMargin = dp(8) })
         flowGroup.addView(tiles, wide().apply { topMargin = dp(8) })
         flowGroup.addView(flowHint, wide().apply { topMargin = dp(8) })
@@ -307,7 +311,7 @@ internal class HousePage(
         if (house == null) {
             state.text = words.say(if (failed) "house.failed" else "house.loading")
             state.visibility = View.VISIBLE
-            listOf(pills, why, schematic, legend, plan, money, notes, learning).forEach { it.visibility = View.GONE }
+            listOf(pills, why, schematic, legend, plan, money, notes, learning, heatMeter).forEach { it.visibility = View.GONE }
             periodRow.visibility = View.GONE
             flowGroup.visibility = View.GONE
             boxes.values.forEach { it.panel.visibility = View.GONE }
@@ -328,13 +332,19 @@ internal class HousePage(
         say(money, HouseNowModel.moneyLine(text, house))
         say(notes, HouseNowModel.notesLine(text, house, live))
         say(learning, HouseNowModel.learningLines(text, house).joinToString("\n").ifEmpty { null })
+        say(heatMeter, HouseNowModel.nowHeatLine(text, house))
     }
 
     /** The Energy flow box: its heading, then the diagram, or the line saying why there is none, or the tiles. */
     private fun renderFlow(house: House) {
-        flowTitle.text = words.say("house.tab.flow")
         val content = FlowModel.content(choice, house, flowHistory(), flowFailure())
+        flowTitle.text = FlowModel.heading(text, choice, content)
         flowStatus.visibility = View.GONE
+        flowThrough.visibility = View.GONE
+        FlowModel.throughNote(text, choice, content, house.zone)?.let {
+            flowThrough.text = it
+            flowThrough.visibility = View.VISIBLE
+        }
         sankey.visibility = View.GONE
         tiles.visibility = View.GONE
         flowHint.visibility = View.GONE
