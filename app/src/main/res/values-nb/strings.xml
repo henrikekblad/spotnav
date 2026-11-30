@@ -2159,4 +2159,7 @@
   <string name="ha_price_provider_price_sensor">Priser fra en sensor du har valgt</string>
   <string name="card_house_period_line_saved" formatted="false">batteriet sparte {amount}</string>
   <string name="card_house_period_line_days" formatted="false">{part} ({days} d)</string>
+  <string name="card_house_earn_part_sun" formatted="false">Sol</string>
+  <string name="card_house_earn_note_sun" formatted="false">Solens del er solenergien huset brukte, til prisen da, pluss det som ble solgt: hva solen ga, ikke noe SpotNav gjorde.</string>
+  <string name="card_house_earn_note_sun_day" formatted="false">Solens del er solenergien huset brukte, til prisen da, pluss det som ble solgt: hva solen ga, ikke noe SpotNav gjorde. Den gjelder hele dagen og tegnes ikke per time.</string>
 </resources>

@@ -92,7 +92,10 @@ internal data class HouseHistory(
         val savingHeat: Double? = null,
         /** What the battery earned under its own control, and what SpotNav's plan would have earned on the same days. */
         val ownBattery: Double? = null,
-        val wouldBattery: Double? = null
+        val wouldBattery: Double? = null,
+        /** What the sun gave in the bucket (minor unit): a site without a battery's hours, or a reviewed day's figure;
+         * `null` where it has none or from a Home Assistant before it. */
+        val sunGave: Double? = null
     )
 
     /** What SpotNav saved over the period, each part over the days that have it, with those days counted. */
@@ -385,7 +388,8 @@ internal object HouseHistoryRead {
             savingCar = later("saving_car"),
             savingHeat = later("saving_heat"),
             ownBattery = later("own_battery"),
-            wouldBattery = later("would_battery")
+            wouldBattery = later("would_battery"),
+            sunGave = later("sun_gave")
         )
     }
 }

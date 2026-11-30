@@ -2159,4 +2159,7 @@
   <string name="ha_price_provider_price_sensor">Preise von einem Sensor, den du gewählt hast</string>
   <string name="card_house_period_line_saved" formatted="false">die Batterie sparte {amount}</string>
   <string name="card_house_period_line_days" formatted="false">{part} ({days} T)</string>
+  <string name="card_house_earn_part_sun" formatted="false">Sonne</string>
+  <string name="card_house_earn_note_sun" formatted="false">Der Teil der Sonne ist die Sonnenenergie, die das Haus verbraucht hat, zum damaligen Preis, plus das Verkaufte: was die Sonne gebracht hat, nicht etwas, das SpotNav getan hat.</string>
+  <string name="card_house_earn_note_sun_day" formatted="false">Der Teil der Sonne ist die Sonnenenergie, die das Haus verbraucht hat, zum damaligen Preis, plus das Verkaufte: was die Sonne gebracht hat, nicht etwas, das SpotNav getan hat. Er gilt für den ganzen Tag und hat keinen Stundenbalken.</string>
 </resources>

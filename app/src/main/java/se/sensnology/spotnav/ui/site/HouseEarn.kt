@@ -14,6 +14,7 @@ internal enum class EarnPart(val key: String, val word: String) {
     OWN("own", "house.earn.part.own"),
     HEAT("heat", "house.earn.part.heat"),
     CAR("car", "house.earn.part.car"),
+    SUN("sun", "house.earn.part.sun"),
     WOULD("would", "house.earn.part.would");
 
     companion object {
@@ -24,12 +25,15 @@ internal enum class EarnPart(val key: String, val word: String) {
 /**
  * The Intäkt box's figures, as the Home Assistant card works them out (`frontend/src/house-earnings.ts`): what SpotNav
  * saved over a day, month or year, one stack per hour, day or month with a part each for the battery's arbitrage, the
- * heat and the car; a part that cost money goes below the line. Before SpotNav controls the battery, the battery has its
+ * heat, the car and what the sun gave (money the house got, not SpotNav's doing; a whole day's figure on a battery site); a part that cost money goes below the line. Before SpotNav controls the battery, the battery has its
  * own earnings (counted in the headline: it is money the house got) and, beside it in a lane of its own and hatched, what
  * SpotNav's plan would have earned (never in the headline: nothing was done). Pure: the view draws what this says.
  */
 internal object HouseEarn {
     const val VIEW = "house.earn"
+
+    /** The parts that are a whole day's figure: in a day's view in the headline and the toggles, never in an hour's bar. */
+    private val DAY_PARTS = setOf(EarnPart.HEAT, EarnPart.SUN, EarnPart.WOULD)
 
     /** A bucket's figure for a part (minor unit); `null` where the bucket has none. */
     fun bucketPart(bucket: HouseHistory.Bucket, part: EarnPart): Double? = when (part) {
@@ -38,6 +42,7 @@ internal object HouseEarn {
         EarnPart.WOULD -> bucket.wouldBattery
         EarnPart.HEAT -> bucket.savingHeat
         EarnPart.CAR -> bucket.savingCar
+        EarnPart.SUN -> bucket.sunGave
     }
 
     /** The period's sum of a part: the answer's own sums (a day's heat is in them and in no hour); `null` without it. */
@@ -47,6 +52,7 @@ internal object HouseEarn {
         EarnPart.WOULD -> history.ownControl?.would
         EarnPart.HEAT -> history.saving?.heat
         EarnPart.CAR -> history.saving?.car
+        EarnPart.SUN -> history.review?.sunGave ?: history.sun?.gave
     }
 
     /** The parts the period has, in their order: a part with neither a sum nor a bucket's figure is left out. */
@@ -77,12 +83,13 @@ internal object HouseEarn {
     fun series(history: HouseHistory, colours: SiteColours, text: SiteText, money: House.Money?): List<BarSeries> =
         legend(history, text, money).map { (part, label) -> BarSeries(part.key, label, colour(part, colours), hatched = part == EarnPart.WOULD) }
 
-    /** A part's colour: the battery's, the own control's half way to the muted text, the heat's, the car's. */
+    /** A part's colour: the battery's, the own control's half way to the muted text, the heat's, the car's, the sun's. */
     fun colour(part: EarnPart, colours: SiteColours): Int = when (part) {
         EarnPart.BATTERY, EarnPart.WOULD -> colours.of(Tone.BATTERY)
         EarnPart.OWN -> SiteColours.mix(colours.of(Tone.BATTERY), colours.muted, 0.5f)
         EarnPart.HEAT -> colours.of(Tone.HEAT)
         EarnPart.CAR -> colours.of(Tone.CAR)
+        EarnPart.SUN -> colours.of(Tone.SUN)
     }
 
     /** The bars: `null` when no bucket has a figure for a part drawn. */
@@ -122,7 +129,7 @@ internal object HouseEarn {
 
     /**
      * The notes under the bars, each a plain sentence: where the car's saving is counted, the heat's whole-day
-     * estimate, the plan's would-be figure for a day, and an older day's hours.
+     * estimate, what the sun's part counts (and that some of its days are estimated), the plan's would-be figure for a day, and an older day's hours.
      */
     fun notes(text: SiteText, history: HouseHistory, hidden: Set<String>, money: House.Money?): List<String> {
         val words = text.words
@@ -130,8 +137,9 @@ internal object HouseEarn {
         val day = history.period == HistoryKind.DAY
         val running = history.running
         val notes = mutableListOf<String>()
-        val real = parts.filter { it != EarnPart.HEAT && it != EarnPart.WOULD }
-        if (day && !hasBars(history, real) && real.isNotEmpty() && !running) notes += words.say("house.earn.note.noHours")
+        // The whole-day parts (the heat, the sun, the plan's figure) are in no hour's bar, so they do not count here.
+        val hourly = parts.filter { it !in DAY_PARTS }
+        if (day && !hasBars(history, hourly) && hourly.isNotEmpty() && !running) notes += words.say("house.earn.note.noHours")
         if (EarnPart.OWN in parts) {
             val control = history.ownControl
             if (control != null && control.would != null) {
@@ -145,6 +153,12 @@ internal object HouseEarn {
         }
         if (EarnPart.CAR in parts) notes += words.say(if (day) "house.earn.note.carHour" else "house.earn.note.carDay")
         if (EarnPart.HEAT in parts) notes += words.say(if (day) "house.earn.note.heatDay" else "house.earn.note.heat")
+        if (EarnPart.SUN in parts) {
+            // A day's hours with their own sun figure (a site without a battery) are drawn: no whole-day wording then.
+            val sunHours = day && history.buckets.any { it.sunGave != null }
+            notes += words.say(if (day && !sunHours) "house.earn.note.sunDay" else "house.earn.note.sun")
+            if ((history.sun?.estimatedDays ?: 0) > 0) notes += words.say("house.sun.estimated")
+        }
         return notes
     }
 }

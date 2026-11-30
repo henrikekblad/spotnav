@@ -2159,4 +2159,7 @@
   <string name="ha_price_provider_price_sensor">Hinnat valitsemaltasi anturilta</string>
   <string name="card_house_period_line_saved" formatted="false">akku säästi {amount}</string>
   <string name="card_house_period_line_days" formatted="false">{part} ({days} pv)</string>
+  <string name="card_house_earn_part_sun" formatted="false">Aurinko</string>
+  <string name="card_house_earn_note_sun" formatted="false">Auringon osuus on talon käyttämä aurinkoenergia sen hetken hintaan sekä myyty energia: mitä aurinko antoi, ei mitään, mitä SpotNav teki.</string>
+  <string name="card_house_earn_note_sun_day" formatted="false">Auringon osuus on talon käyttämä aurinkoenergia sen hetken hintaan sekä myyty energia: mitä aurinko antoi, ei mitään, mitä SpotNav teki. Se koskee koko päivää, eikä sitä piirretä tunneittain.</string>
 </resources>
