@@ -310,10 +310,6 @@
     <item quantity="other">Gäller alla %1$d laddare på den här anläggningen.</item>
   </plurals>
   <string name="site_read_only">Bara administratörer kan ändra anläggningens inställningar. Du kan läsa dem här.</string>
-  <string name="site_solar_priority">Bil eller husbatteri först</string>
-  <string name="site_car_first">Bil först</string>
-  <string name="site_battery_first">Batteri först</string>
-  <string name="site_solar_priority_help">Vem som får gå först när bilen och husbatteriet vill ha samma el.\n\n• Bil först: Bilen får solöverskottet före batteriet. När batteriet laddar från nätet ger det plats åt bilen vid huvudsäkringen (med ”Bilen får ta hembatteriets andel” på). Effektmålet räknar bara el från nätet.\n• Batteri först: Batteriet får solöverskottet först, och bilen laddar på det som blir över. Vid huvudsäkringen backar bilen för batteriet. Effektmålet räknar även batteriets urladdning som import, så att bilen inte betalas av batteriet.</string>
   <string name="site_forecast_title">Källor för solprognos</string>
   <string name="site_active_title">Lastbalansering</string>
   <string name="site_on">På</string>
@@ -347,11 +343,6 @@
   <string name="site_battery_label">Batteri</string>
   <string name="site_default_name">Anläggning</string>
   <string name="site_none">Den här laddaren har ingen anläggning.</string>
-  <string name="priority_label">Prioritet</string>
-  <string name="priority_help">Vilken laddare som får ström och solöverskott först på anläggningen</string>
-  <string name="priority_first">Först</string>
-  <string name="priority_normal">Normal</string>
-  <string name="priority_last">Sist</string>
   <string name="value_none">Inget</string>
   <string name="price_row_area">Område</string>
   <string name="price_row_vat">Moms</string>
@@ -1353,10 +1344,8 @@
   <string name="card_heat_settings_away_delta" formatted="false">Grader svalare</string>
   <string name="site_settings_heat_failed">Värmeinställningarna kunde inte läsas.</string>
   <string name="site_admin_in_home_assistant">Ändras av en administratör i Home Assistant.</string>
-  <string name="settings_changed_in_home_assistant">Ändras i Home Assistant.</string>
   <string name="settings_show_more">Visa mer</string>
   <string name="settings_more_fees">Fler avgifter</string>
-  <string name="priority_place">%1$d av %2$d</string>
   <string name="site_settings_heat_add_in_home_assistant">Värme ställs in i Home Assistant: Inställningar → Värme på hus- eller värmekortet.</string>
   <string name="site_settings_offset_home_in_home_assistant">Svara i Home Assistant: värmekortets inställningar, som administratör.</string>
   <!-- House details and Intäkt (step A4) -->

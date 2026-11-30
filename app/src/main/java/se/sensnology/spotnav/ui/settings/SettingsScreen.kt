@@ -207,7 +207,6 @@ internal class SettingsScreen(shell: ScreenShell) : ScreenPart(shell) {
         }
         val pairedCards = settingsProfile?.let {
             PairedSettingsCards(scope = this, parent = content, chargerName = chargerName(it), chargerTabs = chargerTabs)
-                .apply { homeAssistantUrl = it.baseUrl }
         }
         // The home battery and the heat, after the site's cards: drawn only where Home Assistant offers them.
         val siteCards = (settingsProfile ?: shownSite)?.let { SiteSettingsCards(scope = this, parent = content) }
@@ -217,9 +216,7 @@ internal class SettingsScreen(shell: ScreenShell) : ScreenPart(shell) {
             siteCards.attach(
                 battery = { mode, done -> siteSession.batteryControl(mode, done) },
                 heatRead = { done -> siteSession.heatSettings(done) },
-                heatWrite = { request, done -> siteSession.updateHeat(request, done) },
-                viewRead = { done -> siteSession.siteView(done) },
-                homeAssistant = shownSite.baseUrl
+                heatWrite = { request, done -> siteSession.updateHeat(request, done) }
             )
             val shownGeneration = viewGeneration
             ioExecutor.execute {
@@ -383,12 +380,6 @@ internal class SettingsScreen(shell: ScreenShell) : ScreenPart(shell) {
                         if (PairedVehicles.feedback(outcome).reload) loadPaired()
                     }
                 },
-                priority = { expected, chosen, done ->
-                    session.updateChargerPriority(expected, chosen) { outcome ->
-                        done(outcome)
-                        if (PairedVehicles.feedback(outcome).reload) loadPaired()
-                    }
-                },
                 phaseSwitching = { expected, enabled, done ->
                     session.updatePhaseSwitching(expected, enabled) { outcome ->
                         done(outcome)
@@ -399,13 +390,7 @@ internal class SettingsScreen(shell: ScreenShell) : ScreenPart(shell) {
             siteCards?.attach(
                 battery = { mode, done -> session.batteryControl(mode, done) },
                 heatRead = { done -> session.heatSettings(done) },
-                heatWrite = { request, done -> session.updateHeat(request, done) },
-                viewRead = { done -> session.siteView(done) },
-                homeAssistant = settingsProfile.baseUrl,
-                // A 3.0 list in place of the old priority controls; without one they stay.
-                onPriority = { pairedCards.setPriorityList(it) },
-                // Without a battery card, no export at negative prices goes in the site's card.
-                onExport = { pairedCards.setExport(it) }
+                heatWrite = { request, done -> session.updateHeat(request, done) }
             )
             pairedCards.attachGuest { amountKwh, done ->
                 session.updateGuest(amountKwh) { outcome ->

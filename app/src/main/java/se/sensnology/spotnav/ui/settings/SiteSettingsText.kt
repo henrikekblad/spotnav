@@ -2,14 +2,12 @@ package se.sensnology.spotnav.ui.settings
 
 import se.sensnology.spotnav.app.noMinusZero
 import se.sensnology.spotnav.ha.dashboard.Dashboard
-import se.sensnology.spotnav.ha.site.SitePriority
 import se.sensnology.spotnav.ha.dashboard.DashboardSite
 import se.sensnology.spotnav.ha.dashboard.DashboardSummary
 import se.sensnology.spotnav.ha.dashboard.DemandBlock
 import se.sensnology.spotnav.ha.settings.HaSettingsStrategy
 import se.sensnology.spotnav.ha.site.BatteryControlRead
 import se.sensnology.spotnav.ha.site.BatteryStatus
-import se.sensnology.spotnav.ha.site.ExportCurtail
 import se.sensnology.spotnav.ha.site.HeatNight
 import se.sensnology.spotnav.ha.site.HeatSettings
 import se.sensnology.spotnav.ui.site.CountWords
@@ -209,49 +207,6 @@ internal class SiteSettingsText(private val words: CardWords, private val locale
         return "${fixed(major, if (major % 1.0 == 0.0 || Math.abs(major) >= 10) 0 else 2)} ${costs.majorUnit}"
     }
 
-    // ---- no export at negative prices
-
-    /** The brand's name as the export lines write it; none where no brand is found. */
-    fun exportBrand(block: ExportCurtail): String = block.brand?.let(::brandName).orEmpty()
-
-    /** What exporting at a negative price cost in the last days, while the switch is off and it cost anything (the
-     * card's `exportCurtail.saving`); `null` otherwise. */
-    fun exportSaving(block: ExportCurtail): String? {
-        val saving = block.saving
-        if (block.enabled || saving.minor <= 0) return null
-        val amount = if (saving.majorUnit == null) {
-            fixed(saving.minor, 0) + (saving.minorUnit?.takeIf { it.isNotEmpty() }?.let { " $it" } ?: "")
-        } else {
-            val major = saving.minor / 100
-            "${fixed(major, if (Math.abs(major) >= 10 || major == 0.0) 0 else 2)} ${saving.majorUnit}"
-        }
-        val energy = "${fixed(saving.kwh, if (Math.abs(saving.kwh) >= 100) 0 else 1)} kWh"
-        return words.say("exportCurtail.saving", "days" to saving.days.toString(), "amount" to amount, "energy" to energy)
-    }
-
-    /** The beta note for a brand whose recipe is still untested (not with `beta_only`, which has its own line). */
-    fun exportBeta(block: ExportCurtail): String? =
-        if (block.beta && block.need != "beta_only") words.say("exportCurtail.beta", "brand" to exportBrand(block)) else null
-
-    /** The one line about what the person can act on (the card's `exportCurtailNeed`); `null` for none or a code the
-     * app does not know. */
-    fun exportNeed(block: ExportCurtail): String? {
-        val need = block.need ?: return null
-        val kind = need.substringBefore(':')
-        return when (kind) {
-            "control_disabled" -> words.say("exportCurtail.need.controlDisabled")
-            "limit_unset" -> words.say("exportCurtail.need.limitUnset")
-            "not_obeyed" -> words.say("exportCurtail.need.notObeyed")
-            "import_rose" -> words.say("exportCurtail.need.importRose")
-            "not_taken" -> words.say("exportCurtail.need.notTaken")
-            // The repository holds a slash and comes after the first colon only.
-            "needs_hacs_integration" -> words.say("exportCurtail.need.needsHacs", "repo" to need.substringAfter(':', "").ifEmpty { "HACS" })
-            "beta_only" -> words.say("exportCurtail.need.betaOnly", "brand" to exportBrand(block))
-            "no_grid_reading" -> words.say("exportCurtail.need.noGridReading")
-            else -> null
-        }
-    }
-
     // ---- the heat
 
     fun degrees(value: Double): String = "${fixed(value, 1)} °C"
@@ -429,21 +384,6 @@ internal object SiteSettingsShown {
      */
     fun importTarget(demand: DemandBlock): Boolean =
         demand.importTargetKw != null || demand.available || demand.reason != DEMAND_NEEDS_TOTAL_GRID_POWER
-
-    /**
-     * The old priority controls (car or battery first, the charger's priority) are a Home Assistant 2.x's: shown while
-     * `get_site_settings_view` states no priority list ([list] `null`: no `priority` block, a 2.x view, or not read).
-     * Where it states one (3.0), the list is shown read-only in their place and they are left out.
-     */
-    fun oldPriorityControls(list: SitePriority?): Boolean = list == null
-
-    /**
-     * Car or battery first chooses between two solar sinks: shown only with a home battery and where the site follows
-     * solar (Sol and Hybrid both offered), as the card has it.
-     */
-    fun solarPriority(dashboard: Dashboard, setup: DashboardSummary.Site?): Boolean =
-        setup?.batteryName != null &&
-            HaSettingsStrategy.SOLAR in dashboard.strategyOptions && HaSettingsStrategy.HYBRID in dashboard.strategyOptions
 
     /** The Solar card holds the forecast source only: left out where there is none to choose and none chosen. */
     fun solarCard(site: DashboardSite): Boolean =

@@ -18,9 +18,6 @@ import se.sensnology.spotnav.ha.site.BatteryControlRead
 import se.sensnology.spotnav.ha.site.BatteryStatus
 import se.sensnology.spotnav.ha.site.HeatNight
 import se.sensnology.spotnav.ha.site.HeatSettings
-import se.sensnology.spotnav.ha.site.ExportCurtail
-import se.sensnology.spotnav.ha.site.SitePriority
-import se.sensnology.spotnav.ha.site.SiteView
 import se.sensnology.spotnav.ha.heat.HeatWrite
 import se.sensnology.spotnav.ui.common.NumberSpec
 import se.sensnology.spotnav.ui.common.ViewScope
@@ -49,18 +46,11 @@ internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLay
     private var capabilities: ChargerCapabilities? = null
     private var battery: BatteryControlRead.Outcome? = null
     private var heat: SiteRead<HeatSettings>? = null
-    private var priority: SitePriority? = null
-    private var exportCurtail: ExportCurtail? = null
-    private var homeAssistantUrl: String? = null
-    private var priorityHeard: (SitePriority?) -> Unit = {}
-    /** The site's card, which shows the export switch where there is no battery card; `null` where none is drawn. */
-    private var exportTaker: ((ExportCurtail?) -> Unit)? = null
     private var notice: String? = null
     private val text get() = SiteSettingsText(cardWords(), AppLanguageSettings.numberLocale(activity))
 
     private var readBattery: (String?, (BatteryControlRead.Outcome) -> Unit) -> Unit = { _, done -> done(BatteryControlRead.Outcome.Failed(null)) }
     private var readHeat: ((SiteRead<HeatSettings>) -> Unit) -> Unit = { done -> done(SiteRead.Failed(null)) }
-    private var readView: ((SiteRead<SiteView>) -> Unit) -> Unit = { done -> done(SiteRead.Failed(null)) }
     private var writeHeat: (HeatWrite.Request, (HeatWrite.Outcome) -> Unit) -> Unit =
         { _, done -> done(HeatWrite.Outcome.Failed(null)) }
 
@@ -72,19 +62,11 @@ internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLay
     fun attach(
         battery: (String?, (BatteryControlRead.Outcome) -> Unit) -> Unit,
         heatRead: ((SiteRead<HeatSettings>) -> Unit) -> Unit,
-        heatWrite: (HeatWrite.Request, (HeatWrite.Outcome) -> Unit) -> Unit,
-        viewRead: ((SiteRead<SiteView>) -> Unit) -> Unit = { done -> done(SiteRead.Failed(null)) },
-        homeAssistant: String? = null,
-        onPriority: (SitePriority?) -> Unit = {},
-        onExport: ((ExportCurtail?) -> Unit)? = null
+        heatWrite: (HeatWrite.Request, (HeatWrite.Outcome) -> Unit) -> Unit
     ) {
-        priorityHeard = onPriority
-        exportTaker = onExport
         readBattery = battery
         readHeat = heatRead
         writeHeat = heatWrite
-        readView = viewRead
-        homeAssistantUrl = homeAssistant
     }
 
     /** Draw the cards the charger's capabilities offer, and read what they show. */
@@ -96,21 +78,6 @@ internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLay
         }
         if (offered.batteryControl) loadBattery(null)
         if (offered.getHeat) loadHeat()
-        // The site's priority list and export switch come with 3.0's site actions (the house page among them).
-        if (offered.getHouse) loadView()
-    }
-
-    private fun loadView() {
-        readView { outcome ->
-            if (isDestroyed) return@readView
-            // A failed read keeps what is shown; none read leaves the cards out.
-            if (outcome is SiteRead.Read) {
-                priority = outcome.value.priority
-                exportCurtail = outcome.value.exportCurtail
-                priorityHeard(outcome.value.priority)
-            }
-            repaint()
-        }
     }
 
     private fun loadBattery(mode: String?, then: ((BatteryControlRead.Outcome) -> Unit)? = null) {
@@ -136,38 +103,9 @@ internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLay
         val offered = capabilities ?: return
         // The battery card only where the site has a battery: its own section in Home Assistant adds one.
         val batteryShown = offered.batteryControl && battery?.let(SiteSettingsShown::batteryCard) == true
-        val export = exportCurtail?.takeIf { offered.getHouse && it.found }
-        // No export at negative prices sits with the home battery; without one in the site's card, or its own card
-        // where no site card is drawn.
-        val taken = exportHeard(export?.takeIf { !batteryShown })
-        if (batteryShown) addBatteryCard(export)
+        if (batteryShown) addBatteryCard()
         if (offered.getHeat && heat != null) addHeatCard()
         if (offered.getHeat) (heat as? SiteRead.Read)?.value?.let(::addLoadCards)
-        if (!batteryShown && !taken) export?.let(::addExportCard)
-    }
-
-    // --- no export at negative prices ---------------------------------------------------------------
-
-    /** Hand [block] to the site's card; `false` where there is none to take it (a home without a charger). */
-    private fun exportHeard(block: ExportCurtail?): Boolean {
-        val taker = exportTaker ?: return false
-        taker(block)
-        return true
-    }
-
-    /** "No export at negative prices" in its own card: only where neither a battery card nor a site card holds it. */
-    private fun addExportCard(block: ExportCurtail) {
-        val card = card(container, cardWords().say("exportCurtail.title"), R.drawable.ic_solar)
-        exportRows(card.body, block, text)
-        changedInHomeAssistant(card.body, homeAssistantUrl)
-    }
-
-    // --- the priority list ------------------------------------------------------------------------
-
-    /** The places in the site's priority list of the loads a card shows ([kind] `heat`, `pool`, `battery`, ...). */
-    private fun addPriorityRows(body: LinearLayout, kind: String) {
-        if (capabilities?.getHouse != true) return
-        priorityRows(body, SettingsTrim.places(priority, SettingsTrim.PRIORITY_KINDS[kind].orEmpty()))
     }
 
     private fun muted(text: String, top: Int = 0, bottom: Int = 0) = TextView(context).apply {
@@ -191,16 +129,12 @@ internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLay
      * brand still being tested (read only), and under them only a line that has something to say: a battery mirrored
      * from another Home Assistant, a fact the plan needs in a disabled entity, a cold battery's preheating.
      */
-    private fun addBatteryCard(export: ExportCurtail?) {
+    private fun addBatteryCard() {
         val words = cardWords()
         val card = card(container, words.say("battery.title"), R.drawable.ic_now_battery)
         val status = (battery as? BatteryControlRead.Outcome.Status)?.status
         if (status == null) {
             card.body.addView(muted(words.say("battery.failed"), top = 8))
-            export?.let {
-                exportRows(card.body, it, text)
-                changedInHomeAssistant(card.body, homeAssistantUrl)
-            }
             return
         }
         val modeLabel = words.say("battery.modeLabel")
@@ -215,11 +149,6 @@ internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLay
         text.factsLine(status)?.let { card.body.addView(muted("$it ${t(R.string.site_admin_in_home_assistant)}", top = 2, bottom = 4)) }
         text.preheatLine(status)?.let { card.body.addView(muted(it, top = 2, bottom = 4)) }
         addNeeds(card.body, needs)
-        addPriorityRows(card.body, "battery")
-        export?.let { exportRows(card.body, it, text) }
-        if (export != null || SettingsTrim.places(priority, SettingsTrim.PRIORITY_KINDS.getValue("battery")).isNotEmpty()) {
-            changedInHomeAssistant(card.body, homeAssistantUrl)
-        }
         notice?.let { card.body.addView(muted(it, top = 4)) }
     }
 
@@ -373,8 +302,6 @@ internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLay
                 }
             )
         }
-        addPriorityRows(body, "heat")
-        changedInHomeAssistant(body, homeAssistantUrl)
         notice?.let { body.addView(muted(it, top = 4)) }
     }
 
@@ -388,8 +315,6 @@ internal class SiteSettingsCards(scope: ViewScope, private val parent: LinearLay
             val card = card(container, section.title, R.drawable.ic_now_heat)
             settingRow(card.body, section.status.label, section.status.value, section.help)
             section.warnings.forEach { settingRow(card.body, it.label, it.value) }
-            addPriorityRows(card.body, section.kind)
-            changedInHomeAssistant(card.body, homeAssistantUrl)
         }
     }
 

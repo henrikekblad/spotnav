@@ -2,7 +2,6 @@ package se.sensnology.spotnav.ui.settings
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import se.sensnology.spotnav.ha.dashboard.DashboardGridTariff
@@ -15,7 +14,6 @@ import se.sensnology.spotnav.ha.heat.HeatWaterHeater
 import se.sensnology.spotnav.ha.heat.HeatZone
 import se.sensnology.spotnav.ha.heat.HeatZoneControl
 import se.sensnology.spotnav.ha.site.HeatWaterHeaterSetting
-import se.sensnology.spotnav.ha.site.SitePriority
 import se.sensnology.spotnav.vehicles.VehicleIdentification.SourceText
 
 /**
@@ -111,54 +109,5 @@ class SettingsTrimTest {
         // Only watched: nothing SpotNav does can wait.
         assertFalse(SettingsTrim.waterHeaterShown(controlled.copy(control = false), heater("waiting")))
         assertFalse(SettingsTrim.waterHeaterShown(controlled, null))
-    }
-
-    // ---- the priority list in the cards of its loads
-
-    private val list = SitePriority(
-        listOf(
-            SitePriority.Row("heat", "heat", null),
-            SitePriority.Row("charger:a", "charger", "Garage"),
-            SitePriority.Row("battery", "battery", null),
-            SitePriority.Row("pool_heat", "pool_heat", null),
-            SitePriority.Row("water_heater", "water_heater", null)
-        )
-    )
-
-    @Test fun eachCardShowsTheWholeListsPlacesOfItsLoads() {
-        val heat = SettingsTrim.places(list, SettingsTrim.PRIORITY_KINDS.getValue("heat"))
-        assertEquals(listOf(1 to 5, 5 to 5), heat.map { it.place to it.total })
-        assertEquals(listOf(3), SettingsTrim.places(list, SettingsTrim.PRIORITY_KINDS.getValue("battery")).map { it.place })
-        assertEquals(listOf(4), SettingsTrim.places(list, SettingsTrim.PRIORITY_KINDS.getValue("pool")).map { it.place })
-        assertEquals(emptyList<SettingsTrim.Place>(), SettingsTrim.places(null, SettingsTrim.PRIORITY_KINDS.getValue("heat")))
-    }
-
-    @Test fun everyKindOfTheListHasACard() {
-        val placed = SettingsTrim.PRIORITY_KINDS.values.flatten().toSet() + "charger"
-        assertEquals(SitePriority.KINDS.toSet(), placed)
-    }
-
-    @Test fun theChargerIsFoundByItsNameOrAsTheOnlyOne() {
-        assertEquals(2, SettingsTrim.chargerPlace(list, "Garage")?.place)
-        // The only charger in the list, whatever the app calls it.
-        assertEquals(2, SettingsTrim.chargerPlace(list, "Laddboxen")?.place)
-        val two = SitePriority(list.rows + SitePriority.Row("charger:b", "charger", "Uppfart"))
-        assertEquals(6, SettingsTrim.chargerPlace(two, "Uppfart")?.place)
-        assertNull(SettingsTrim.chargerPlace(two, "Okänd"))
-        assertNull(SettingsTrim.chargerPlace(null, "Garage"))
-    }
-
-    // ---- where Home Assistant is opened
-
-    @Test fun theLineOpensTheIntegrationInThePairedHomeAssistant() {
-        assertEquals(
-            "http://homeassistant.local:8123/config/integrations/integration/spotnav",
-            SettingsTrim.homeAssistantPage(" http://homeassistant.local:8123/ ")
-        )
-        assertEquals("https://ha.example/config/integrations/integration/spotnav", SettingsTrim.homeAssistantPage("https://ha.example"))
-        // Not paired, or no web address: the line without a link.
-        assertNull(SettingsTrim.homeAssistantPage(null))
-        assertNull(SettingsTrim.homeAssistantPage(""))
-        assertNull(SettingsTrim.homeAssistantPage("homeassistant.local"))
     }
 }

@@ -9,7 +9,6 @@ import org.junit.Test
 import se.sensnology.spotnav.ha.house.SiteRead
 import se.sensnology.spotnav.testing.CardStringsXml
 import se.sensnology.spotnav.testing.HaFixtures
-import se.sensnology.spotnav.ui.settings.SitePriorityText
 
 /** The site's priority list as `get_site_settings_view` states it, shown read-only. */
 class SitePriorityTest {
@@ -30,7 +29,6 @@ class SitePriorityTest {
             list.rows.map { it.id },
         )
         assertEquals(listOf("Charger a", "Charger b"), list.rows.filter { it.kind == "charger" }.map { it.name })
-        assertEquals(7, SitePriorityText.lines(CardStringsXml.words("sv"), list).size)
     }
 
     @Test fun aRowOfAnUnknownIdIsSkippedAndTheRestKeepTheirOrder() {
@@ -41,10 +39,6 @@ class SitePriorityTest {
         )
         val list = read(view)!!
         assertEquals(listOf("spa", "charger:g", "battery", "pool_heat"), list.rows.map { it.id })
-        val sv = CardStringsXml.words("sv")
-        assertEquals(listOf("1. Spa, bokat bad", "2. Garage", "3. Husbatteri", "4. Poolens värmepump"), SitePriorityText.lines(sv, list))
-        assertEquals("Överst får energi först och backar sist.", sv.say("site.priority.intro"))
-        assertEquals("Charger", SitePriorityText.label(CardStringsXml.words("en"), SitePriority.Row("charger:x", "charger", null)))
     }
 
     @Test fun anOlderViewHasNoListAndABrokenOneIsNoRead() {
@@ -52,17 +46,5 @@ class SitePriorityTest {
         assertNull(read(JSONObject("""{"priority": null}""")))
         assertTrue(SitePriorityRead.decode(JSONObject("""{"priority": {"order": [{"id": 3}], "writable": false}}""")) is SiteRead.Failed)
         assertTrue(SitePriorityRead.answer(400, """{"ok": false, "error": "spotnav_no_site"}""") is SiteRead.Failed)
-    }
-
-    @Test fun anOlderHomeAssistantKeepsTheOldControlsAndThreeZeroShowsTheListInstead() {
-        val view = HaFixtures.json("webhook/get_site_settings_view_success.json")
-        // 2.x: the view has no priority block (or the read never came): car or battery first and the charger's priority stay.
-        val older = read(JSONObject(view.toString()).also { it.remove("priority") })
-        assertTrue(se.sensnology.spotnav.ui.settings.SiteSettingsShown.oldPriorityControls(older))
-        assertTrue(se.sensnology.spotnav.ui.settings.SiteSettingsShown.oldPriorityControls(null))
-        // 3.0: the list is shown read-only and the old controls are left out.
-        val list = read(view)
-        assertTrue(list!!.rows.isNotEmpty())
-        assertFalse(se.sensnology.spotnav.ui.settings.SiteSettingsShown.oldPriorityControls(list))
     }
 }
