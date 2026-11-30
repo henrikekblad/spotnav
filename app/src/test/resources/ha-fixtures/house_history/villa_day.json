@@ -828,8 +828,8 @@
   },
   "own_control": {
     "days": 1,
-    "earned": 375.0,
-    "would": 475.0,
+    "earned": 400.0,
+    "would": 500.0,
     "would_days": 1
   },
   "period": "day",
@@ -874,6 +874,8 @@
     "nothing_days": 1,
     "own_saving": 50.0,
     "perfect": {
+      "best_days": 0,
+      "best_needs": null,
       "clamped": [],
       "days": 1,
       "mode": "balanced",

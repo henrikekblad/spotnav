@@ -1361,9 +1361,10 @@
   <string name="card_house_earn_bar_none" formatted="false">{when}: keine Zahl</string>
   <string name="card_house_earn_note_no_hours" formatted="false">Für diesen Tag gibt es keine Stundenwerte (sie werden 40 Tage aufbewahrt).</string>
   <string name="card_house_earn_note_would_day" formatted="false">Mit der Batterie hätte SpotNav an diesem Tag {amount} gespart.</string>
-  <string name="card_house_earn_note_would_days" formatted="false">Was SpotNav gespart hätte, ist für {reviewed} von {days} Tagen bekannt; die übrigen zählen, wie sie liefen.</string>
-  <string name="card_house_earn_note_would_tonight" formatted="false">Was SpotNav mit der Batterie gespart hätte, wird heute Nacht berechnet.</string>
-  <string name="card_house_earn_note_would_none" formatted="false">Was SpotNav mit der Batterie gespart hätte, ist für diesen Zeitraum nicht bekannt.</string>
+  <string name="card_house_earn_note_own_hours" formatted="false">Die Stunden zeigen den Handel der Batterie vor Verlusten. Die Tagessumme ist, was die Batterie gegenüber keiner Batterie gespart hat, mit den Verlusten und dem Eigenverbrauch des Wechselrichters.</string>
+  <string name="card_house_earn_note_own_tonight" formatted="false">Was die Batterie heute gegenüber keiner Batterie gespart hat und was SpotNav gespart hätte, wird heute Nacht berechnet.</string>
+  <string name="card_house_earn_note_own_none" formatted="false">Dieser Tag wurde nicht ausgewertet, daher ist nicht bekannt, was die Batterie gegenüber keiner Batterie gespart hat.</string>
+  <string name="card_house_earn_note_own_days" formatted="false">Batterie, eigene Steuerung ist, was die Batterie gegenüber keiner Batterie gespart hat, mit den Verlusten, wie Die Batterie sparte. Nur ausgewertete Tage zählen ({days}).</string>
   <string name="card_house_earn_note_car_hour" formatted="false">Die Ersparnis des Autos steht in der Stunde, in der das Laden begann.</string>
   <string name="card_house_earn_note_car_day" formatted="false">Die Ersparnis des Autos zählt an dem Tag, an dem das Laden begann.</string>
   <string name="card_house_earn_note_heat_day" formatted="false">Die Ersparnis der Wärme ist eine Schätzung für den ganzen Tag und hat keinen Stundenbalken.</string>
