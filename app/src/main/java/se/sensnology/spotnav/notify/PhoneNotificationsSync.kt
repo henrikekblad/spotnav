@@ -203,11 +203,11 @@ internal class PhoneNotificationsSync(
 
         /**
          * What this app shows itself: the charger's eight events, the pool's season with its "Close the season"
-         * ([PoolSeasonNotifications]), and a spa's or a sauna's "not ready in time" (the site's notice,
+         * ([PoolSeasonNotifications]), the safety notices ([SafetyNotifications]), and a spa's or a sauna's "not ready in time" (the site's notice,
          * [NotReadyNotifications]).
          */
         val SHOWS: List<String> =
-            NotificationEvent.entries.map { it.wire } + PhoneNotificationsCall.POOL_SEASON + PhoneNotificationsCall.HEAT_AT_RISK
+            NotificationEvent.entries.map { it.wire } + PhoneNotificationsCall.POOL_SEASON + PhoneNotificationsCall.SAFETY + PhoneNotificationsCall.HEAT_AT_RISK
 
         /**
          * The write that carries this phone's own choice ([on], [events]) into [value]: its charger events replaced,
