@@ -2170,4 +2170,8 @@
   <string name="card_house_flow_through" formatted="false">Bis {time}.</string>
   <string name="card_house_sources_round_trip_learned" formatted="false">Wirkungsgrad (Laden und Entladen): {pct}, gelernt</string>
   <string name="card_house_sources_round_trip_assumed" formatted="false">Wirkungsgrad (Laden und Entladen): angenommen {pct}</string>
+  <string name="card_house_heat_day" formatted="false">Wärme heute: {heat} von {house} des Hauses ({share})</string>
+  <string name="card_house_heat_day_past" formatted="false">Wärme an dem Tag: {heat} von {house} des Hauses ({share})</string>
+  <string name="card_house_heat_ambiguous" formatted="false">Mehrere Zähler könnten der der Wärmepumpe sein ({names}): wähle ihn in den Einstellungen, Standort.</string>
+  <string name="card_house_heat_unusable" formatted="false">Der gewählte Wärmepumpenzähler ist weder ein Leistungs- noch ein Energiesensor: wähle einen anderen in den Einstellungen, Standort.</string>
 </resources>

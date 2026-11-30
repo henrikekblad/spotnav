@@ -2183,4 +2183,8 @@
   <string name="card_house_flow_through" formatted="false">Until {time}.</string>
   <string name="card_house_sources_round_trip_learned" formatted="false">Round-trip efficiency: {pct}, learnt</string>
   <string name="card_house_sources_round_trip_assumed" formatted="false">Round-trip efficiency: assumed {pct}</string>
+  <string name="card_house_heat_day" formatted="false">Heat today: {heat} of the house\'s {house} ({share})</string>
+  <string name="card_house_heat_day_past" formatted="false">Heat that day: {heat} of the house\'s {house} ({share})</string>
+  <string name="card_house_heat_ambiguous" formatted="false">More than one meter could be the heat pump\'s ({names}): choose it in Settings, Site.</string>
+  <string name="card_house_heat_unusable" formatted="false">The heat pump meter chosen is neither a power nor an energy sensor: choose another in Settings, Site.</string>
 </resources>

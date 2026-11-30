@@ -370,4 +370,48 @@ class HouseNowModelTest {
             }
         }
     }
+
+    @Test fun theHeatMetersLineSaysWhichMetersCouldBeItOrThatTheChosenOneCannotBeUsed() {
+        val found = house()
+        // The fixture's meter is found, with its day: the card's day line, which the card does not put under Now.
+        assertEquals(House.HeatDay(java.time.LocalDate.parse("2026-11-13"), 17, 10.57, 20.5), found.heat!!.day)
+        assertEquals("Värme i dag: 10,6 kWh av husets 20,5 kWh (52 %)", HouseNowModel.heatLine(text(), found))
+        assertNull(HouseNowModel.nowHeatLine(text(), found))
+        val past = found.copy(day = found.day!!.copy(today = false))
+        assertEquals("Värme den dagen: 10,6 kWh av husets 20,5 kWh (52 %)", HouseNowModel.heatLine(text(), past))
+        val ambiguous = found.copy(heat = found.heat!!.copy(status = "ambiguous", candidates = listOf("sensor.vp_effekt", "sensor.vp_energi"), day = null))
+        assertEquals(
+            "Flera mätare kan vara värmepumpens (sensor.vp_effekt, sensor.vp_energi): välj den under Inställningar, Anläggning.",
+            HouseNowModel.nowHeatLine(text(), ambiguous)
+        )
+        val unusable = found.copy(heat = found.heat!!.copy(status = "unusable", day = null))
+        assertTrue(HouseNowModel.nowHeatLine(text(), unusable)!!.startsWith("Den valda värmepumpsmätaren är varken"))
+        // No meter, a newer status, or a found one with no hour yet: nothing.
+        assertNull(HouseNowModel.nowHeatLine(text(), found.copy(heat = null)))
+        assertNull(HouseNowModel.heatLine(text(), found.copy(heat = found.heat!!.copy(status = "something_new"))))
+        assertNull(HouseNowModel.heatLine(text(), found.copy(heat = found.heat!!.copy(day = null))))
+        for (language in CardStringsXml.LANGUAGES) {
+            listOf(found, past, ambiguous, unusable).forEach { h ->
+                val line = HouseNowModel.heatLine(text(language), h)!!
+                assertTrue("$language: $line", line.isNotBlank() && !line.contains("{"))
+            }
+        }
+    }
+
+    @Test fun aHomeAssistantBeforeTheHeatMetersCandidatesAndDayStillDecodes() {
+        val raw = HaFixtures.json("house/villa_battery_sun.json")
+        raw.getJSONObject("heat").remove("candidates")
+        raw.getJSONObject("heat").remove("day")
+        raw.getJSONObject("heat").put("status", "ambiguous")
+        val old = (HouseRead.decode(raw) as SiteRead.Read).value
+        assertEquals(emptyList<String>(), old.heat!!.candidates)
+        assertNull(old.heat!!.day)
+        assertNotNull(HouseNowModel.nowHeatLine(text(), old))
+        val withCandidates = HaFixtures.json("house/villa_battery_sun.json")
+        withCandidates.getJSONObject("heat").put("candidates", org.json.JSONArray(listOf("sensor.a", "sensor.b")))
+        assertEquals(listOf("sensor.a", "sensor.b"), (HouseRead.decode(withCandidates) as SiteRead.Read).value.heat!!.candidates)
+        val bad = HaFixtures.json("house/villa_battery_sun.json")
+        bad.getJSONObject("heat").put("day", org.json.JSONObject().put("date", "soon"))
+        assertFalse(HouseRead.decode(bad) is SiteRead.Read)
+    }
 }

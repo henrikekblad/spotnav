@@ -2170,4 +2170,8 @@
   <string name="card_house_flow_through" formatted="false">Fram till {time}.</string>
   <string name="card_house_sources_round_trip_learned" formatted="false">Verkningsgrad (tur och retur): {pct}, inlärd</string>
   <string name="card_house_sources_round_trip_assumed" formatted="false">Verkningsgrad (tur och retur): antagen {pct}</string>
+  <string name="card_house_heat_day" formatted="false">Värme i dag: {heat} av husets {house} ({share})</string>
+  <string name="card_house_heat_day_past" formatted="false">Värme den dagen: {heat} av husets {house} ({share})</string>
+  <string name="card_house_heat_ambiguous" formatted="false">Flera mätare kan vara värmepumpens ({names}): välj den under Inställningar, Anläggning.</string>
+  <string name="card_house_heat_unusable" formatted="false">Den valda värmepumpsmätaren är varken en effekt- eller energisensor: välj en annan under Inställningar, Anläggning.</string>
 </resources>

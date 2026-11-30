@@ -2170,4 +2170,8 @@
   <string name="card_house_flow_through" formatted="false">Klo {time} asti.</string>
   <string name="card_house_sources_round_trip_learned" formatted="false">Hyötysuhde (lataus ja purku): {pct}, opittu</string>
   <string name="card_house_sources_round_trip_assumed" formatted="false">Hyötysuhde (lataus ja purku): oletettu {pct}</string>
+  <string name="card_house_heat_day" formatted="false">Lämpö tänään: {heat} talon {house} kulutuksesta ({share})</string>
+  <string name="card_house_heat_day_past" formatted="false">Lämpö sinä päivänä: {heat} talon {house} kulutuksesta ({share})</string>
+  <string name="card_house_heat_ambiguous" formatted="false">Useampi mittari voi olla lämpöpumpun ({names}): valitse se kohdassa Asetukset, Kohde.</string>
+  <string name="card_house_heat_unusable" formatted="false">Valittu lämpöpumpun mittari ei ole teho- eikä energia-anturi: valitse toinen kohdassa Asetukset, Kohde.</string>
 </resources>

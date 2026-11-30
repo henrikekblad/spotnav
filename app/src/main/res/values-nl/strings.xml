@@ -2170,4 +2170,8 @@
   <string name="card_house_flow_through" formatted="false">Tot {time}.</string>
   <string name="card_house_sources_round_trip_learned" formatted="false">Rendement (laden en ontladen): {pct}, geleerd</string>
   <string name="card_house_sources_round_trip_assumed" formatted="false">Rendement (laden en ontladen): aangenomen {pct}</string>
+  <string name="card_house_heat_day" formatted="false">Warmte vandaag: {heat} van {house} van het huis ({share})</string>
+  <string name="card_house_heat_day_past" formatted="false">Warmte die dag: {heat} van {house} van het huis ({share})</string>
+  <string name="card_house_heat_ambiguous" formatted="false">Meer dan één meter kan die van de warmtepomp zijn ({names}): kies hem bij Instellingen, Locatie.</string>
+  <string name="card_house_heat_unusable" formatted="false">De gekozen warmtepompmeter is geen vermogens- of energiesensor: kies een andere bij Instellingen, Locatie.</string>
 </resources>

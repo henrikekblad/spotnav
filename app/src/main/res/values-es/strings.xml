@@ -2178,4 +2178,8 @@
   <string name="card_house_flow_through" formatted="false">Hasta las {time}.</string>
   <string name="card_house_sources_round_trip_learned" formatted="false">Rendimiento de ida y vuelta: {pct}, aprendido</string>
   <string name="card_house_sources_round_trip_assumed" formatted="false">Rendimiento de ida y vuelta: {pct} supuesto</string>
+  <string name="card_house_heat_day" formatted="false">Calefacción hoy: {heat} de los {house} de la casa ({share})</string>
+  <string name="card_house_heat_day_past" formatted="false">Calefacción ese día: {heat} de los {house} de la casa ({share})</string>
+  <string name="card_house_heat_ambiguous" formatted="false">Más de un medidor podría ser el de la bomba de calor ({names}): elígelo en Ajustes, Instalación.</string>
+  <string name="card_house_heat_unusable" formatted="false">El medidor de bomba de calor elegido no es un sensor de potencia ni de energía: elige otro en Ajustes, Instalación.</string>
 </resources>

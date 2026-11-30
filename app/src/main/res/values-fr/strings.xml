@@ -2178,4 +2178,8 @@
   <string name="card_house_flow_through" formatted="false">Jusqu’à {time}.</string>
   <string name="card_house_sources_round_trip_learned" formatted="false">Rendement aller-retour : {pct}, appris</string>
   <string name="card_house_sources_round_trip_assumed" formatted="false">Rendement aller-retour : {pct} supposé</string>
+  <string name="card_house_heat_day" formatted="false">Chauffage aujourd\'hui : {heat} sur {house} de la maison ({share})</string>
+  <string name="card_house_heat_day_past" formatted="false">Chauffage ce jour-là : {heat} sur {house} de la maison ({share})</string>
+  <string name="card_house_heat_ambiguous" formatted="false">Plusieurs compteurs pourraient être celui de la pompe à chaleur ({names}) : choisissez-le dans les Paramètres, Site.</string>
+  <string name="card_house_heat_unusable" formatted="false">Le compteur de pompe à chaleur choisi n\'est ni un capteur de puissance ni d\'énergie : choisissez-en un autre dans les Paramètres, Site.</string>
 </resources>
