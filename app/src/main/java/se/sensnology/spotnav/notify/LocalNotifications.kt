@@ -247,14 +247,22 @@ internal object LocalNotifications {
                 .toSet()
             NotReadyNotifications.follow(app, store, profile, plan, PhoneChoice.siteAtRisk(answerOf(profile), store.enabled, store.events), now, away)
         }
-        // The pool's season (Home Assistant's choice for this phone), read through each Home Assistant's door.
+        // The pool's season and the safety notices (Home Assistant's choice for this phone), read from the heat page
+        // through each Home Assistant's door, once for both.
         for (door in doors) {
             val answer = answers[door.key]
+            val told = answer != null && !answer.deliveredByCompanion
             val chosen = answer != null && answer.loads.pool && answer.wants(PhoneNotificationsCall.POOL_SEASON)
-            val heat = if (chosen) (HomeAssistantClient.heat(door.settings) as? SiteRead.Read)?.value else null
+            // A Home Assistant before the safety notices lists no such event: nothing is read for it.
+            val safety = told && answer != null &&
+                (answer.wants(PhoneNotificationsCall.SAFETY) || answer.wants(PhoneNotificationsCall.CHARGER_UNREAD))
+            val heat = if (chosen || safety) (HomeAssistantClient.heat(door.settings) as? SiteRead.Read)?.value else null
             // An unread heat page keeps what is shown until the next check.
-            if (chosen && heat == null) continue
-            PoolSeasonNotifications.follow(app, store, door, heat?.pool, chosen, heat?.zone ?: ZoneId.systemDefault(), now)
+            if ((chosen || safety) && heat == null) continue
+            val zone = heat?.zone ?: ZoneId.systemDefault()
+            PoolSeasonNotifications.follow(app, store, door, heat?.pool, chosen, zone, now)
+            val cases = if (safety && heat != null && answer != null) SafetyCase.told(SafetyCase.of(heat.notes), answer) else emptyList()
+            SafetyNotifications.follow(app, store, door, cases, safety, zone, now)
         }
         if (identifyingChanged) PushNotifications.sync(app)
     }

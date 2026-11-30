@@ -125,6 +125,8 @@ internal class HousePage(
     /** The headline: the own share's and the price's pills, then one sentence of what is happening now. */
     private val pills = line().apply { setLineSpacing(dp(6).toFloat(), 1f) }
     private val why = line().apply { textSize = 14f; setTextColor(muted) }
+    /** A protection that cannot be verified, in Home Assistant's words: the plan box's warning colour, as the card's line. */
+    private val safety = line().apply { textSize = 14f; setTextColor(HousePlanBox.WARNING); visibility = View.GONE }
     private val schematic = HouseSchematicView(context, colours)
     /** The ring's legend under the drawing: each part of the house with its figure. */
     private val legend = note().apply { gravity = Gravity.CENTER_HORIZONTAL; setLineSpacing(dp(2).toFloat(), 1f) }
@@ -185,6 +187,7 @@ internal class HousePage(
     )
 
     init {
+        body.addView(safety, wide().apply { bottomMargin = dp(6) })
         body.addView(state, wide())
         body.addView(pills, wide())
         body.addView(why, wide().apply { topMargin = dp(4) })
@@ -286,6 +289,9 @@ internal class HousePage(
             }
         )
         infoButton.visibility = if (house != null) View.VISIBLE else View.GONE
+        val warnings = house?.safety.orEmpty()
+        safety.text = warnings.joinToString("\n\n")
+        safety.visibility = if (warnings.isEmpty()) View.GONE else View.VISIBLE
         planBox.render()
         details.refresh()
         // "Test" opens its own explanation, as on the card.

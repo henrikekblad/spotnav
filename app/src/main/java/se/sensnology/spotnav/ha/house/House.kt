@@ -30,7 +30,12 @@ internal data class House(
     val heat: Heat?,
     val saving: SavingDay?,
     /** Where the figures come from, for the details sheet; `null` where the answer does not say. */
-    val sources: HouseSources? = null
+    val sources: HouseSources? = null,
+    /**
+     * What a protection of the home cannot verify now (SpotNav 3.0's safety notices, `safety`), in Home Assistant's
+     * words: the house page's warning lines. None from a Home Assistant before them.
+     */
+    val safety: List<String> = emptyList()
 ) {
     /** The price area's money: amounts come in the minor unit. */
     data class Money(val currency: String?, val majorUnit: String?, val minorUnit: String?)
@@ -167,10 +172,19 @@ internal object HouseRead {
 
     private val ACTIONS = setOf("grid_charge", "export_discharge", "hold")
 
+    /** Tolerant: a case without its words, or a list of another shape, shows no line. */
+    internal fun safetyLines(raw: Any?): List<String> {
+        val list = raw as? org.json.JSONArray ?: return emptyList()
+        return (0 until list.length()).mapNotNull { index ->
+            (list.opt(index) as? JSONObject)?.optString("message", "")?.takeIf { it.isNotBlank() }
+        }
+    }
+
     private fun document(json: JSONObject): House = with(StrictJson) {
         val hours = list(json.opt("hours"), "hours").map(::hour)
         if (hours.isEmpty()) bad("hours")
         House(
+            safety = additive(json, "safety", emptyList()) { raw -> safetyLines(raw) },
             siteId = text(json.opt("site_id"), "site_id"),
             zone = runCatching { ZoneId.of(text(json.opt("time_zone"), "time_zone")) }.getOrElse { bad("time_zone") },
             generatedAt = instant(json.opt("generated_at"), "generated_at"),

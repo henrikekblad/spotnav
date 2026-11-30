@@ -57,6 +57,12 @@ internal object PhoneNotificationsCall {
     /** The pool's season hint, a phone event beside the charger's eight. */
     const val POOL_SEASON = "pool_season"
 
+    /** A protection that cannot be verified, a phone event (SpotNav 3.0's safety notices; a Home Assistant before them lists none). */
+    const val SAFETY = "safety"
+
+    /** A charger's own current cannot be read and load balancing lowered or paused it: one of the charger's events. */
+    const val CHARGER_UNREAD = "charger_unread"
+
     /** What the app says it shows for a spa's or a sauna's "not ready in time" (a `shows` word, not an event). */
     const val HEAT_AT_RISK = "heat_at_risk"
 

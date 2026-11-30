@@ -453,6 +453,11 @@
   <string name="notify_group_spa">Spa</string>
   <string name="notify_group_sauna">Sauna</string>
   <string name="notify_event_pool_season">Pool season</string>
+  <string name="notify_group_safety">Safety</string>
+  <string name="notify_event_safety">Safety notices</string>
+  <string name="notify_event_charger_unread">The charger\'s own current cannot be read</string>
+  <string name="notify_safety_help">When a protection SpotNav runs cannot be verified: what to check or do. Sent by Home Assistant, so if Home Assistant itself stops, no notice can be sent.</string>
+  <string name="notify_safety_title">SpotNav · Safety</string>
   <string name="notify_at_risk_help">Also a spa bath or a sauna session that will not be ready by its time.</string>
   <string name="notify_pool_season_title">SpotNav · Pool</string>
   <string name="notify_pool_season_message">The water has been around 10 °C for three days: time to close the pool season?</string>

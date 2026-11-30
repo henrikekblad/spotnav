@@ -179,6 +179,8 @@ internal class PairedNotificationsCard(scope: ViewScope, parent: LinearLayout, b
 
     private fun phoneEventName(event: String): String? = when (event) {
         PhoneNotificationsCall.POOL_SEASON -> t(R.string.notify_event_pool_season)
+        PhoneNotificationsCall.SAFETY -> t(R.string.notify_event_safety)
+        PhoneNotificationsCall.CHARGER_UNREAD -> t(R.string.notify_event_charger_unread)
         else -> NotificationEvent.of(event)?.let { eventName(it) }
     }
 
@@ -188,6 +190,7 @@ internal class PairedNotificationsCard(scope: ViewScope, parent: LinearLayout, b
             PhoneNotificationsEdit.Group.POOL -> R.string.notify_group_pool
             PhoneNotificationsEdit.Group.SPA -> R.string.notify_group_spa
             PhoneNotificationsEdit.Group.SAUNA -> R.string.notify_group_sauna
+            PhoneNotificationsEdit.Group.SAFETY -> R.string.notify_group_safety
         }
     )
 
@@ -202,12 +205,13 @@ internal class PairedNotificationsCard(scope: ViewScope, parent: LinearLayout, b
         } else null
         val help = muted("", top = 2).also { body.addView(it) }
         val eventBoxes = mutableListOf<Pair<String, CheckBox>>()
-        for (group in PhoneNotificationsEdit.groups(value.loads)) {
+        for (group in PhoneNotificationsEdit.groups(value.loads, value.allEvents)) {
             body.addView(heading(groupName(group.group), top = 10))
             for (event in group.events) {
                 val name = phoneEventName(event) ?: continue
                 eventBoxes += event to checkbox(name, event in value.events).also { body.addView(it) }
                 if (PhoneNotificationsEdit.atRiskHelp(value.loads, event)) body.addView(muted(t(R.string.notify_at_risk_help), bottom = 4))
+                if (event == PhoneNotificationsCall.SAFETY) body.addView(muted(t(R.string.notify_safety_help), bottom = 4))
             }
         }
         val chargerBoxes = if (PhoneNotificationsEdit.asksChargers(value)) {

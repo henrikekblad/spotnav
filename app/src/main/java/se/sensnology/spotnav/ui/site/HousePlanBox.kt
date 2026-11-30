@@ -471,7 +471,7 @@ internal class HousePlanBox(
 
     private fun wide() = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
 
-    private companion object {
+    internal companion object {
         const val LANE_NAME_DP = 84
         /** The folding sections' names in [SitePreferences.flag], as the card's `spotnav-house-card.plan.<section>.<site>`. */
         const val LANES = "house.plan.lanes"
