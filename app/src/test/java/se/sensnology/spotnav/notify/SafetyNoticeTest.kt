@@ -119,6 +119,15 @@ class SafetyNoticeTest {
     }
 
     @Test
+    fun aChangedCodeIsPostedAsAFirstTellingAlsoAtNight() {
+        val contact = SafetyCase("battery_contact", "battery", "SpotNav · Safety", "Lost contact.", urgent = true, toldAt = "2026-11-30T21:00:00+00:00")
+        val stop = SafetyCase("battery_stop", "battery", "SpotNav · Safety", "Cannot stop.", urgent = true, toldAt = "2026-11-30T21:00:00+00:00")
+        val posted = mapOf("battery" to SafetyNotice.mark(contact, night))
+        assertEquals(listOf(stop), SafetyNotice.step(listOf(stop), chosen = true, posted = posted, now = night, zone = zone).post)
+        assertTrue(SafetyNotice.step(listOf(contact), chosen = true, posted = posted, now = night, zone = zone).post.isEmpty())
+    }
+
+    @Test
     fun theAppSaysItShowsTheSafetyNoticesAndTheChargersUnreadCurrent() {
         assertTrue("safety" in PhoneNotificationsSync.SHOWS && "charger_unread" in PhoneNotificationsSync.SHOWS)
     }

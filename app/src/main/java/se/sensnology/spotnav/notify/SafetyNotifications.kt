@@ -61,6 +61,8 @@ internal data class SafetyCase(
  * reminder, or its words changed), taken off when it is gone from the notes or the phone no longer wants the event.
  * A Home Assistant that does not say when it told (`told_at` missing) is reminded of by this phone's own day. A
  * case that is not urgent is not posted between 22:00 and 07:00, and no reminder is (told at the first check after).
+ * A case whose code changed (the battery's "contact lost" to "cannot stop", one key) is posted as a first telling, as
+ * Home Assistant tells a Companion phone: an urgent one at once, also at night.
  * Pure: [posted] is what each case was last posted for, by its key ([mark]).
  */
 internal object SafetyNotice {
@@ -79,7 +81,8 @@ internal object SafetyNotice {
         val post = standing.filter { item ->
             val kept = posted[item.key]
             val own = kept?.toLongOrNull()
-            val first = kept == null
+            // Kept with Home Assistant's `told_at`, the mark names the case it was posted for: another code is new words.
+            val first = kept == null || (kept.contains('@') && kept.substringBefore('@') != item.case)
             val again = when {
                 first -> false
                 // Posted before Home Assistant said when it told (the wake-up came first): that telling is this one.
