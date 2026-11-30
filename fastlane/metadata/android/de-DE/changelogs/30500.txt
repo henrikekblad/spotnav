@@ -1,0 +1,7 @@
+Neu in 3.5:
+- Sicherheitsmeldungen auf dem Telefon, wenn ein Schutz nicht bestätigt werden kann
+- Warnungen auf der Hausseite
+- Eine viel kürzere Einstellungsseite
+- Der Anteil der Sonne unter Ertrag
+- Klarere Meldungen auf der Heizungsseite und der Wirkungsgrad des Akkus
+- Sicherheitsmeldungen brauchen SpotNav für Home Assistant 3.0.0rc1

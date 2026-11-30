@@ -1,0 +1,7 @@
+Nytt i 3.5:
+- Sikkerhetsvarsler på telefonen når en beskyttelse ikke kan bekreftes
+- Advarsler på husets side
+- En mye kortere innstillingsside
+- Solens del under Inntekt
+- Tydeligere meldinger på varmesiden og batteriets virkningsgrad
+- Sikkerhetsvarslene krever SpotNav for Home Assistant 3.0.0rc1

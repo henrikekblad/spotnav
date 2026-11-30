@@ -1,0 +1,7 @@
+New in 3.5:
+- Safety notices on this phone when a protection cannot be verified
+- Warnings on the house page
+- A much shorter Settings page
+- The sun's part under Earnings
+- Clearer heat page messages and the battery's round-trip efficiency
+- Safety notices need SpotNav for Home Assistant 3.0.0rc1

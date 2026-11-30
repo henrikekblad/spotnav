@@ -1,0 +1,7 @@
+Uutta versiossa 3.5:
+- Turvallisuusilmoitukset puhelimeen, kun suojausta ei voida varmistaa
+- Varoitukset talon sivulla
+- Paljon lyhyempi asetussivu
+- Auringon osuus kohdassa Tuotto
+- Selkeämmät viestit lämmityssivulla ja akun hyötysuhde
+- Turvallisuusilmoitukset vaativat SpotNav for Home Assistant 3.0.0rc1:n

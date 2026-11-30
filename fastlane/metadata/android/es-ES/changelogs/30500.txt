@@ -1,0 +1,7 @@
+Novedades de la 3.5:
+- Avisos de seguridad en el teléfono cuando una protección no se puede verificar
+- Advertencias en la página de la casa
+- Una página de ajustes mucho más corta
+- La parte del sol en Ingresos
+- Mensajes más claros en la página de calefacción y el rendimiento de la batería
+- Los avisos de seguridad necesitan SpotNav para Home Assistant 3.0.0rc1

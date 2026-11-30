@@ -1,0 +1,7 @@
+Nieuw in 3.5:
+- Veiligheidsmeldingen op de telefoon als een beveiliging niet bevestigd kan worden
+- Waarschuwingen op de huispagina
+- Een veel kortere instellingenpagina
+- Het aandeel van de zon onder Opbrengst
+- Duidelijkere meldingen op de verwarmingspagina en het rendement van de batterij
+- Veiligheidsmeldingen vereisen SpotNav voor Home Assistant 3.0.0rc1

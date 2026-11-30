@@ -1,0 +1,7 @@
+Nytt i 3.5:
+- Säkerhetsnotiser i telefonen när ett skydd inte går att verifiera
+- Varningar på hussidan
+- En mycket kortare inställningssida
+- Solens del under Intäkt
+- Tydligare meddelanden på värmesidan och batteriets verkningsgrad
+- Säkerhetsnotiserna kräver SpotNav för Home Assistant 3.0.0rc1
