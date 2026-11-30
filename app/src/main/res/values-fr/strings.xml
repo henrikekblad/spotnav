@@ -335,13 +335,10 @@
   <string name="site_error_not_permitted">Home Assistant n\'autorise pas cette modification depuis l\'application. Rien n\'a changé.</string>
   <string name="site_error_unavailable">Le site n\'est pas disponible pour le moment. Rien n\'a changé.</string>
   <!-- The paired charger's settings overview: vehicle, charger, site and solar cards. -->
-  <string name="vehicle_charge_level_label">Niveau de charge</string>
-  <string name="vehicle_charge_level_none">Aucun relevé</string>
   <string name="settings_vehicle_none">Aucun véhicule n\'est encore configuré.</string>
   <string name="section_charger">Borne</string>
   <string name="charger_current_label">Courant de charge</string>
   <string name="charger_current_kept">Non piloté</string>
-  <string name="charger_current_set">Piloté, %1$d–%2$d A</string>
   <string name="charger_start_stop_label">Démarrage et arrêt</string>
   <string name="charger_current_ocpp">OCPP</string>
   <string name="charger_current_number_unnamed">Piloté</string>
@@ -355,7 +352,6 @@
   <string name="site_battery_label">Batterie</string>
   <string name="site_default_name">Site</string>
   <string name="site_none">Cette borne n\'a pas de site.</string>
-  <string name="section_solar">Solaire</string>
   <string name="priority_label">Priorité</string>
   <string name="priority_help">Quelle borne reçoit en premier la puissance et le surplus solaire du site</string>
   <string name="priority_first">Première</string>
@@ -1363,9 +1359,7 @@
   <string name="card_heat_settings_away_value" formatted="false">−{delta}</string>
   <string name="card_heat_settings_away_help" formatted="false">De combien de degrés la maison est maintenue plus fraîche pendant votre absence. Jamais en dessous de 16 °C. Le plan la réchauffe quand même avant votre retour.</string>
   <string name="card_heat_settings_away_delta" formatted="false">Degrés en moins</string>
-  <string name="site_settings_in_home_assistant">L\'activation du pilotage et le choix des capteurs, du compteur et du mode de pilotage se modifient dans Home Assistant.</string>
   <string name="site_settings_heat_failed">Les réglages du chauffage n\'ont pas pu être lus.</string>
-  <string name="site_settings_loads_in_home_assistant">Ces réglages sont modifiés par un administrateur dans Home Assistant : les réglages de la carte chaleur.</string>
   <string name="site_admin_in_home_assistant">Un administrateur le modifie dans Home Assistant.</string>
   <string name="settings_changed_in_home_assistant">Se modifie dans Home Assistant.</string>
   <string name="settings_show_more">Afficher plus</string>

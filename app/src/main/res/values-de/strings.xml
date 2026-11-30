@@ -330,13 +330,10 @@
   <string name="site_error_not_permitted">Home Assistant erlaubt diese Änderung aus der App nicht. Nichts wurde geändert.</string>
   <string name="site_error_unavailable">Der Standort ist gerade nicht verfügbar. Nichts wurde geändert.</string>
   <!-- The paired charger's settings overview: vehicle, charger, site and solar cards. -->
-  <string name="vehicle_charge_level_label">Ladestand</string>
-  <string name="vehicle_charge_level_none">Kein Messwert</string>
   <string name="settings_vehicle_none">Es ist noch kein Fahrzeug eingerichtet.</string>
   <string name="section_charger">Ladestation</string>
   <string name="charger_current_label">Ladestrom</string>
   <string name="charger_current_kept">Nicht gesteuert</string>
-  <string name="charger_current_set">Gesteuert, %1$d–%2$d A</string>
   <string name="charger_start_stop_label">Start und Stopp</string>
   <string name="charger_current_ocpp">OCPP</string>
   <string name="charger_current_number_unnamed">Gesteuert</string>
@@ -350,7 +347,6 @@
   <string name="site_battery_label">Batterie</string>
   <string name="site_default_name">Standort</string>
   <string name="site_none">Diese Ladestation hat keinen Standort.</string>
-  <string name="section_solar">Solar</string>
   <string name="priority_label">Priorität</string>
   <string name="priority_help">Welche Ladestation am Standort zuerst Leistung und Solarüberschuss bekommt</string>
   <string name="priority_first">Zuerst</string>
@@ -1355,9 +1351,7 @@
   <string name="card_heat_settings_away_value" formatted="false">−{delta}</string>
   <string name="card_heat_settings_away_help" formatted="false">Wie viele Grad kühler das Haus gehalten wird, solange Sie weg sind. Nie unter 16 °C. Der Plan heizt vor der Rückkehr trotzdem wieder auf.</string>
   <string name="card_heat_settings_away_delta" formatted="false">Grad kühler</string>
-  <string name="site_settings_in_home_assistant">Das Ein- und Ausschalten der Steuerung sowie die Wahl von Sensoren, Zähler und Steuerweg ändern Sie in Home Assistant.</string>
   <string name="site_settings_heat_failed">Die Heizungseinstellungen konnten nicht gelesen werden.</string>
-  <string name="site_settings_loads_in_home_assistant">Diese Einstellungen ändert ein Administrator in Home Assistant: in den Einstellungen der Wärmekarte.</string>
   <string name="site_admin_in_home_assistant">Wird von einem Administrator in Home Assistant geändert.</string>
   <string name="settings_changed_in_home_assistant">Wird in Home Assistant geändert.</string>
   <string name="settings_show_more">Mehr anzeigen</string>

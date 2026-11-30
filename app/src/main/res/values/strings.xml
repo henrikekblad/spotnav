@@ -341,13 +341,10 @@
   <string name="site_error_not_permitted">Home Assistant does not allow this change from the app. Nothing changed.</string>
   <string name="site_error_unavailable">The site is not available right now. Nothing changed.</string>
   <!-- The paired charger's settings overview: vehicle, charger, site and solar cards. -->
-  <string name="vehicle_charge_level_label">Charge level</string>
-  <string name="vehicle_charge_level_none">No reading</string>
   <string name="settings_vehicle_none">No vehicle is set up yet.</string>
   <string name="section_charger">Charger</string>
   <string name="charger_current_label">Charging current</string>
   <string name="charger_current_kept">Not controlled</string>
-  <string name="charger_current_set">Controlled, %1$d–%2$d A</string>
   <string name="charger_start_stop_label">Start and stop</string>
   <string name="charger_current_ocpp">OCPP</string>
   <string name="charger_current_number_unnamed">Controlled</string>
@@ -362,7 +359,6 @@
   <string name="site_main_fuse_value" translatable="false">%1$s A</string>
   <string name="site_default_name">Site</string>
   <string name="site_none">This charger has no site.</string>
-  <string name="section_solar">Solar</string>
   <string name="priority_label">Priority</string>
   <string name="priority_help">Which charger gets power and solar surplus first on the site</string>
   <string name="priority_first">First</string>
@@ -1368,9 +1364,7 @@
   <string name="card_heat_settings_away_value" formatted="false">−{delta}</string>
   <string name="card_heat_settings_away_help" formatted="false">Optional: how many degrees colder the house is held while you are away. Never below 16 °C. The plan still warms it up before you return.</string>
   <string name="card_heat_settings_away_delta" formatted="false">Degrees colder</string>
-  <string name="site_settings_in_home_assistant">The control switches and the choice of sensors, meter and control path are changed in Home Assistant.</string>
   <string name="site_settings_heat_failed">The heat settings could not be read.</string>
-  <string name="site_settings_loads_in_home_assistant">These settings are changed by an administrator in Home Assistant: the heat card\'s settings.</string>
   <string name="site_admin_in_home_assistant">An administrator changes it in Home Assistant.</string>
   <string name="settings_changed_in_home_assistant">Changed in Home Assistant.</string>
   <string name="settings_show_more">Show more</string>

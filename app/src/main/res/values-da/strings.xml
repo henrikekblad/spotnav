@@ -330,13 +330,10 @@
   <string name="site_error_not_permitted">Home Assistant tillader ikke denne ændring fra appen. Intet blev ændret.</string>
   <string name="site_error_unavailable">Anlægget er ikke tilgængeligt lige nu. Intet blev ændret.</string>
   <!-- The paired charger's settings overview: vehicle, charger, site and solar cards. -->
-  <string name="vehicle_charge_level_label">Ladeniveau</string>
-  <string name="vehicle_charge_level_none">Ingen aflæsning</string>
   <string name="settings_vehicle_none">Der er endnu ikke sat noget køretøj op.</string>
   <string name="section_charger">Lader</string>
   <string name="charger_current_label">Ladestrøm</string>
   <string name="charger_current_kept">Styres ikke</string>
-  <string name="charger_current_set">Styres, %1$d–%2$d A</string>
   <string name="charger_start_stop_label">Start og stop</string>
   <string name="charger_current_ocpp">OCPP</string>
   <string name="charger_current_number_unnamed">Styres</string>
@@ -350,7 +347,6 @@
   <string name="site_battery_label">Batteri</string>
   <string name="site_default_name">Anlæg</string>
   <string name="site_none">Denne lader har intet anlæg.</string>
-  <string name="section_solar">Sol</string>
   <string name="priority_label">Prioritet</string>
   <string name="priority_help">Hvilken lader der får strøm og soloverskud først på anlægget</string>
   <string name="priority_first">Først</string>
@@ -1355,9 +1351,7 @@
   <string name="card_heat_settings_away_value" formatted="false">−{delta}</string>
   <string name="card_heat_settings_away_help" formatted="false">Hvor mange grader køligere huset holdes, mens I er væk. Aldrig under 16 °C. Planen varmer stadig huset op inden hjemkomsten.</string>
   <string name="card_heat_settings_away_delta" formatted="false">Grader køligere</string>
-  <string name="site_settings_in_home_assistant">Til og fra for styringen og valget af sensorer, måler og styringsvej ændres i Home Assistant.</string>
   <string name="site_settings_heat_failed">Varmeindstillingerne kunne ikke læses.</string>
-  <string name="site_settings_loads_in_home_assistant">Disse indstillinger ændres af en administrator i Home Assistant: varmekortets indstillinger.</string>
   <string name="site_admin_in_home_assistant">Ændres af en administrator i Home Assistant.</string>
   <string name="settings_changed_in_home_assistant">Ændres i Home Assistant.</string>
   <string name="settings_show_more">Vis mere</string>

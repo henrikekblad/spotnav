@@ -335,13 +335,10 @@
   <string name="site_error_not_permitted">Home Assistant no permite este cambio desde la app. No ha cambiado nada.</string>
   <string name="site_error_unavailable">La instalación no está disponible ahora mismo. No ha cambiado nada.</string>
   <!-- The paired charger's settings overview: vehicle, charger, site and solar cards. -->
-  <string name="vehicle_charge_level_label">Nivel de carga</string>
-  <string name="vehicle_charge_level_none">Sin lectura</string>
   <string name="settings_vehicle_none">Todavía no hay ningún vehículo configurado.</string>
   <string name="section_charger">Cargador</string>
   <string name="charger_current_label">Corriente de carga</string>
   <string name="charger_current_kept">No controlado</string>
-  <string name="charger_current_set">Controlada, %1$d–%2$d A</string>
   <string name="charger_start_stop_label">Inicio y parada</string>
   <string name="charger_current_ocpp">OCPP</string>
   <string name="charger_current_number_unnamed">Controlado</string>
@@ -355,7 +352,6 @@
   <string name="site_battery_label">Batería</string>
   <string name="site_default_name">Instalación</string>
   <string name="site_none">Este cargador no tiene instalación.</string>
-  <string name="section_solar">Solar</string>
   <string name="priority_label">Prioridad</string>
   <string name="priority_help">Qué cargador de la instalación recibe primero la potencia y el excedente solar</string>
   <string name="priority_first">Primero</string>
@@ -1363,9 +1359,7 @@
   <string name="card_heat_settings_away_value" formatted="false">−{delta}</string>
   <string name="card_heat_settings_away_help" formatted="false">Cuántos grados más fresca se mantiene la casa mientras estás fuera. Nunca por debajo de 16 °C. El plan la calienta antes de tu regreso.</string>
   <string name="card_heat_settings_away_delta" formatted="false">Grados menos</string>
-  <string name="site_settings_in_home_assistant">El encendido y apagado del control y la elección de sensores, contador y vía de control se cambian en Home Assistant.</string>
   <string name="site_settings_heat_failed">No se pudieron leer los ajustes de calefacción.</string>
-  <string name="site_settings_loads_in_home_assistant">Estas opciones las cambia un administrador en Home Assistant: los ajustes de la tarjeta de calor.</string>
   <string name="site_admin_in_home_assistant">Lo cambia un administrador en Home Assistant.</string>
   <string name="settings_changed_in_home_assistant">Se cambia en Home Assistant.</string>
   <string name="settings_show_more">Mostrar más</string>

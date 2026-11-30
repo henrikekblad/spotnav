@@ -330,13 +330,10 @@
   <string name="site_error_not_permitted">Home Assistant ei salli tätä muutosta sovelluksesta. Mikään ei muuttunut.</string>
   <string name="site_error_unavailable">Kohde ei ole juuri nyt käytettävissä. Mikään ei muuttunut.</string>
   <!-- The paired charger's settings overview: vehicle, charger, site and solar cards. -->
-  <string name="vehicle_charge_level_label">Varaustaso</string>
-  <string name="vehicle_charge_level_none">Ei lukemaa</string>
   <string name="settings_vehicle_none">Ajoneuvoa ei ole vielä asetettu.</string>
   <string name="section_charger">Laturi</string>
   <string name="charger_current_label">Latausvirta</string>
   <string name="charger_current_kept">Ei ohjata</string>
-  <string name="charger_current_set">Ohjataan, %1$d–%2$d A</string>
   <string name="charger_start_stop_label">Käynnistys ja pysäytys</string>
   <string name="charger_current_ocpp">OCPP</string>
   <string name="charger_current_number_unnamed">Ohjataan</string>
@@ -350,7 +347,6 @@
   <string name="site_battery_label">Akku</string>
   <string name="site_default_name">Kohde</string>
   <string name="site_none">Tällä laturilla ei ole kohdetta.</string>
-  <string name="section_solar">Aurinko</string>
   <string name="priority_label">Prioriteetti</string>
   <string name="priority_help">Mikä laturi saa virtaa ja aurinkoylijäämää ensin kohteessa</string>
   <string name="priority_first">Ensin</string>
@@ -1355,9 +1351,7 @@
   <string name="card_heat_settings_away_value" formatted="false">−{delta}</string>
   <string name="card_heat_settings_away_help" formatted="false">Kuinka monta astetta viileämpänä talo pidetään, kun olet poissa. Ei koskaan alle 16 °C. Suunnitelma lämmittää talon silti ennen paluutasi.</string>
   <string name="card_heat_settings_away_delta" formatted="false">Astetta viileämpää</string>
-  <string name="site_settings_in_home_assistant">Ohjauksen päälle- ja poiskytkentä sekä anturien, mittarin ja ohjaustavan valinta muutetaan Home Assistantissa.</string>
   <string name="site_settings_heat_failed">Lämmön asetuksia ei voitu lukea.</string>
-  <string name="site_settings_loads_in_home_assistant">Näitä asetuksia muuttaa ylläpitäjä Home Assistantissa: lämpökortin asetuksista.</string>
   <string name="site_admin_in_home_assistant">Ylläpitäjä muuttaa tämän Home Assistantissa.</string>
   <string name="settings_changed_in_home_assistant">Muutetaan Home Assistantissa.</string>
   <string name="settings_show_more">Näytä lisää</string>
