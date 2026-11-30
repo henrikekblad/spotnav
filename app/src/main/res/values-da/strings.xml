@@ -2168,4 +2168,6 @@
   <string name="card_house_flow_heading" formatted="false">Energi i dag indtil nu</string>
   <string name="card_house_flow_heading_day" formatted="false">Energi {day}</string>
   <string name="card_house_flow_through" formatted="false">Frem til {time}.</string>
+  <string name="card_house_sources_round_trip_learned" formatted="false">Virkningsgrad (frem og tilbage): {pct}, lært</string>
+  <string name="card_house_sources_round_trip_assumed" formatted="false">Virkningsgrad (frem og tilbage): antaget {pct}</string>
 </resources>

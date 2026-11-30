@@ -780,6 +780,8 @@ internal object CardStrings {
         "house.sources.heatFromSetting" to R.string.card_house_sources_heat_from_setting,
         "house.sources.heatSplit" to R.string.card_house_sources_heat_split,
         "house.sources.battery" to R.string.card_house_sources_battery,
+        "house.sources.roundTripLearned" to R.string.card_house_sources_round_trip_learned,
+        "house.sources.roundTripAssumed" to R.string.card_house_sources_round_trip_assumed,
         "house.sources.stored" to R.string.card_house_sources_stored,
         "house.sources.storedEstimated" to R.string.card_house_sources_stored_estimated,
         "house.note.selfManaged" to R.string.card_house_note_self_managed,

@@ -632,6 +632,9 @@ internal object HouseDetails {
         if (battery != null) {
             val size = battery.usableKwh?.let { " · ${text.fixed(it, 1)} kWh" }.orEmpty()
             facts += words.say("house.sources.battery", "name" to "${battery.label ?: battery.brand.orEmpty()}$size")
+            battery.roundTrip?.let {
+                facts += words.say(if (it.learned) "house.sources.roundTripLearned" else "house.sources.roundTripAssumed", "pct" to text.percent(it.pct))
+            }
             val today = house.today
             if (today?.storedKwh != null && today.averageCost != null) {
                 facts += words.say(
@@ -641,7 +644,8 @@ internal object HouseDetails {
                 )
             }
             notes += words.say(if (battery.control == "on") "house.note.controlling" else if (battery.management == "self_managed") "house.note.selfManaged" else "house.note.shadow")
-            val assumed = sources.batteryEstimates.filter { it in ESTIMATES }.map { words.say("house.estimate.$it") }
+            // The round trip has its own line above, learnt or assumed.
+            val assumed = sources.batteryEstimates.filter { it in ESTIMATES && (battery.roundTrip == null || it != "round_trip_assumed") }.map { words.say("house.estimate.$it") }
             if (assumed.isNotEmpty()) notes += words.say("house.note.assumed", "list" to assumed.joinToString(", "))
         }
         // The one thing to do about it, said once.

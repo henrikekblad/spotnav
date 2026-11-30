@@ -2181,4 +2181,6 @@
   <string name="card_house_flow_heading" formatted="false">Energy today so far</string>
   <string name="card_house_flow_heading_day" formatted="false">Energy {day}</string>
   <string name="card_house_flow_through" formatted="false">Until {time}.</string>
+  <string name="card_house_sources_round_trip_learned" formatted="false">Round-trip efficiency: {pct}, learnt</string>
+  <string name="card_house_sources_round_trip_assumed" formatted="false">Round-trip efficiency: assumed {pct}</string>
 </resources>

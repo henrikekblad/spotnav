@@ -88,10 +88,14 @@ internal data class House(
         val mode: String,
         val madeAt: Instant?,
         val horizonEnd: Instant?,
-        val now: Now?
+        val now: Now?,
+        /** The battery's round-trip efficiency (%) and whether it was learnt; `null` from a Home Assistant before it. */
+        val roundTrip: RoundTrip? = null
     ) {
         /** The action SpotNav's control runs (`null`: none) and the measured power (kW, + charging). */
         data class Now(val action: String?, val powerKw: Double?)
+
+        data class RoundTrip(val pct: Double, val learned: Boolean)
     }
 
     /** The day's money in the minor unit. */
@@ -274,6 +278,11 @@ internal object HouseRead {
                     action = textOrNull(it.opt("action"), "battery.now.action"),
                     powerKw = numberOrNull(it.opt("power_kw"), "battery.now.power_kw")
                 )
+            },
+            roundTrip = additive(json, "round_trip", null) { value ->
+                objOrNull(value, "battery.round_trip")?.let {
+                    House.Battery.RoundTrip(pct = number(it.opt("pct"), "round_trip.pct"), learned = flag(it.opt("learned"), "round_trip.learned"))
+                }
             }
         )
     }

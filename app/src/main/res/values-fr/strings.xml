@@ -2176,4 +2176,6 @@
   <string name="card_house_flow_heading" formatted="false">Énergie aujourd\'hui jusqu\'ici</string>
   <string name="card_house_flow_heading_day" formatted="false">Énergie {day}</string>
   <string name="card_house_flow_through" formatted="false">Jusqu’à {time}.</string>
+  <string name="card_house_sources_round_trip_learned" formatted="false">Rendement aller-retour : {pct}, appris</string>
+  <string name="card_house_sources_round_trip_assumed" formatted="false">Rendement aller-retour : {pct} supposé</string>
 </resources>

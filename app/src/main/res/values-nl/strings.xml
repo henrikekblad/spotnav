@@ -2168,4 +2168,6 @@
   <string name="card_house_flow_heading" formatted="false">Energie vandaag tot nu</string>
   <string name="card_house_flow_heading_day" formatted="false">Energie {day}</string>
   <string name="card_house_flow_through" formatted="false">Tot {time}.</string>
+  <string name="card_house_sources_round_trip_learned" formatted="false">Rendement (laden en ontladen): {pct}, geleerd</string>
+  <string name="card_house_sources_round_trip_assumed" formatted="false">Rendement (laden en ontladen): aangenomen {pct}</string>
 </resources>

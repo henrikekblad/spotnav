@@ -2168,4 +2168,6 @@
   <string name="card_house_flow_heading" formatted="false">Energie heute bisher</string>
   <string name="card_house_flow_heading_day" formatted="false">Energie {day}</string>
   <string name="card_house_flow_through" formatted="false">Bis {time}.</string>
+  <string name="card_house_sources_round_trip_learned" formatted="false">Wirkungsgrad (Laden und Entladen): {pct}, gelernt</string>
+  <string name="card_house_sources_round_trip_assumed" formatted="false">Wirkungsgrad (Laden und Entladen): angenommen {pct}</string>
 </resources>

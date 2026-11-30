@@ -427,6 +427,46 @@ class HouseDetailsTest {
         assertTrue(sections(history("villa_month.json")).section("how")!!.blocks.none { it is DetailBlock.Sources })
     }
 
+    @Test fun theSourcesSayTheBatterysRoundTripLearntOrAssumedAndNotTwice() {
+        fun facts(h: House) = HouseDetails.sections(text(), Locale.forLanguageTag("sv"), history("villa_month.json"), h)
+            .section("how")!!.blocks.filterIsInstance<DetailBlock.Sources>().single()
+        val learnt = house()
+        assertEquals(House.Battery.RoundTrip(84.0, learned = true), learnt.battery!!.roundTrip)
+        val sources = facts(learnt)
+        // Right under the battery's line.
+        val at = sources.facts.indexOfFirst { it.startsWith("Batteri: Sigenergy SigenStor") }
+        assertEquals("Verkningsgrad (tur och retur): 84 %, inlärd", sources.facts[at + 1])
+        val assumed = learnt.copy(
+            battery = learnt.battery!!.copy(roundTrip = House.Battery.RoundTrip(90.0, learned = false)),
+            sources = learnt.sources!!.copy(batteryEstimates = listOf("round_trip_assumed"))
+        )
+        val said = facts(assumed)
+        assertTrue(said.facts.contains("Verkningsgrad (tur och retur): antagen 90 %"))
+        // The assumed round trip has its own line, so the note does not list it as well.
+        assertTrue(said.notes.none { it.startsWith("Antaget tills vidare") })
+        // A Home Assistant before it: no line, and the estimate stays in the note.
+        val raw = HaFixtures.json("house/villa_battery_sun.json")
+        raw.getJSONObject("battery").remove("round_trip")
+        raw.getJSONObject("battery").put("estimates", org.json.JSONArray(listOf("round_trip_assumed")))
+        val old = (HouseRead.decode(raw) as SiteRead.Read).value
+        assertNull(old.battery!!.roundTrip)
+        val oldSaid = facts(old)
+        assertTrue(oldSaid.facts.none { it.startsWith("Verkningsgrad") })
+        assertTrue(oldSaid.notes.any { it.startsWith("Antaget tills vidare") })
+        // A garbled one is refused like any other mistyped field.
+        val bad = HaFixtures.json("house/villa_battery_sun.json")
+        bad.getJSONObject("battery").put("round_trip", JSONObject().put("pct", "high").put("learned", true))
+        assertFalse(HouseRead.decode(bad) is SiteRead.Read)
+        for (language in CardStringsXml.LANGUAGES) {
+            val t = text(language)
+            listOf(learnt, assumed).forEach { h ->
+                val line = HouseDetails.sections(t, Locale.forLanguageTag(language), history("villa_month.json"), h)
+                    .section("how")!!.blocks.filterIsInstance<DetailBlock.Sources>().single().facts
+                assertTrue(language, line.any { it.contains("84") || it.contains("90") })
+            }
+        }
+    }
+
     @Test fun whatIsMissingIsSaidNoMetersNoPricesNoReview() {
         val alone = history("house_alone_year.json")
         val sections = sections(alone, "en")
