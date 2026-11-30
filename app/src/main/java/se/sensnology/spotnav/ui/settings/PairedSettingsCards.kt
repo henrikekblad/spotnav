@@ -17,7 +17,6 @@ import android.widget.TextView
 import se.sensnology.spotnav.R
 import se.sensnology.spotnav.app.AppLanguageSettings
 import se.sensnology.spotnav.ha.client.CameraCommands
-import se.sensnology.spotnav.ha.client.ChargerPriorityUpdate
 import se.sensnology.spotnav.ha.client.GuestUpdate
 import se.sensnology.spotnav.ha.client.PhaseSwitchingUpdate
 import se.sensnology.spotnav.ha.client.SiteFacts
@@ -26,13 +25,10 @@ import se.sensnology.spotnav.ha.client.SuggestImportTarget
 import se.sensnology.spotnav.ha.client.VehicleField
 import se.sensnology.spotnav.ha.client.VehicleFieldIssue
 import se.sensnology.spotnav.ha.client.VehicleUpdate
-import se.sensnology.spotnav.ha.dashboard.ChargerPriority
-import se.sensnology.spotnav.ha.site.SitePriority
 import se.sensnology.spotnav.ha.dashboard.PhaseSwitching
 import se.sensnology.spotnav.ha.dashboard.Dashboard
 import se.sensnology.spotnav.ha.dashboard.DashboardGuest
 import se.sensnology.spotnav.ha.dashboard.DashboardSite
-import se.sensnology.spotnav.ha.dashboard.DashboardSummary
 import se.sensnology.spotnav.ha.dashboard.DashboardVehicle
 import se.sensnology.spotnav.ha.dashboard.IdentificationSource
 import se.sensnology.spotnav.ha.dashboard.ReferencePicture
@@ -69,7 +65,9 @@ import java.util.Locale
 
 /**
  * The cards of a paired charger's settings, in the order the Home Assistant card has them after the
- * price card: one card per vehicle, the charger, the site and solar.
+ * price card: one card per vehicle, the charger, and the site with its solar forecast. What Home Assistant's setup
+ * holds is one line per card that opens it (a setup row stays only while something is missing), and the rows few
+ * change wait under "Visa mer".
  *
  * Every value is a row; one the webhook lets the app change (a car's figures, the charger's priority
  * and identification, the site's solar settings) opens its own editor and writes that one value.
@@ -94,18 +92,11 @@ internal class PairedSettingsCards(
     private var adoptedSite: DashboardSite? = null
     private val vehicleNotices = mutableMapOf<String, String>()
     private var solarNotice: String? = null
-    private var adoptedPriority: ChargerPriority? = null
-    private var priorityNotice: String? = null
-    /** The site's priority list as `get_site_settings_view` states it; `null` while none is stated (a 2.x Home Assistant). */
-    private var priorityList: SitePriority? = null
 
     private var writeVehicle: (String, List<VehicleUpdate.FieldChange>, (VehicleUpdate.Outcome) -> Unit) -> Unit =
         { _, _, done -> done(VehicleUpdate.Outcome.Failed(null)) }
     private var writeSite: (SiteUpdate.Request, (SiteUpdate.Outcome) -> Unit) -> Unit =
         { _, done -> done(SiteUpdate.Outcome.Failed(null)) }
-
-    private var writePriority: (String, String, (ChargerPriorityUpdate.Outcome) -> Unit) -> Unit =
-        { _, _, done -> done(ChargerPriorityUpdate.Outcome.Failed(null)) }
 
     // Phase switching for solar: written through its own webhook action; what a write answered is shown until the
     // next dashboard.
@@ -196,14 +187,11 @@ internal class PairedSettingsCards(
     fun attachWrites(
         vehicle: (String, List<VehicleUpdate.FieldChange>, (VehicleUpdate.Outcome) -> Unit) -> Unit,
         site: (SiteUpdate.Request, (SiteUpdate.Outcome) -> Unit) -> Unit,
-        priority: (String, String, (ChargerPriorityUpdate.Outcome) -> Unit) -> Unit =
-            { _, _, done -> done(ChargerPriorityUpdate.Outcome.Failed(null)) },
         phaseSwitching: (Boolean, Boolean, (PhaseSwitchingUpdate.Outcome) -> Unit) -> Unit =
             { _, _, done -> done(PhaseSwitchingUpdate.Outcome.Failed(null)) }
     ) {
         writeVehicle = vehicle
         writeSite = site
-        writePriority = priority
         writePhaseSwitching = phaseSwitching
     }
 
@@ -218,13 +206,6 @@ internal class PairedSettingsCards(
     /** Where the charge periods are written (`done` gets the refusal in words, or `null`). */
     fun attachChargePeriods(write: (Int?, (String?) -> Unit) -> Unit) {
         writeChargePeriods = write
-    }
-
-    /** The site's priority list was read: where there is one, the old priority controls give way to it. */
-    fun setPriorityList(list: SitePriority?) {
-        if (list == priorityList) return
-        priorityList = list
-        repaint()
     }
 
     fun setChargePeriodsWritable(writable: Boolean) {
@@ -244,7 +225,6 @@ internal class PairedSettingsCards(
         if (fresh != null && fresh !== dashboard) {
             adoptedVehicles.clear()
             adoptedSite = null
-            adoptedPriority = null
             adoptedPhaseSwitching = null
             adoptedGuest = null
             adoptedIdentification = null
@@ -279,9 +259,7 @@ internal class PairedSettingsCards(
         }
         addVehicleCards(dash)
         addChargerCard(dash)
-        val site = adoptedSite ?: dash.site
-        addSiteCard(site)
-        if (site != null && SiteSettingsShown.solarCard(site)) addSolarCard(site)
+        addSiteCard(adoptedSite ?: dash.site)
     }
 
     // --- Vehicles -------------------------------------------------------------------------------
@@ -351,7 +329,6 @@ internal class PairedSettingsCards(
 
     /** One car's rows: its level, its own figures, its target, its sources and its reference pictures. */
     private fun addVehicleRows(body: LinearLayout, dash: Dashboard, vehicle: PairedOverview.VehicleCard) {
-        readRow(body, t(R.string.vehicle_charge_level_label), chargeLevelText(vehicle))
         // Each of the car's own figures opens its own editor and writes that one figure.
         if (vehicle.capacityReported && vehicle.capacityKwh != null) {
             // A battery size the car reports itself cannot be typed: read-only, saying so under it.
@@ -418,17 +395,21 @@ internal class PairedSettingsCards(
                 }
             }
         }
-        // Waking the car for a reading when a charge ends, only for a car whose integration has a wake.
+        // The plug and location sensors are Home Assistant's setup: in view only while one is missing or must be chosen.
+        vehicle.sources?.let { addSources(body, it) }
+        vehicleNotices[vehicle.id]?.let { body.addView(muted(it, top = 4)) }
+        // Under "Visa mer": waking the car for a reading when a charge ends (a car whose integration has a wake) and
+        // the reference pictures.
+        val more = foldBody()
         vehicle.wakeForReading?.let { wake ->
-            valueRow(body, t(R.string.vehicle_wake), t(if (wake) R.string.site_on else R.string.site_off)) {
+            valueRow(more, t(R.string.vehicle_wake), t(if (wake) R.string.site_on else R.string.site_off)) {
                 editOnOff(t(R.string.vehicle_wake), wake, help = t(R.string.vehicle_wake_help)) { on, done ->
                     writeOne(vehicle.id, VehicleField.WAKE, VehicleUpdate.wakeValue(on), done)
                 }
             }
         }
-        vehicle.sources?.let { addSources(body, it) }
-        addReference(body, dash, vehicle)
-        vehicleNotices[vehicle.id]?.let { body.addView(muted(it, top = 4)) }
+        addReference(more, dash, vehicle)
+        showMoreFold(body, "vehicle", more)
     }
 
     /** A vehicle field's range as the write checks it, with the editor's decimals. */
@@ -476,11 +457,11 @@ internal class PairedSettingsCards(
         }
     }
 
-    /** A car's identification sources: read-only. */
+    /** A car's identification sources, read only and only one that is missing or must be chosen. */
     private fun addSources(body: LinearLayout, sources: VehicleIdentificationSources) {
-        body.addView(divider())
-        sources.plug?.let { readRow(body, t(R.string.identify_source_plug), sourceText(it)) }
-        sources.location?.let { readRow(body, t(R.string.identify_source_location), sourceText(it)) }
+        listOf(R.string.identify_source_plug to sources.plug, R.string.identify_source_location to sources.location).forEach { (label, source) ->
+            if (source != null && SettingsTrim.sourceShown(VehicleIdentification.sourceText(source))) readRow(body, t(label), sourceText(source))
+        }
     }
 
     private fun sourceText(source: IdentificationSource): String = when (val text = VehicleIdentification.sourceText(source)) {
@@ -491,25 +472,12 @@ internal class PairedSettingsCards(
         VehicleIdentification.SourceText.NotFound -> t(R.string.setup_missing)
     }
 
-    private fun divider() = View(context).apply {
-        setBackgroundColor((muted and 0x00FFFFFF) or DIVIDER_ALPHA)
-        layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)).apply {
-            topMargin = dp(12); bottomMargin = dp(8)
-        }
-    }
 
     private fun subheading(text: String) = TextView(context).apply {
         this.text = text; textSize = 15f; setTextColor(dark); typeface = android.graphics.Typeface.DEFAULT_BOLD
     }
 
     private fun phasesText(phases: Int) = t(if (phases == 1) R.string.phase_one else R.string.phase_three)
-
-    private fun chargeLevelText(vehicle: PairedOverview.VehicleCard): String =
-        when (val level = vehicle.chargeLevel) {
-            is PairedOverview.ChargeLevel.Reading -> t(R.string.vehicle_card_soc_value, level.percent)
-                .let { if (level.estimated) "~$it" else it }
-            PairedOverview.ChargeLevel.NoSensor, PairedOverview.ChargeLevel.NoReading -> t(R.string.vehicle_charge_level_none)
-        }
 
     /** A whole number in the app's number locale ("64"). */
     private fun wholeNumber(value: Double): String =
@@ -547,11 +515,6 @@ internal class PairedSettingsCards(
         }
     )
 
-    /** A current as the card writes it: whole amps without decimals, else one, in the screen's number locale. */
-    private fun ampsText(amps: Double): String =
-        if (amps % 1.0 == 0.0) amps.toLong().toString()
-        else String.format(AppLanguageSettings.numberLocale(context), "%.1f", amps)
-
     // --- Charger --------------------------------------------------------------------------------
 
     private fun addChargerCard(dash: Dashboard) {
@@ -568,33 +531,14 @@ internal class PairedSettingsCards(
                 }.row, textTabsLayoutParams())
             }
         }
-        if (charger.showsStartStop) {
-            readRow(card.body, t(R.string.charger_start_stop_label),
-                t(if (charger.summary?.startStopName != null) R.string.setup_active else R.string.setup_missing))
-        }
-        readRow(card.body, t(R.string.charger_current_label), when (charger.summaryPath) {
-            DashboardSummary.CurrentPath.CHANGE_CONFIGURATION -> t(R.string.charger_current_ocpp)
-            DashboardSummary.CurrentPath.NUMBER -> t(R.string.charger_current_number_unnamed)
-            DashboardSummary.CurrentPath.EASEE_DYNAMIC_LIMIT -> t(R.string.charger_current_easee)
-            DashboardSummary.CurrentPath.NONE -> t(R.string.charger_current_kept)
-            null -> when (charger.currentPath) {
-                PairedOverview.CurrentPath.SET_BY_SPOTNAV ->
-                    t(R.string.charger_current_set, charger.minA, charger.maxA)
-                PairedOverview.CurrentPath.KEPT_BY_CHARGER -> t(R.string.charger_current_kept)
-            }
-        })
-        charger.energy?.let { energy ->
-            readRow(card.body, t(R.string.charger_energy_label), when (energy) {
-                is PairedOverview.EnergyMeter.Named -> t(R.string.charger_energy_chosen)
-                PairedOverview.EnergyMeter.Automatic -> t(R.string.charger_energy_automatic)
-                PairedOverview.EnergyMeter.NotSpecified -> t(R.string.value_none)
-            })
-        }
-        // The priority is this charger's own setting (its place among the site's chargers), as in the card.
-        if (SiteSettingsShown.oldPriorityControls(priorityList)) addPriority(card.body)
+        // How the charger is started, stopped, set and metered is Home Assistant's setup: start and stop only while missing.
+        if (charger.startStopMissing) readRow(card.body, t(R.string.charger_start_stop_label), t(R.string.setup_missing))
         addPhaseSwitching(card.body)
-        addChargePeriods(card.body, dash)
-        addIdentification(card.body, dash)
+        val more = foldBody()
+        addIdentification(card.body, more, dash)
+        // Under "Visa mer": how the charge may be split, and the camera picture's crop.
+        addChargePeriods(more, dash)
+        showMoreFold(card.body, "charger", more)
     }
 
     // --- Charge periods -----------------------------------------------------------------------------
@@ -650,7 +594,7 @@ internal class PairedSettingsCards(
      * charge at (Home Assistant states both or neither). Each change is written at once, through the
      * ordinary settings write; while the record cannot be written they are shown read-only.
      */
-    private fun addIdentification(body: LinearLayout, dash: Dashboard) {
+    private fun addIdentification(body: LinearLayout, more: LinearLayout, dash: Dashboard) {
         val record = currentRecord(dash)
         val section = VehicleIdentification.section(dash, record) ?: return
         val writable = identificationWritable && !identificationWriting
@@ -688,7 +632,7 @@ internal class PairedSettingsCards(
                     write(IdentifyMode.entries[index], stored?.vehicleIds, done)
                 }
             }) else null)
-        addCamera(body, dash, record)
+        addCamera(more, dash, record)
         if (!identificationWritable) body.addView(muted(t(R.string.settings_paired_read_only), top = 4))
         identificationNotice?.let { body.addView(muted(it, top = 4)) }
     }
@@ -702,17 +646,13 @@ internal class PairedSettingsCards(
     // --- The camera -------------------------------------------------------------------------------
 
     /**
-     * The charger's camera under its identification, where Home Assistant offers one: the camera as
-     * chosen in Home Assistant (read-only here; its AI task is the Home Assistant card's alone), and with
-     * a camera chosen how its picture is cropped, which opens the frame editor and is saved through
-     * `save_camera_frame`. The privacy line goes under the last row.
+     * With a camera chosen in Home Assistant (its AI task is the Home Assistant card's alone), how its
+     * picture is cropped, which opens the frame editor and is saved through `save_camera_frame`.
      */
     private fun addCamera(body: LinearLayout, dash: Dashboard, record: HaPlanningSettings?) {
         val section = CameraSetup.section(dash, record) ?: return
-        val chosen = section.chosen
-        readRow(body, t(R.string.camera_label), section.cameraName ?: t(R.string.camera_none),
-            help = if (chosen == null) t(R.string.camera_help) else null)
-        if (chosen == null) return
+        // The camera itself is chosen in Home Assistant; with one chosen, its crop.
+        val chosen = section.chosen ?: return
         valueRow(body, t(R.string.camera_frame_label),
             t(if (section.frameDrawn) R.string.camera_frame_cropped else R.string.camera_frame_whole), help = t(R.string.camera_help)) {
             openFrameEditor(chosen.frame, load = { done -> cameraCall(CameraCommands.Snapshot, PictureDecoding.SNAPSHOT_EDGE, done) }) { frame, done ->
@@ -736,7 +676,6 @@ internal class PairedSettingsCards(
     private fun addReference(body: LinearLayout, dash: Dashboard, vehicle: PairedOverview.VehicleCard) {
         val listed = CameraSetup.references(dash, currentRecord(dash), vehicle.id) ?: return
         val pictures = adoptedReferences[vehicle.id] ?: listed
-        if (vehicle.sources == null) body.addView(divider())
         val carName = vehicle.name ?: t(R.string.vehicle_title)
         val open = {
             openReferenceEditor(
@@ -829,10 +768,8 @@ internal class PairedSettingsCards(
         if (PairedOverview.saysChargers(summary.chargers)) {
             card.body.addView(muted(tq(R.plurals.site_applies, summary.chargers, summary.chargers), top = 8, bottom = 4))
         }
-        summary.setup?.let { setup ->
-            setup.mainFuseA?.let { readRow(card.body, t(R.string.site_main_fuse_label), t(R.string.site_main_fuse_value, ampsText(it))) }
-        }
-        // Beside the fuse, as the card has it: the import target and the hour running now against it (Home Assistant
+        // The main fuse, the measurement and the battery are Home Assistant's setup (the fuse is never set here).
+        // As the card has it: the import target and the hour running now against it (Home Assistant
         // 2.4). Set here where the webhook's site write takes it (`capabilities.site_import_target`).
         val held = dashboard
         // Left out where the site cannot measure it and none is set.
@@ -842,29 +779,6 @@ internal class PairedSettingsCards(
             val settable = held.capabilities.siteImportTarget && site.writable
             valueRow(card.body, label, words.targetText(demand), words.hourLine(demand), onTap = if (settable) ({
                 editImportTarget(label, demand.importTargetKw, suggest = held.capabilities.suggestImportTarget, text = words)
-            }) else null)
-        }
-        summary.setup?.let { setup ->
-            setup.measurementMode?.let { mode ->
-                readRow(card.body, t(R.string.site_measurement_label), t(
-                    when (mode) {
-                        DashboardSummary.MeasurementMode.DIRECT -> R.string.site_measurement_direct
-                        DashboardSummary.MeasurementMode.DERIVED -> R.string.site_measurement_derived
-                    }
-                ))
-            }
-            readRow(card.body, t(R.string.site_battery_label), t(if (setup.batteryName != null) R.string.setup_present else R.string.value_none))
-        }
-        // Car or home battery first sits beside the home battery, as in the card: it also decides who goes first at
-        // the main fuse and what the import target counts, not only the sun's surplus.
-        // Shown only with a home battery and a site that follows solar.
-        val solar = PairedOverview.solar(site)
-        if (held != null && SiteSettingsShown.oldPriorityControls(priorityList) && SiteSettingsShown.solarPriority(held, summary.setup)) {
-            valueRow(card.body, t(R.string.site_solar_priority), priorityText(solar.priority), onTap = if (solar.editable) ({
-                chooseOne(t(R.string.site_solar_priority), SiteFacts.PRIORITIES.map { priorityText(it) },
-                    SiteFacts.PRIORITIES.indexOf(site.solarPriority), intro = t(R.string.site_solar_priority_help)) { index, done ->
-                    writeSolar(SiteUpdate.priorityRequest(site.solarPriority, SiteFacts.PRIORITIES[index]), done)
-                }
             }) else null)
         }
         readRow(card.body, t(R.string.site_active_title), t(if (summary.activeControlOn) R.string.site_on else R.string.site_off))
@@ -880,17 +794,9 @@ internal class PairedSettingsCards(
         }
         // State and reason only: the row speaks for itself about where it is changed.
         card.body.addView(muted(listOfNotNull(reason, t(R.string.site_active_note)).joinToString(" "), top = 6))
+        // The solar forecast's sources, once a card of their own.
+        if (SiteSettingsShown.solarCard(site)) addSolarRows(card.body, site)
     }
-
-    // --- Charger priority -----------------------------------------------------------------------
-
-    private fun priorityName(value: String) = t(
-        when (value) {
-            ChargerPriority.FIRST -> R.string.priority_first
-            ChargerPriority.LAST -> R.string.priority_last
-            else -> R.string.priority_normal
-        }
-    )
 
     private fun priorityNoticeText(notice: PairedVehicles.PriorityNotice) = t(
         when (notice) {
@@ -902,32 +808,6 @@ internal class PairedSettingsCards(
             PairedVehicles.PriorityNotice.FAILED -> R.string.paired_error_generic
         }
     )
-
-    /** The charger's priority on its site: absent from an older Home Assistant, so then nothing is shown. */
-    private fun addPriority(body: LinearLayout) {
-        val priority = adoptedPriority ?: dashboard?.chargerPriority ?: return
-        valueRow(body, t(R.string.priority_label), priorityName(priority.value),
-            onTap = if (priority.writable) ({
-                chooseOne(t(R.string.priority_label), priority.choices.map { priorityName(it) },
-                    priority.choices.indexOf(priority.value), intro = t(R.string.priority_help)) { index, done ->
-                    val current = adoptedPriority ?: dashboard?.chargerPriority ?: return@chooseOne done(null)
-                    writePriority(current.value, current.choices[index]) { outcome ->
-                        val feedback = PairedVehicles.feedback(outcome)
-                        feedback.adopted?.let { adoptedPriority = it }
-                        val message = feedback.notice?.let { priorityNoticeText(it) }
-                        if (feedback.notice == null || feedback.reload) {
-                            priorityNotice = message
-                            done(null)
-                            repaint()
-                        } else {
-                            done(message)
-                        }
-                    }
-                }
-            }) else null)
-        if (!priority.writable) body.addView(muted(t(R.string.site_read_only), top = 4))
-        priorityNotice?.let { body.addView(muted(it, top = 4)) }
-    }
 
     // --- Phase switching for solar ------------------------------------------------------------------
 
@@ -966,19 +846,11 @@ internal class PairedSettingsCards(
 
     // --- Solar ----------------------------------------------------------------------------------
 
-    private fun priorityText(value: String?) = when (value) {
-        SiteUpdate.CAR_FIRST -> t(R.string.site_car_first)
-        SiteUpdate.BATTERY_FIRST -> t(R.string.site_battery_first)
-        else -> t(R.string.paired_value_unset)
-    }
-
-    private fun addSolarCard(site: DashboardSite) {
+    /** The solar forecast's sources in the site's card (the site's own "applies to N chargers" line covers them). */
+    private fun addSolarRows(body: LinearLayout, site: DashboardSite) {
         val summary = PairedOverview.solar(site)
-        val chargers = PairedOverview.site(site).chargers
-        val card = card(container, t(R.string.section_solar), R.drawable.ic_solar)
-        if (PairedOverview.saysChargers(chargers)) card.body.addView(muted(tq(R.plurals.site_applies, chargers, chargers), top = 8, bottom = 4))
         val forecastOffered = summary.editable && site.solarForecastChoices.isNotEmpty()
-        valueRow(card.body, t(R.string.site_forecast_title),
+        valueRow(body, t(R.string.site_forecast_title),
             if (summary.forecastTitles.isEmpty()) t(R.string.value_none) else summary.forecastTitles.joinToString(", "),
             target = SettingsTarget.SOLAR_FORECAST.tag, onTap = if (forecastOffered) ({
                 val selected = PairedOverview.solarSelection(site)
@@ -989,8 +861,8 @@ internal class PairedSettingsCards(
                     writeSolar(SiteUpdate.forecastRequest(site.solarForecastSelected, chosen), done)
                 }
             }) else null)
-        if (!summary.editable) card.body.addView(muted(t(R.string.site_read_only), top = 6))
-        solarNotice?.let { card.body.addView(muted(it, top = 4)) }
+        if (!summary.editable) body.addView(muted(t(R.string.site_read_only), top = 6))
+        solarNotice?.let { body.addView(muted(it, top = 4)) }
     }
 
     /**
@@ -1042,9 +914,6 @@ internal class PairedSettingsCards(
         /** The import target's bounds Home Assistant takes, in kW. */
         const val IMPORT_TARGET_MIN = 0.1
         const val IMPORT_TARGET_MAX = 1000.0
-
-        /** The divider between a card's sections: the muted colour, faint. */
-        const val DIVIDER_ALPHA = 0x33000000
 
         /** Longer read-only values go under their label rather than beside it. */
         const val STACK_AFTER_CHARS = 18

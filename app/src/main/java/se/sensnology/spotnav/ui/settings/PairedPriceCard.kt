@@ -43,6 +43,8 @@ internal class PairedPriceCard(scope: ViewScope) : ViewScope(scope) {
     private val rows = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
     private val tariffRows = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
     private val demandRows = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
+    /** The card's "Fler avgifter": the fees that are off or unset, and adding a power level, folded under the set ones. */
+    private val moreRows = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
     private val providerRows = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
     // The grid tariff: as the last dashboard stated it, or as a write here answered until the next one.
     private var tariff: DashboardGridTariff? = null
@@ -80,6 +82,7 @@ internal class PairedPriceCard(scope: ViewScope) : ViewScope(scope) {
         parent.addView(rows)
         parent.addView(tariffRows)
         parent.addView(demandRows)
+        parent.addView(moreRows)
         parent.addView(providerRows)
     }
 
@@ -114,21 +117,30 @@ internal class PairedPriceCard(scope: ViewScope) : ViewScope(scope) {
 
     private fun repaintTariff() {
         tariffRows.removeAllViews()
-        repaintDemand()
-        val block = tariff ?: return
-        for (row in tariffText().rows(block)) {
-            val edit: (() -> Unit)? = if (row.included || !block.writable) null else when (row.key) {
-                GridTariffText.Key.PERCENT -> ({ editPercent() })
-                GridTariffText.Key.HIGH, GridTariffText.Key.WINDOW -> ({ editHighLoad() })
+        moreRows.removeAllViews()
+        val more = foldBody()
+        repaintDemand(more)
+        val block = tariff
+        if (block != null) {
+            // The fees that are set in their usual order; the ones that are off behind "Fler avgifter", as on the card.
+            for (row in tariffText().rows(block)) {
+                val edit: (() -> Unit)? = if (row.included || !block.writable) null else when (row.key) {
+                    GridTariffText.Key.PERCENT -> ({ editPercent() })
+                    GridTariffText.Key.HIGH, GridTariffText.Key.WINDOW -> ({ editHighLoad() })
+                }
+                settingRow(if (SettingsTrim.tariffRowShown(block, row.key)) tariffRows else more, row.label, row.value, onTap = edit)
             }
-            settingRow(tariffRows, row.label, row.value, onTap = edit)
+            // The grid fee by time of day is read-only here, as on the card: it is set in Home Assistant.
+            for ((label, value) in tariffText().feeBandRows(block)) settingRow(tariffRows, label, value)
+            // The supplier's figures, each in a number editor with its line of help.
+            for (row in tariffText().supplierRows(block)) {
+                settingRow(
+                    if (SettingsTrim.supplierRowShown(block, row.key)) tariffRows else more, row.label, row.value,
+                    onTap = if (block.writable) ({ editSupplier(row) }) else null
+                )
+            }
         }
-        // The grid fee by time of day is read-only here, as on the card: it is set in Home Assistant.
-        for ((label, value) in tariffText().feeBandRows(block)) settingRow(tariffRows, label, value)
-        // The supplier's figures, each in a number editor with its line of help.
-        for (row in tariffText().supplierRows(block)) {
-            settingRow(tariffRows, row.label, row.value, onTap = if (block.writable) ({ editSupplier(row) }) else null)
-        }
+        settingsFold(moreRows, "price.moreFees", t(R.string.settings_more_fees), more)
     }
 
     /** One supplier figure in a number editor with its line of help; "Off" keeps the figure for next time. */
@@ -186,7 +198,8 @@ internal class PairedPriceCard(scope: ViewScope) : ViewScope(scope) {
         }
     }
 
-    private fun repaintDemand() {
+    /** The demand charge's rows: in view while it has a part or a power level, else in [more] with adding a level. */
+    private fun repaintDemand(more: LinearLayout) {
         demandRows.removeAllViews()
         val block = tariff ?: return
         val words = demandText(tariffDashboard)
@@ -194,8 +207,9 @@ internal class PairedPriceCard(scope: ViewScope) : ViewScope(scope) {
             // The row adding a power level is for a writer only; one already stored is shown to every reader.
             if (row.power == DemandText.Row.Power.ADD && !block.writable) continue
             val edit = if (row.power == DemandText.Row.Power.NO) ({ editDemand(row.index) }) else ({ editLevel() })
-            settingRow(demandRows, row.label, row.value, onTap = if (block.writable) edit else null)
-            row.lines.forEach { demandRows.addView(demandLine(it)) }
+            val into = if (SettingsTrim.demandRowShown(block.demand, row.power)) demandRows else more
+            settingRow(into, row.label, row.value, onTap = if (block.writable) edit else null)
+            row.lines.forEach { into.addView(demandLine(it)) }
         }
     }
 
