@@ -1373,11 +1373,11 @@
   <string name="card_house_earn_part_car" formatted="false">Car</string>
   <string name="card_house_earn_bar_none" formatted="false">{when}: no figure</string>
   <string name="card_house_earn_note_no_hours" formatted="false">This day has no hourly figures (they are kept for 40 days).</string>
-  <string name="card_house_earn_note_would_day" formatted="false">On the battery SpotNav would have saved {amount} this day.</string>
+  <string name="card_house_earn_note_would_day" formatted="false">On the battery SpotNav would have saved {amount} this day. SpotNav\'s figure is counted with the best possible settings for your battery.</string>
   <string name="card_house_earn_note_own_hours" formatted="false">The hours show the battery\'s trade: what the energy it gave back was worth, less what that energy cost. The cost includes the losses, so an hour can be negative. The day\'s total is what the battery saved against no battery, with what was left at midnight counted, so the hours need not add up to it.</string>
   <string name="card_house_earn_note_own_tonight" formatted="false">What the battery saved today against no battery, and what SpotNav would have saved, is worked out tonight.</string>
   <string name="card_house_earn_note_own_none" formatted="false">This day was not reviewed, so what the battery saved against no battery is not known.</string>
-  <string name="card_house_earn_note_own_days" formatted="false">Battery, own control is what the battery saved against no battery, with what was left at each midnight counted. The battery saved leaves that out, so the two can differ. Only reviewed days count ({days}).</string>
+  <string name="card_house_earn_note_own_days" formatted="false">Battery, own control is what the battery saved against no battery, with what was left at each midnight counted. The battery saved leaves that out, so the two can differ. Only reviewed days count ({days}). SpotNav\'s figure is counted with the best possible settings for your battery.</string>
   <string name="card_house_earn_note_car_hour" formatted="false">The car\'s saving is in the hour its charge started.</string>
   <string name="card_house_earn_note_car_day" formatted="false">The car\'s saving is counted on the day its charge started.</string>
   <string name="card_house_earn_note_heat_day" formatted="false">The heat\'s saving is an estimate for the whole day and has no hourly bar.</string>

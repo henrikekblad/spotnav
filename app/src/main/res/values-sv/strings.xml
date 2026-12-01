@@ -1360,11 +1360,11 @@
   <string name="card_house_earn_part_car" formatted="false">Bil</string>
   <string name="card_house_earn_bar_none" formatted="false">{when}: ingen siffra</string>
   <string name="card_house_earn_note_no_hours" formatted="false">Den här dagen saknar timvärden (de sparas i 40 dagar).</string>
-  <string name="card_house_earn_note_would_day" formatted="false">På batteriet skulle SpotNav ha sparat {amount} den här dagen.</string>
+  <string name="card_house_earn_note_would_day" formatted="false">På batteriet skulle SpotNav ha sparat {amount} den här dagen. SpotNavs siffra räknas med bästa möjliga inställningar för ditt batteri.</string>
   <string name="card_house_earn_note_own_hours" formatted="false">Timmarna visar batteriets handel: vad energin det gav var värd, minus vad energin kostade. Förlusterna ingår i kostnaden, så en timme kan bli negativ. Dagens summa är vad batteriet sparade mot inget batteri, med det som fanns kvar vid midnatt inräknat, så timmarna behöver inte bli lika mycket.</string>
   <string name="card_house_earn_note_own_tonight" formatted="false">Vad batteriet sparade i dag mot inget batteri, och vad SpotNav skulle ha sparat, räknas ut i natt.</string>
   <string name="card_house_earn_note_own_none" formatted="false">Dagen är inte granskad, så vad batteriet sparade mot inget batteri är inte känt.</string>
-  <string name="card_house_earn_note_own_days" formatted="false">Batteri, egen styrning är vad batteriet sparade mot inget batteri, med det som fanns kvar vid varje midnatt inräknat. Batteriet sparade räknar inte med det, så de två kan skilja sig. Bara granskade dagar räknas ({days}).</string>
+  <string name="card_house_earn_note_own_days" formatted="false">Batteri, egen styrning är vad batteriet sparade mot inget batteri, med det som fanns kvar vid varje midnatt inräknat. Batteriet sparade räknar inte med det, så de två kan skilja sig. Bara granskade dagar räknas ({days}). SpotNavs siffra räknas med bästa möjliga inställningar för ditt batteri.</string>
   <string name="card_house_earn_note_car_hour" formatted="false">Bilens besparing ligger på timmen då laddningen startade.</string>
   <string name="card_house_earn_note_car_day" formatted="false">Bilens besparing räknas på dagen då laddningen startade.</string>
   <string name="card_house_earn_note_heat_day" formatted="false">Värmens besparing är en uppskattning för hela dagen och ritas inte per timme.</string>
