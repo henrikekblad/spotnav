@@ -1361,10 +1361,10 @@
   <string name="card_house_earn_bar_none" formatted="false">{when}: ingen tall</string>
   <string name="card_house_earn_note_no_hours" formatted="false">Denne dagen har ingen timeverdier (de lagres i 40 dager).</string>
   <string name="card_house_earn_note_would_day" formatted="false">På batteriet ville SpotNav ha spart {amount} denne dagen.</string>
-  <string name="card_house_earn_note_own_hours" formatted="false">Timene viser batteriets handel før tap. Dagens sum er hva batteriet sparte mot ikke noe batteri, med tapene og vekselretterens eget forbruk.</string>
+  <string name="card_house_earn_note_own_hours" formatted="false">Timene viser batteriets handel: hva energien det ga var verdt, minus hva energien kostet. Tapene er med i kostnaden, så en time kan bli negativ. Dagens sum er hva batteriet sparte mot ikke noe batteri, med det som var igjen ved midnatt, så timene trenger ikke å gi det samme.</string>
   <string name="card_house_earn_note_own_tonight" formatted="false">Hva batteriet sparte i dag mot ikke noe batteri, og hva SpotNav ville ha spart, regnes ut i natt.</string>
   <string name="card_house_earn_note_own_none" formatted="false">Dagen er ikke gjennomgått, så hva batteriet sparte mot ikke noe batteri er ikke kjent.</string>
-  <string name="card_house_earn_note_own_days" formatted="false">Batteri, egen styring er hva batteriet sparte mot ikke noe batteri, med tapene, det samme som Batteriet sparte. Bare gjennomgåtte dager teller ({days}).</string>
+  <string name="card_house_earn_note_own_days" formatted="false">Batteri, egen styring er hva batteriet sparte mot ikke noe batteri, med det som var igjen ved hver midnatt. Batteriet sparte teller ikke det med, så de to kan være forskjellige. Bare gjennomgåtte dager teller ({days}).</string>
   <string name="card_house_earn_note_car_hour" formatted="false">Bilens besparelse ligger på timen da ladingen startet.</string>
   <string name="card_house_earn_note_car_day" formatted="false">Bilens besparelse regnes på dagen da ladingen startet.</string>
   <string name="card_house_earn_note_heat_day" formatted="false">Varmens besparelse er et anslag for hele dagen og tegnes ikke per time.</string>
