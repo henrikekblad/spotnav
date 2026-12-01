@@ -1040,6 +1040,7 @@
   <string name="card_hist_house_no_prices" formatted="false">Inga priser finns för perioden, så ingen kostnad visas.</string>
   <string name="card_hist_title_heat" formatted="false">Värmens historik</string>
   <string name="card_house_earn_none_shown" formatted="false">Ingen del vald.</string>
+  <string name="card_house_earn_no_sum" formatted="false">Summan för det som visas är inte klar än.</string>
   <string name="card_house_test_explain" formatted="false">SpotNav visar vad den skulle göra, men inget skickas härifrån än. Ett hembatteri styrs först när du slår på batteristyrningen i inställningarna.</string>
   <string name="card_house_now_hold" formatted="false">Håller</string>
   <string name="card_house_now_discharge" formatted="false">Laddar ur</string>

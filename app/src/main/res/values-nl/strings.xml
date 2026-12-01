@@ -1040,6 +1040,7 @@
   <string name="card_hist_house_no_prices" formatted="false">Voor deze periode zijn geen prijzen bekend, dus geen kosten.</string>
   <string name="card_hist_title_heat" formatted="false">Geschiedenis van de verwarming</string>
   <string name="card_house_earn_none_shown" formatted="false">Geen onderdeel gekozen.</string>
+  <string name="card_house_earn_no_sum" formatted="false">De som van wat getoond wordt is nog niet klaar.</string>
   <string name="card_house_test_explain" formatted="false">SpotNav laat zien wat het zou doen, maar vanaf hier wordt nog niets verstuurd. Een thuisbatterij wordt pas aangestuurd als je batterijsturing aanzet in de instellingen.</string>
   <string name="card_house_now_hold" formatted="false">Houdt vast</string>
   <string name="card_house_now_discharge" formatted="false">Ontlaadt</string>

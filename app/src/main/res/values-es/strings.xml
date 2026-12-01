@@ -1048,6 +1048,7 @@
   <string name="card_hist_house_no_prices" formatted="false">No hay precios para este periodo, así que no hay coste.</string>
   <string name="card_hist_title_heat" formatted="false">Historial de la calefacción</string>
   <string name="card_house_earn_none_shown" formatted="false">Ninguna parte elegida.</string>
+  <string name="card_house_earn_no_sum" formatted="false">La suma de lo que se muestra aún no está lista.</string>
   <string name="card_house_test_explain" formatted="false">SpotNav muestra lo que haría, pero todavía no se envía nada desde aquí. Una batería doméstica solo se controla cuando activas el control de la batería en los ajustes.</string>
   <string name="card_house_now_hold" formatted="false">Mantiene</string>
   <string name="card_house_now_discharge" formatted="false">Descarga</string>

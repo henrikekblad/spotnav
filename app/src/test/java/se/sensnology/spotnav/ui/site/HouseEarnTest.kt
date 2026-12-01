@@ -49,6 +49,12 @@ class HouseEarnTest {
         assertEquals(5325.0 + 120 + 1960 + 9100, HouseEarn.total(month, emptySet())!!, 0.0)
         assertEquals(2080.0, HouseEarn.total(month, setOf("own", "sun"))!!, 0.0)
         assertNull(HouseEarn.total(month, setOf("own", "heat", "car", "sun")))
+        assertFalse(HouseEarn.shown(month, setOf("own", "heat", "car", "sun")))
+        // Today: the battery's hours are drawn but its sum is counted tonight. A part is still shown, so the headline
+        // says the sum is not ready, not that no part is chosen.
+        val today = month.copy(ownControl = null)
+        assertNull(HouseEarn.total(today, setOf("heat", "car", "sun")))
+        assertTrue(HouseEarn.shown(today, setOf("heat", "car", "sun")))
         val own = controlled(month)
         assertEquals(listOf(EarnPart.BATTERY, EarnPart.HEAT, EarnPart.CAR, EarnPart.SUN), HouseEarn.parts(own))
         assertEquals(7405.0, HouseEarn.total(own, setOf("sun"))!!, 0.0)
@@ -219,6 +225,7 @@ class HouseEarnTest {
                 add(t.words.say("house.tab.earn"))
                 add(t.words.say("house.earn.total", "amount" to "1 kr"))
                 add(t.words.say("house.earn.noneShown"))
+                add(t.words.say("house.earn.noSum"))
                 add(t.words.say("house.earn.label"))
                 HouseEarn.legend(month, t, month.money).forEach { add(it.second) }
                 bars(month, language = language)!!.forEach { add(it.words) }

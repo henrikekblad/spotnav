@@ -64,6 +64,11 @@ internal object HouseEarn {
         parts(history).filter { it != EarnPart.WOULD && it.key !in hidden }.mapNotNull { partTotal(history, it) }
             .takeIf { it.isNotEmpty() }?.sum()
 
+    /** Whether a part that can have a sum (not the plan's would-be figure) is shown: with one shown and no sum yet
+     * (today's battery, counted tonight), the headline says the sum is not ready, not that no part is chosen. */
+    fun shown(history: HouseHistory, hidden: Set<String>): Boolean =
+        parts(history).any { it != EarnPart.WOULD && it.key !in hidden }
+
     /** Whether any bucket has a figure for one of [parts] (else the period has only its sums). */
     fun hasBars(history: HouseHistory, parts: Collection<EarnPart>): Boolean =
         history.buckets.any { bucket -> parts.any { bucketPart(bucket, it) != null } }
