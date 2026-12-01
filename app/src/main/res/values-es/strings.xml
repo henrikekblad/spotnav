@@ -1368,11 +1368,11 @@
   <string name="card_house_earn_part_car" formatted="false">Coche</string>
   <string name="card_house_earn_bar_none" formatted="false">{when}: sin cifra</string>
   <string name="card_house_earn_note_no_hours" formatted="false">Este día no tiene valores por hora (se guardan 40 días).</string>
-  <string name="card_house_earn_note_would_day" formatted="false">Con la batería, SpotNav habría ahorrado {amount} este día.</string>
+  <string name="card_house_earn_note_would_day" formatted="false">Con la batería, SpotNav habría ahorrado {amount} este día. La cifra de SpotNav se calcula con los mejores ajustes posibles para tu batería.</string>
   <string name="card_house_earn_note_own_hours" formatted="false">Las horas muestran el comercio de la batería: lo que valía la energía que entregó menos lo que costó esa energía. El coste incluye las pérdidas, así que una hora puede ser negativa. El total del día es lo que la batería ahorró frente a no tener batería, contando lo que quedaba a medianoche, así que las horas no tienen por qué sumar lo mismo.</string>
   <string name="card_house_earn_note_own_tonight" formatted="false">Lo que la batería ahorró hoy frente a no tener batería, y lo que SpotNav habría ahorrado, se calcula esta noche.</string>
   <string name="card_house_earn_note_own_none" formatted="false">Este día no se revisó, así que no se sabe lo que la batería ahorró frente a no tener batería.</string>
-  <string name="card_house_earn_note_own_days" formatted="false">Batería, control propio es lo que la batería ahorró frente a no tener batería, contando lo que quedaba cada medianoche. La batería ahorró no lo cuenta, así que las dos cifras pueden diferir. Solo cuentan los días revisados ({days}).</string>
+  <string name="card_house_earn_note_own_days" formatted="false">Batería, control propio es lo que la batería ahorró frente a no tener batería, contando lo que quedaba cada medianoche. La batería ahorró no lo cuenta, así que las dos cifras pueden diferir. Solo cuentan los días revisados ({days}). La cifra de SpotNav se calcula con los mejores ajustes posibles para tu batería.</string>
   <string name="card_house_earn_note_car_hour" formatted="false">El ahorro del coche está en la hora en que empezó la carga.</string>
   <string name="card_house_earn_note_car_day" formatted="false">El ahorro del coche cuenta el día en que empezó la carga.</string>
   <string name="card_house_earn_note_heat_day" formatted="false">El ahorro del calor es una estimación para todo el día y no tiene barra por hora.</string>

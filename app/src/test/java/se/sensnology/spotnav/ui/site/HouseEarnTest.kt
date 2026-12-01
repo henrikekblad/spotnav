@@ -137,7 +137,7 @@ class HouseEarnTest {
     @Test fun theNotesSayWhatEachFigureCounts() {
         val month = history("villa_month.json")
         assertEquals(
-            "Batteri, egen styrning är vad batteriet sparade mot inget batteri, med det som fanns kvar vid varje midnatt inräknat. Batteriet sparade räknar inte med det, så de två kan skilja sig. Bara granskade dagar räknas (6). " +
+            "Batteri, egen styrning är vad batteriet sparade mot inget batteri, med det som fanns kvar vid varje midnatt inräknat. Batteriet sparade räknar inte med det, så de två kan skilja sig. Bara granskade dagar räknas (6). SpotNavs siffra räknas med bästa möjliga inställningar för ditt batteri. " +
                 "Bilens besparing räknas på dagen då laddningen startade. Värmens besparing är en uppskattning.",
             HouseEarn.notes(text(), month, setOf("sun"), month.money).joinToString(" ")
         )
@@ -145,7 +145,7 @@ class HouseEarnTest {
         val day = history("villa_day.json").let { it.copy(saving = it.saving!!.copy(heat = 60.0, heatDays = 1, total = 360.0)) }
         assertEquals(
             "Timmarna visar batteriets handel: vad energin det gav var värd, minus vad energin kostade. Förlusterna ingår i kostnaden, så en timme kan bli negativ. Dagens summa är vad batteriet sparade mot inget batteri, med det som fanns kvar vid midnatt inräknat, så timmarna behöver inte bli lika mycket. " +
-                "På batteriet skulle SpotNav ha sparat 8,20 kr den här dagen. Bilens besparing ligger på timmen då laddningen startade. " +
+                "På batteriet skulle SpotNav ha sparat 8,20 kr den här dagen. SpotNavs siffra räknas med bästa möjliga inställningar för ditt batteri. Bilens besparing ligger på timmen då laddningen startade. " +
                 "Värmens besparing är en uppskattning för hela dagen och ritas inte per timme.",
             HouseEarn.notes(text(), day, setOf("sun"), day.money).joinToString(" ")
         )
