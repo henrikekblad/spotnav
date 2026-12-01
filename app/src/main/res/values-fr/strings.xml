@@ -1369,10 +1369,10 @@
   <string name="card_house_earn_bar_none" formatted="false">{when} : pas de chiffre</string>
   <string name="card_house_earn_note_no_hours" formatted="false">Ce jour n\'a pas de valeurs horaires (elles sont conservées 40 jours).</string>
   <string name="card_house_earn_note_would_day" formatted="false">Avec la batterie, SpotNav aurait économisé {amount} ce jour-là.</string>
-  <string name="card_house_earn_note_own_hours" formatted="false">Les heures montrent le commerce de la batterie avant pertes. Le total du jour est ce que la batterie a économisé par rapport à aucune batterie, avec les pertes et la consommation propre de l\'onduleur.</string>
+  <string name="card_house_earn_note_own_hours" formatted="false">Les heures montrent le commerce de la batterie : la valeur de l\'énergie fournie, moins le coût de cette énergie. Ce coût comprend les pertes, une heure peut donc être négative. Le total du jour est ce que la batterie a économisé par rapport à aucune batterie, en comptant ce qui restait à minuit ; la somme des heures peut donc être différente.</string>
   <string name="card_house_earn_note_own_tonight" formatted="false">Ce que la batterie a économisé aujourd\'hui par rapport à aucune batterie, et ce que SpotNav aurait économisé, est calculé cette nuit.</string>
   <string name="card_house_earn_note_own_none" formatted="false">Ce jour n\'a pas été examiné, donc ce que la batterie a économisé par rapport à aucune batterie n\'est pas connu.</string>
-  <string name="card_house_earn_note_own_days" formatted="false">Batterie, pilotage propre est ce que la batterie a économisé par rapport à aucune batterie, avec les pertes, comme La batterie a économisé. Seuls les jours examinés comptent ({days}).</string>
+  <string name="card_house_earn_note_own_days" formatted="false">Batterie, pilotage propre est ce que la batterie a économisé par rapport à aucune batterie, en comptant ce qui restait à chaque minuit. La batterie a économisé ne le compte pas, les deux peuvent donc différer. Seuls les jours examinés comptent ({days}).</string>
   <string name="card_house_earn_note_car_hour" formatted="false">L\'économie de la voiture est dans l\'heure où la charge a commencé.</string>
   <string name="card_house_earn_note_car_day" formatted="false">L\'économie de la voiture compte le jour où la charge a commencé.</string>
   <string name="card_house_earn_note_heat_day" formatted="false">L\'économie du chauffage est une estimation pour la journée entière, sans barre horaire.</string>
