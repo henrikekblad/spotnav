@@ -1040,6 +1040,7 @@
   <string name="card_hist_house_no_prices" formatted="false">Für diesen Zeitraum liegen keine Preise vor, daher keine Kosten.</string>
   <string name="card_hist_title_heat" formatted="false">Verlauf der Heizung</string>
   <string name="card_house_earn_none_shown" formatted="false">Kein Teil gewählt.</string>
+  <string name="card_house_earn_no_sum" formatted="false">Die Summe für das Angezeigte ist noch nicht fertig.</string>
   <string name="card_house_test_explain" formatted="false">SpotNav zeigt, was es tun würde, sendet von hier aber noch nichts. Ein Heimspeicher wird erst gesteuert, wenn du die Speichersteuerung in den Einstellungen einschaltest.</string>
   <string name="card_house_now_hold" formatted="false">Hält</string>
   <string name="card_house_now_discharge" formatted="false">Entlädt</string>

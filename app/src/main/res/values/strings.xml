@@ -1053,6 +1053,7 @@
   <string name="card_hist_house_no_prices" formatted="false">No prices are held for this period, so there is no cost.</string>
   <string name="card_hist_title_heat" formatted="false">Heating history</string>
   <string name="card_house_earn_none_shown" formatted="false">No part chosen.</string>
+  <string name="card_house_earn_no_sum" formatted="false">The sum for what is shown is not ready yet.</string>
   <string name="card_house_test_explain" formatted="false">SpotNav shows what it would do, but nothing is sent from here yet. A home battery is only controlled once you turn on battery control in the settings.</string>
   <string name="card_house_now_hold" formatted="false">Holding</string>
   <string name="card_house_now_discharge" formatted="false">Discharging</string>

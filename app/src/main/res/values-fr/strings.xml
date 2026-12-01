@@ -1048,6 +1048,7 @@
   <string name="card_hist_house_no_prices" formatted="false">Aucun prix n\'est connu pour cette période, donc pas de coût.</string>
   <string name="card_hist_title_heat" formatted="false">Historique du chauffage</string>
   <string name="card_house_earn_none_shown" formatted="false">Aucune part choisie.</string>
+  <string name="card_house_earn_no_sum" formatted="false">La somme de ce qui est affiché n\'est pas encore prête.</string>
   <string name="card_house_test_explain" formatted="false">SpotNav montre ce qu\'il ferait, mais rien n\'est encore envoyé d\'ici. Une batterie domestique n\'est pilotée qu\'une fois le pilotage de la batterie activé dans les paramètres.</string>
   <string name="card_house_now_hold" formatted="false">Garde sa charge</string>
   <string name="card_house_now_discharge" formatted="false">Se décharge</string>

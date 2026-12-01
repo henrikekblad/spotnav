@@ -1040,6 +1040,7 @@
   <string name="card_hist_house_no_prices" formatted="false">Der er ingen priser for perioden, så ingen udgift vises.</string>
   <string name="card_hist_title_heat" formatted="false">Varmens historik</string>
   <string name="card_house_earn_none_shown" formatted="false">Ingen del valgt.</string>
+  <string name="card_house_earn_no_sum" formatted="false">Summen for det viste er ikke klar endnu.</string>
   <string name="card_house_test_explain" formatted="false">SpotNav viser, hvad den ville gøre, men intet sendes herfra endnu. Et hjemmebatteri styres først, når du slår batteristyring til i indstillingerne.</string>
   <string name="card_house_now_hold" formatted="false">Holder</string>
   <string name="card_house_now_discharge" formatted="false">Aflader</string>

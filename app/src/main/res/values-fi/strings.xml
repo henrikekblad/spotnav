@@ -1040,6 +1040,7 @@
   <string name="card_hist_house_no_prices" formatted="false">Jaksolle ei ole hintoja, joten hintaa ei näytetä.</string>
   <string name="card_hist_title_heat" formatted="false">Lämmityksen historia</string>
   <string name="card_house_earn_none_shown" formatted="false">Yhtään osaa ei ole valittu.</string>
+  <string name="card_house_earn_no_sum" formatted="false">Näytettyjen osien summa ei ole vielä valmis.</string>
   <string name="card_house_test_explain" formatted="false">SpotNav näyttää, mitä se tekisi, mutta täältä ei vielä lähetetä mitään. Kotiakkua ohjataan vasta, kun kytket akun ohjauksen päälle asetuksista.</string>
   <string name="card_house_now_hold" formatted="false">Pitää varauksen</string>
   <string name="card_house_now_discharge" formatted="false">Purkaa</string>

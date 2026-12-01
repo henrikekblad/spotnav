@@ -111,7 +111,7 @@ internal class HouseEarnPanel(
         // The headline says "Intäkt X kr", so it is the title; the box's name stays where it does not (no part drawn).
         if (total != null) title.text = words.say("house.earn.total", "amount" to text.amount(total, money))
         else {
-            heading.text = words.say("house.earn.noneShown")
+            heading.text = words.say(if (HouseEarn.shown(history, hidden)) "house.earn.noSum" else "house.earn.noneShown")
             heading.visibility = View.VISIBLE
         }
         val drawn = HouseEarn.bars(text, locale, history, hidden, money)

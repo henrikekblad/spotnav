@@ -348,6 +348,7 @@ internal object CardStrings {
         "hist.house.noPrices" to R.string.card_hist_house_no_prices,
         "hist.title.heat" to R.string.card_hist_title_heat,
         "house.earn.noneShown" to R.string.card_house_earn_none_shown,
+        "house.earn.noSum" to R.string.card_house_earn_no_sum,
         "house.test.explain" to R.string.card_house_test_explain,
         "house.now.hold" to R.string.card_house_now_hold,
         "house.now.discharge" to R.string.card_house_now_discharge,
