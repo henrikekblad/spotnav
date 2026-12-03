@@ -132,7 +132,15 @@ internal data class HouseHistory(
     data class Perfect(
         val days: Int, val provisional: Int, val partial: Int, val mode: String?, val rules: String?, val saving: Double?,
         val shares: Map<String, Double?>, val savings: Map<String, Double?>, val clamped: List<String>,
-        val work: Map<String, Work?>, val temperature: CellTemperature?
+        val work: Map<String, Work?>, val temperature: CellTemperature?,
+        /** The whole days whose SpotNav rows were planned under the best grid charge rule; 0 from a Home Assistant before it. */
+        val bestDays: Int = 0,
+        /** What the site needs for control to charge that way (`phase_hold` or `accepted`); `null` where it does already,
+         * for a need the app has no words for, and from a Home Assistant before it. */
+        val bestNeeds: String? = null,
+        /** Whole days left out of every figure because their SpotNav rows ran under the site's old cap while other days
+         * of the period ran the best rule (they cannot be planned again); 0 from a Home Assistant before it. */
+        val olderDays: Int = 0
     )
 
     data class ReviewDay(
@@ -165,7 +173,10 @@ internal data class HouseHistory(
         val againstNothing: Double?, val nothingDays: Int, val planSaving: Double, val ownSaving: Double,
         val modes: Map<String, ModeFigure>, val mode: String?, val byDay: List<ReviewDay>, val perfect: Perfect?,
         /** A year's months; `null` for a day or a month, and from a Home Assistant before it. */
-        val byMonth: List<ReviewMonth>? = null
+        val byMonth: List<ReviewMonth>? = null,
+        /** For a day: [perfect] over the reviewed days of the week ending with it (a day's share swings with the next
+         * day's prices); `null` otherwise, with fewer than two such days, and from a Home Assistant before it. */
+        val perfectRecent: Perfect? = null
     )
 }
 
@@ -273,6 +284,9 @@ internal object HouseHistoryRead {
 
     private val MONTH = Regex("""\d{4}-\d{2}""")
 
+    /** What the site needs for control to run the best grid charge rule, as far as the sheet has words for it. */
+    private val BEST_NEEDS = setOf("phase_hold", "accepted")
+
     /** The ways a perfect plan is compared with: what happened, and the battery's modes. */
     private val WAYS = listOf("own", "self_consumption", "balanced", "max_profit")
 
@@ -323,7 +337,8 @@ internal object HouseHistoryRead {
                     )
                 }
             },
-            perfect = additive(json, "perfect", null) { objOrNull(it, "review.perfect")?.let(::perfect) }
+            perfect = additive(json, "perfect", null) { objOrNull(it, "review.perfect")?.let(::perfect) },
+            perfectRecent = additive(json, "perfect_recent", null) { objOrNull(it, "review.perfect_recent")?.let(::perfect) }
         )
     }
 
@@ -349,7 +364,11 @@ internal object HouseHistoryRead {
                     days = count(it.opt("days"), "temperature.days"), meanC = number(it.opt("mean_c"), "temperature.mean_c"),
                     maxC = number(it.opt("max_c"), "temperature.max_c"), minutesAbove = count(it.opt("minutes_above"), "temperature.minutes_above")
                 )
-            }
+            },
+            bestDays = additive(json, "best_days", 0) { count(it, "perfect.best_days") },
+            // A need a newer Home Assistant names is shown as none.
+            bestNeeds = additive(json, "best_needs", null) { textOrNull(it, "perfect.best_needs")?.takeIf { need -> need in BEST_NEEDS } },
+            olderDays = additive(json, "older_days", 0) { count(it, "perfect.older_days") }
         )
     }
 

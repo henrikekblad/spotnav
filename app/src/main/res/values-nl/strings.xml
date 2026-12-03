@@ -1056,7 +1056,15 @@
   <string name="card_house_loading" formatted="false">Huis wordt gelezen…</string>
   <string name="card_house_failed" formatted="false">Het huis kon niet worden gelezen.</string>
   <string name="card_house_saving_waiting" formatted="false">Het batterijplan is nog niet uitgevoerd.</string>
-  <string name="card_house_saving_no_plan" formatted="false">Nu geen batterijplan; de details tonen wat ontbreekt.</string>
+  <string name="card_house_saving_no_plan" formatted="false">Nu geen batterijplan.</string>
+  <string name="card_house_no_plan_no_soc" formatted="false">Geen batterijplan: het laadniveau van de batterij is niet te lezen.</string>
+  <string name="card_house_no_plan_no_capacity" formatted="false">Nog geen batterijplan: SpotNav leert de grootte van de batterij uit hoe het laadniveau beweegt bij laden en ontladen.</string>
+  <string name="card_house_no_plan_no_capacity_runs" formatted="false">Nog geen batterijplan: SpotNav leert de grootte van de batterij uit hoe het laadniveau beweegt bij laden en ontladen ({runs} van {needed} runs van minstens 20 %).</string>
+  <string name="card_house_no_plan_no_rated_power" formatted="false">Nog geen batterijplan: het vermogen van de batterij is niet te lezen; SpotNav leert het bij laden en ontladen.</string>
+  <string name="card_house_no_plan_no_prices" formatted="false">Geen batterijplan: er zijn geen stroomprijzen voor de komende uren.</string>
+  <string name="card_house_no_plan_no_fees" formatted="false">Geen batterijplan: bij het stroomprijsapparaat zijn geen kosten ingesteld.</string>
+  <string name="card_house_no_plan_no_house_forecast" formatted="false">Nog geen batterijplan: het verbruik van het huis is nog niet te voorspellen.</string>
+  <string name="card_house_no_plan_failed" formatted="false">Geen batterijplan: het plan kon niet worden gemaakt. Een debugrapport (tandwiel → Ondersteuning) laat zien waarom.</string>
   <string name="card_house_compare_own" formatted="false">Eigen sturing van de batterij</string>
   <string name="card_house_plan_next" formatted="false">De batterij {act} tot {time}, daarna {then}.</string>
   <string name="card_house_plan_whole" formatted="false">De batterij {act} zo ver als het plan reikt.</string>
@@ -1445,6 +1453,15 @@
   <string name="card_perfect_work_note" formatted="false">Cycli: ontladen kWh gedeeld door de capaciteit van de batterij. Wissels: tussen laden en ontladen. Van en naar het net: kWh die de batterij uit het net laadde en eraan verkocht.</string>
   <string name="card_perfect_temperature_one" formatted="false">Batterijcellen: gemiddeld {mean}, hoogst {max}, {minutes} min boven 30 °C ({days} dag).</string>
   <string name="card_perfect_temperature_other" formatted="false">Batterijcellen: gemiddeld {mean}, hoogst {max}, {minutes} min boven 30 °C ({days} dagen).</string>
+  <string name="card_perfect_best" formatted="false">De regels van SpotNav zijn berekend met de best mogelijke instellingen voor je batterij.</string>
+  <string name="card_perfect_best_some" formatted="false">De regels van SpotNav zijn voor {days} van de dagen berekend met de best mogelijke instellingen voor je batterij, de andere met de instellingen van toen.</string>
+  <string name="card_perfect_needs_phase_hold" formatted="false">Om SpotNav echt zo te laten laden, moet de eigen importlimiet van de installatie de zekering bewaken: zet ‘Importlimiet werkt’ aan in de batterij-instellingen.</string>
+  <string name="card_perfect_needs_accepted" formatted="false">Om SpotNav echt zo te laten laden, accepteer je in de batterij-instellingen het risico als Home Assistant stopt.</string>
+  <string name="card_perfect_best_none" formatted="false">De regels van SpotNav zijn berekend met de instellingen van toen, vóór de best mogelijke instellingen, en kunnen daardoor te laag zijn.</string>
+  <string name="card_perfect_older" formatted="false">{days} oudere dagen tellen niet mee: de regels van SpotNav werden toen berekend met een beperking die niet meer geldt, en die dagen kunnen niet opnieuw worden berekend.</string>
+  <string name="card_perfect_heading_recent" formatted="false">Deel van perfect, laatste {days} dagen</string>
+  <string name="card_perfect_heading_day" formatted="false">Deel van perfect, deze dag</string>
+  <string name="card_perfect_recent_note" formatted="false">Eén dag schommelt met wat de prijzen van de volgende dag maken van de energie die om middernacht over is. Meerdere dagen samen zeggen meer.</string>
   <string name="card_house_saving_details_head" formatted="false">Wat SpotNav bespaarde, wordt vergeleken met:</string>
   <string name="card_house_saving_details_battery" formatted="false">Batterij: wat ze verdiende terwijl SpotNav haar stuurde.</string>
   <string name="card_house_saving_details_battery_own" formatted="false">Batterij: ze liep op eigen sturing, dus wat ze verdiende is van haarzelf en telt niet als besparing van SpotNav.</string>

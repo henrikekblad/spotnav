@@ -43,6 +43,7 @@ class HouseDetailsTest {
                 is DetailBlock.Bars -> listOf(b.label, b.hint) + b.series.map { it.label } + b.bars.map { it.words }
                 is DetailBlock.Figure -> listOf(b.name, b.value)
                 is DetailBlock.Note -> listOf(b.text)
+                is DetailBlock.Subheading -> listOf(b.text)
                 is DetailBlock.Share -> listOfNotNull(b.name, b.inForce, b.figure)
                 is DetailBlock.Table -> b.head + b.rows.flatten()
                 is DetailBlock.Ways -> b.head + b.groups.flatMap { listOf(it.first) + it.second }
@@ -273,6 +274,72 @@ class HouseDetailsTest {
         // On a day, before the first perfect plan, the same: and its figures.
         val day = history("villa_day.json") { h -> h.copy(review = h.review!!.copy(perfect = null)) }
         assertTrue(sections(day).section("modes")!!.figures().first { it.name.startsWith("SpotNav Max vinst") }.value.contains("2 kr"))
+    }
+
+    @Test fun theComparisonsNewKeysAreDecodedAndAbsentFromAnOlderHomeAssistant() {
+        val day = history("villa_day.json").review!!
+        val recent = day.perfectRecent!!
+        assertEquals(7, recent.days)
+        assertEquals(76.8, recent.shares["own"]!!, 0.01)
+        assertEquals(listOf(0, null, 0), listOf(day.perfect!!.bestDays, day.perfect!!.bestNeeds, day.perfect!!.olderDays))
+        assertNull(history("villa_month.json").review!!.perfectRecent)
+        assertNull(history("villa_year.json").review!!.perfectRecent)
+        // An older Home Assistant has none of them: no week, no best days, no older days.
+        val older = HaFixtures.json("house_history/villa_day.json").apply {
+            getJSONObject("review").remove("perfect_recent")
+            getJSONObject("review").getJSONObject("perfect").apply { remove("best_days"); remove("best_needs"); remove("older_days") }
+        }
+        val read = (HouseHistoryRead.decode(older) as SiteRead.Read).value.review!!
+        assertNull(read.perfectRecent)
+        assertEquals(listOf(0, null, 0), listOf(read.perfect!!.bestDays, read.perfect!!.bestNeeds, read.perfect!!.olderDays))
+        // A need the app has no words for is shown as none; a mistyped count is refused.
+        fun withPerfect(key: String, value: Any) = HaFixtures.json("house_history/villa_month.json").apply {
+            getJSONObject("review").getJSONObject("perfect").put(key, value)
+        }
+        assertEquals("phase_hold", (HouseHistoryRead.decode(withPerfect("best_needs", "phase_hold")) as SiteRead.Read).value.review!!.perfect!!.bestNeeds)
+        assertNull((HouseHistoryRead.decode(withPerfect("best_needs", "later")) as SiteRead.Read).value.review!!.perfect!!.bestNeeds)
+        assertTrue(HouseHistoryRead.decode(withPerfect("older_days", "many")) is SiteRead.Failed)
+    }
+
+    @Test fun aDayShowsTheWeekUpToItFirstUnderItsOwnHeadingThenTheDayItself() {
+        val perfect = sections(history("villa_day.json")).section("perfect")!!
+        assertEquals("Andel av perfekt, den här dagen", perfect.title)
+        assertEquals(DetailBlock.Subheading("Andel av perfekt, de 7 senaste dygnen"), perfect.blocks.first())
+        // The week's rows, then the day's: every way twice.
+        val shares = perfect.blocks.filterIsInstance<DetailBlock.Share>()
+        assertEquals(listOf("77 %", "72 %", "67 %", "55 %", "77 %", "68 %", "63 %", "55 %"), shares.map { it.figure })
+        val notes = perfect.notes()
+        val why = "En enskild dag svänger med vad nästa dags priser gör av energin som finns kvar vid midnatt. Flera dygn tillsammans säger mer."
+        assertTrue(notes.contains(why))
+        // What perfect is is said once, under the day's rows, after the week's note.
+        assertEquals(1, notes.count { it.startsWith("Perfekt: bästa möjliga i efterhand") })
+        assertTrue(notes.indexOf(why) < notes.indexOfFirst { it.startsWith("Perfekt: bästa möjliga i efterhand") })
+        // A week no longer than the day, or none, or a month: the plain heading and no week.
+        fun plain(h: HouseHistory) = sections(h).section("perfect")!!.let { it.title == "Andel av perfekt" && it.blocks.none { b -> b is DetailBlock.Subheading } }
+        assertTrue(plain(history("villa_day.json") { h -> h.copy(review = h.review!!.copy(perfectRecent = null)) }))
+        assertTrue(plain(history("villa_day.json") { h -> h.copy(review = h.review!!.copy(perfectRecent = h.review!!.perfectRecent!!.copy(days = 1))) }))
+        assertTrue(plain(history("villa_month.json") { h -> h.copy(review = h.review!!.copy(perfectRecent = history("villa_day.json").review!!.perfectRecent)) }))
+    }
+
+    @Test fun theNotesSayOnWhichDaysSpotNavsRowsRanTheBestSettingsAndTheOlderDaysLeftOut() {
+        val month = history("villa_month.json")
+        val perfect = month.review!!.perfect!!
+        fun notes(change: (HouseHistory.Perfect) -> HouseHistory.Perfect) =
+            sections(month.copy(review = month.review!!.copy(perfect = change(perfect)))).section("perfect")!!.notes()
+        val bestNone = "SpotNavs rader räknades med inställningarna som gällde då, före bästa möjliga inställningar, och kan därför vara för låga."
+        // Every day under the cap the site had then (the fixture's own): the rows may be too low.
+        assertTrue(notes { it }.contains(bestNone))
+        assertFalse(notes { it }.any { it.contains("äldre dygn") })
+        val all = notes { it.copy(bestDays = it.days) }
+        assertTrue(all.contains("SpotNavs rader räknas med bästa möjliga inställningar för ditt batteri."))
+        assertFalse(all.contains(bestNone))
+        val some = notes { it.copy(bestDays = 3, bestNeeds = "phase_hold", olderDays = 2) }
+        assertTrue(some.contains("SpotNavs rader räknas med bästa möjliga inställningar för ditt batteri för tre av dygnen, de andra med inställningarna som gällde då."))
+        assertTrue(some.any { it.startsWith("För att SpotNav ska ladda så på riktigt behöver anläggningens egen importgräns") })
+        assertTrue(some.contains("två äldre dygn är inte med: SpotNavs rader räknades då med en begränsning som inte gäller längre, och de dygnen går inte att räkna om."))
+        // Without SpotNav's rows nothing is said about them.
+        val none = notes { it.copy(savings = it.savings + ("balanced" to null) + ("max_profit" to null)) }
+        assertFalse(none.contains(bestNone))
     }
 
     @Test fun aDayHasItsMidnightNoteItsForecastErrorsAndNoDayByDayList() {
@@ -515,6 +582,13 @@ class HouseDetailsTest {
             val partial = month.review!!.perfect!!.copy(days = 0, partial = 2, saving = null, shares = none, savings = none, work = none + ("perfect" to null))
             val shown = said(sections(month.copy(review = month.review!!.copy(perfect = partial), buckets = month.buckets.map { it.copy(batterySaving = -5.0) }), language, withHouse = true))
             shown.forEach { assertFalse("$language: $it", it.contains(Regex("\\{\\w+\\}"))) }
+            // The best settings' notes and the older days left out.
+            val best = month.review!!.perfect!!
+            for (change in listOf(best.copy(bestDays = best.days, bestNeeds = "accepted"), best.copy(bestDays = 2, bestNeeds = "phase_hold", olderDays = 3))) {
+                said(sections(month.copy(review = month.review!!.copy(perfect = change)), language)).forEach {
+                    assertFalse("$language: $it", it.contains(Regex("\\{\\w+\\}")) || it.contains(Regex("\\b(hist|perfect|house)\\.[a-z]")))
+                }
+            }
         }
         // The count words: one and many, in every language.
         for (language in CardStringsXml.LANGUAGES) {

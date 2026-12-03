@@ -40,9 +40,12 @@
       "last": "2026-11-12",
       "own_saving": 4530.0,
       "perfect": {
+        "best_days": 0,
+        "best_needs": null,
         "clamped": [],
         "days": 7,
         "mode": "balanced",
+        "older_days": 0,
         "partial": 0,
         "provisional": 1,
         "rules": "max_profit",
@@ -125,6 +128,7 @@
         ]
       ]
     },
+    "size_learning": null,
     "soc_pct": 48.3,
     "soc_review": {
       "big_under_share": 0.0,
@@ -1314,6 +1318,7 @@
     "major_unit": "kr",
     "minor_unit": "öre"
   },
+  "safety": [],
   "saving": {
     "battery": null,
     "battery_share": 0.0,

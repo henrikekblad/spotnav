@@ -1056,7 +1056,15 @@
   <string name="card_house_loading" formatted="false">Leser huset…</string>
   <string name="card_house_failed" formatted="false">Huset kunne ikke leses.</string>
   <string name="card_house_saving_waiting" formatted="false">Batteriplanen har ikke kjørt ennå.</string>
-  <string name="card_house_saving_no_plan" formatted="false">Ingen batteriplan akkurat nå; detaljene viser hva som mangler.</string>
+  <string name="card_house_saving_no_plan" formatted="false">Ingen batteriplan akkurat nå.</string>
+  <string name="card_house_no_plan_no_soc" formatted="false">Ingen batteriplan: batteriets nivå kan ikke leses.</string>
+  <string name="card_house_no_plan_no_capacity" formatted="false">Ingen batteriplan ennå: SpotNav lærer batteriets størrelse av hvordan nivået endrer seg når det lader og lader ut.</string>
+  <string name="card_house_no_plan_no_capacity_runs" formatted="false">Ingen batteriplan ennå: SpotNav lærer batteriets størrelse av hvordan nivået endrer seg når det lader og lader ut ({runs} av {needed} kjøringer på minst 20 %).</string>
+  <string name="card_house_no_plan_no_rated_power" formatted="false">Ingen batteriplan ennå: batteriets effekt kan ikke leses; SpotNav lærer den når batteriet lader og lader ut.</string>
+  <string name="card_house_no_plan_no_prices" formatted="false">Ingen batteriplan: det finnes ingen strømpriser for de kommende timene.</string>
+  <string name="card_house_no_plan_no_fees" formatted="false">Ingen batteriplan: strømpris-enheten har ingen avgifter satt.</string>
+  <string name="card_house_no_plan_no_house_forecast" formatted="false">Ingen batteriplan ennå: husets forbruk kan ikke forutsies ennå.</string>
+  <string name="card_house_no_plan_failed" formatted="false">Ingen batteriplan: planen kunne ikke lages. En feilsøkingsrapport (tannhjulet → Støtte) viser hvorfor.</string>
   <string name="card_house_compare_own" formatted="false">Batteriets egen styring</string>
   <string name="card_house_plan_next" formatted="false">Batteriet {act} til {time}, deretter {then}.</string>
   <string name="card_house_plan_whole" formatted="false">Batteriet {act} så langt planen rekker.</string>
@@ -1445,6 +1453,15 @@
   <string name="card_perfect_work_note" formatted="false">Sykluser: utladede kWh delt på batteriets kapasitet. Vekslinger: mellom lading og utlading. Fra og til nettet: kWh batteriet ladet fra nettet og solgte til det.</string>
   <string name="card_perfect_temperature_one" formatted="false">Battericeller: snitt {mean}, høyest {max}, {minutes} min over 30 °C ({days} døgn).</string>
   <string name="card_perfect_temperature_other" formatted="false">Battericeller: snitt {mean}, høyest {max}, {minutes} min over 30 °C ({days} døgn).</string>
+  <string name="card_perfect_best" formatted="false">SpotNavs rader regnes med best mulige innstillinger for batteriet ditt.</string>
+  <string name="card_perfect_best_some" formatted="false">SpotNavs rader regnes med best mulige innstillinger for batteriet ditt for {days} av døgnene, de andre med innstillingene som gjaldt da.</string>
+  <string name="card_perfect_needs_phase_hold" formatted="false">For at SpotNav skal lade slik på ordentlig, må anleggets egen importgrense beskytte sikringen: slå på «Importgrensen virker» i batteriinnstillingene.</string>
+  <string name="card_perfect_needs_accepted" formatted="false">For at SpotNav skal lade slik på ordentlig, må du godta risikoen hvis Home Assistant stopper, i batteriinnstillingene.</string>
+  <string name="card_perfect_best_none" formatted="false">SpotNavs rader ble regnet med innstillingene som gjaldt da, før best mulige innstillinger, og kan derfor være for lave.</string>
+  <string name="card_perfect_older" formatted="false">{days} eldre døgn er ikke med: SpotNavs rader ble da regnet med en begrensning som ikke gjelder lenger, og de døgnene kan ikke regnes om.</string>
+  <string name="card_perfect_heading_recent" formatted="false">Andel av perfekt, de siste {days} døgnene</string>
+  <string name="card_perfect_heading_day" formatted="false">Andel av perfekt, denne dagen</string>
+  <string name="card_perfect_recent_note" formatted="false">En enkelt dag svinger med hva neste dags priser gjør med energien som er igjen ved midnatt. Flere døgn sammen sier mer.</string>
   <string name="card_house_saving_details_head" formatted="false">Det SpotNav sparte, sammenlignes med:</string>
   <string name="card_house_saving_details_battery" formatted="false">Batteri: det batteriet tjente mens SpotNav styrte det.</string>
   <string name="card_house_saving_details_battery_own" formatted="false">Batteri: det gikk på egen styring, så det det tjente er dets eget og regnes ikke som SpotNavs.</string>

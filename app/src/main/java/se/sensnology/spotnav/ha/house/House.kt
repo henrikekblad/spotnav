@@ -90,12 +90,17 @@ internal data class House(
         val horizonEnd: Instant?,
         val now: Now?,
         /** The battery's round-trip efficiency (%) and whether it was learnt; `null` from a Home Assistant before it. */
-        val roundTrip: RoundTrip? = null
+        val roundTrip: RoundTrip? = null,
+        /** While the plan waits for the battery's size to be learnt ([reason] `no_capacity`): the runs in hand and the
+         * runs needed; `null` otherwise and from a Home Assistant before it. */
+        val sizeLearning: SizeLearning? = null
     ) {
         /** The action SpotNav's control runs (`null`: none) and the measured power (kW, + charging). */
         data class Now(val action: String?, val powerKw: Double?)
 
         data class RoundTrip(val pct: Double, val learned: Boolean)
+
+        data class SizeLearning(val runs: Int, val needed: Int)
     }
 
     /** The day's money in the minor unit. */
@@ -299,6 +304,11 @@ internal object HouseRead {
             roundTrip = additive(json, "round_trip", null) { value ->
                 objOrNull(value, "battery.round_trip")?.let {
                     House.Battery.RoundTrip(pct = number(it.opt("pct"), "round_trip.pct"), learned = flag(it.opt("learned"), "round_trip.learned"))
+                }
+            },
+            sizeLearning = additive(json, "size_learning", null) { value ->
+                objOrNull(value, "battery.size_learning")?.let {
+                    House.Battery.SizeLearning(runs = count(it.opt("runs"), "size_learning.runs"), needed = count(it.opt("needed"), "size_learning.needed"))
                 }
             }
         )
