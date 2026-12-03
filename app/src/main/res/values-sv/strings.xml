@@ -1056,7 +1056,15 @@
   <string name="card_house_loading" formatted="false">Läser huset…</string>
   <string name="card_house_failed" formatted="false">Huset kunde inte läsas.</string>
   <string name="card_house_saving_waiting" formatted="false">Batteriplanen har inte körts än.</string>
-  <string name="card_house_saving_no_plan" formatted="false">Ingen batteriplan just nu; detaljerna visar vad som saknas.</string>
+  <string name="card_house_saving_no_plan" formatted="false">Ingen batteriplan just nu.</string>
+  <string name="card_house_no_plan_no_soc" formatted="false">Ingen batteriplan: batteriets laddnivå går inte att läsa.</string>
+  <string name="card_house_no_plan_no_capacity" formatted="false">Ingen batteriplan än: SpotNav lär sig batteriets storlek av hur laddnivån rör sig när det laddar och laddar ur.</string>
+  <string name="card_house_no_plan_no_capacity_runs" formatted="false">Ingen batteriplan än: SpotNav lär sig batteriets storlek av hur laddnivån rör sig när det laddar och laddar ur ({runs} av {needed} körningar på minst 20 %).</string>
+  <string name="card_house_no_plan_no_rated_power" formatted="false">Ingen batteriplan än: batteriets effekt går inte att läsa; SpotNav lär sig den när batteriet laddar och laddar ur.</string>
+  <string name="card_house_no_plan_no_prices" formatted="false">Ingen batteriplan: det finns inga elpriser för de kommande timmarna.</string>
+  <string name="card_house_no_plan_no_fees" formatted="false">Ingen batteriplan: elpris-enheten saknar avgifter.</string>
+  <string name="card_house_no_plan_no_house_forecast" formatted="false">Ingen batteriplan än: husets förbrukning går inte att förutsäga än.</string>
+  <string name="card_house_no_plan_failed" formatted="false">Ingen batteriplan: planen gick inte att göra. En felsökningsrapport (kugghjulet → Support) visar varför.</string>
   <string name="card_house_compare_own" formatted="false">Batteriets egen styrning</string>
   <string name="card_house_plan_next" formatted="false">Batteriet {act} till {time}, sedan {then}.</string>
   <string name="card_house_plan_whole" formatted="false">Batteriet {act} så långt planen räcker.</string>

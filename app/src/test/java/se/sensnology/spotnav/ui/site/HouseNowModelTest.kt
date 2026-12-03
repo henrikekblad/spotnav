@@ -254,7 +254,7 @@ class HouseNowModelTest {
         assertTrue(HouseNowModel.planSentence(text("en"), free, now)!!.startsWith("Only testing so far · SpotNav would cover the house and store the sun until 18:00"))
         assertEquals("Batteriplanen har inte körts än.", HouseNowModel.planSentence(text(), answer.battery { it.copy(status = "waiting") }, now))
         assertEquals(
-            "Ingen batteriplan just nu; detaljerna visar vad som saknas.",
+            "Ingen batteriplan just nu.",
             HouseNowModel.planSentence(text(), answer.battery { it.copy(status = "no_plan") }, now)
         )
         // Another brand's own control has no name of its own.
@@ -264,6 +264,49 @@ class HouseNowModelTest {
         )
         // No battery, no sentence.
         assertNull(HouseNowModel.planSentence(text(), house("house_learning.json"), now))
+    }
+
+    @Test fun withoutAPlanTheSentenceSaysWhyAndTheRunsWhileTheSizeIsLearnt() {
+        val answer = house()
+        assertNull(answer.battery!!.sizeLearning)
+        fun said(reason: String?, learning: House.Battery.SizeLearning? = null, language: String = "sv") =
+            HouseNowModel.planSentence(text(language), answer.battery { it.copy(status = "no_plan", reason = reason, sizeLearning = learning) }, now)
+        assertEquals("Ingen batteriplan: batteriets laddnivå går inte att läsa.", said("no_soc"))
+        assertEquals("Ingen batteriplan: elpris-enheten saknar avgifter.", said("no_fees"))
+        assertEquals(
+            "Ingen batteriplan än: SpotNav lär sig batteriets storlek av hur laddnivån rör sig när det laddar och laddar ur.",
+            said("no_capacity")
+        )
+        assertEquals(
+            "No battery plan yet: SpotNav is learning the battery's size from how its level moves as it charges and discharges (2 of 3 runs of at least 20 %).",
+            said("no_capacity", House.Battery.SizeLearning(2, 3), "en")
+        )
+        // More runs than needed are said as the runs needed.
+        assertTrue(said("no_capacity", House.Battery.SizeLearning(5, 3))!!.endsWith("(3 av 3 körningar på minst 20 %)."))
+        // The runs belong to the size only.
+        assertEquals("Ingen batteriplan: det finns inga elpriser för de kommande timmarna.", said("no_prices", House.Battery.SizeLearning(1, 3)))
+        val failed = "Ingen batteriplan: planen gick inte att göra. En felsökningsrapport (kugghjulet → Support) visar varför."
+        assertEquals(failed, said("failed"))
+        assertEquals(failed, said("invalid_input:soc_range"))
+        // No reason, or one a newer Home Assistant names: the plain line.
+        assertEquals("Ingen batteriplan just nu.", said(null))
+        assertEquals("Ingen batteriplan just nu.", said("later"))
+        for (language in CardStringsXml.LANGUAGES) {
+            for (reason in listOf("no_soc", "no_capacity", "no_rated_power", "no_prices", "no_fees", "no_house_forecast", "failed", "invalid_input:x", null)) {
+                val line = said(reason, House.Battery.SizeLearning(1, 3).takeIf { reason == "no_capacity" }, language)!!
+                assertFalse("$language $reason: $line", "{" in line || "house." in line)
+            }
+        }
+    }
+
+    @Test fun theSizeBeingLearntIsDecodedAndAbsentFromAnOlderHomeAssistant() {
+        val json = HaFixtures.json("house/villa_battery_sun.json")
+        json.getJSONObject("battery").put("size_learning", org.json.JSONObject().put("runs", 1).put("needed", 3))
+        assertEquals(House.Battery.SizeLearning(1, 3), (HouseRead.decode(json) as SiteRead.Read).value.battery!!.sizeLearning)
+        json.getJSONObject("battery").remove("size_learning")
+        assertNull((HouseRead.decode(json) as SiteRead.Read).value.battery!!.sizeLearning)
+        json.getJSONObject("battery").put("size_learning", org.json.JSONObject().put("runs", "one").put("needed", 3))
+        assertTrue(HouseRead.decode(json) is SiteRead.Failed)
     }
 
     @Test fun aChangeOnAnotherDayIsToldWithItsDayAndAPlanOfOneRunIsToldWhole() {

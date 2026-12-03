@@ -501,6 +501,27 @@ internal object HouseNowModel {
         return if (same) text.clock(at, zone) else "${text.dayCue(at, zone)} ${text.clock(at, zone)}"
     }
 
+    /** Why the plan has no plan, by the backend's reason (`battery/plan_shadow.py` `NO_*`, `invalid_input:<code>`). */
+    private val NO_PLAN_REASONS = setOf("no_soc", "no_capacity", "no_rated_power", "no_prices", "no_fees", "no_house_forecast", "failed")
+
+    /** The line for a battery without a plan: its reason, with the runs learnt while the size is learnt (the card's `noPlanSentence`). */
+    fun noPlanSentence(text: SiteText, battery: House.Battery): String {
+        val words = text.words
+        val reason = battery.reason.orEmpty()
+        val learning = battery.sizeLearning
+        if (reason == "no_capacity" && learning != null) {
+            return words.say(
+                "house.noPlan.no_capacity_runs",
+                "runs" to minOf(learning.runs, learning.needed).toString(), "needed" to learning.needed.toString()
+            )
+        }
+        return when {
+            reason.startsWith("invalid_input:") -> words.say("house.noPlan.failed")
+            reason in NO_PLAN_REASONS -> words.say("house.noPlan.$reason")
+            else -> words.say("house.saving.noPlan")
+        }
+    }
+
     /**
      * The Now tab's sentence: what the battery does now and until when, then what comes next; while SpotNav does not
      * control the battery, who does and what SpotNav would do. `null` without a battery or anything to say.
@@ -509,7 +530,7 @@ internal object HouseNowModel {
         val words = text.words
         val battery = house.battery ?: return null
         if (battery.status == "waiting") return words.say("house.saving.waiting")
-        if (battery.status == "no_plan") return words.say("house.saving.noPlan")
+        if (battery.status == "no_plan") return noPlanSentence(text, battery)
         val runs = planRuns(house, now)
         val controlling = battery.control == "on"
         val verb = if (controlling) "act" else "inf"
