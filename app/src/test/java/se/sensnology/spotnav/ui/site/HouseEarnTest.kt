@@ -109,7 +109,8 @@ class HouseEarnTest {
         val all = bars(day)!!
         assertEquals(24, all.size)
         assertEquals(listOf(listOf("car") to 0), lanes(all[22]))
-        assertEquals("22:00: Bil 3,00 kr", all[22].words)
+        // A past day's hours have the sun's value too, 0 at night: said, not drawn.
+        assertEquals("22:00: Bil 3,00 kr · Sol 0 kr", all[22].words)
         assertEquals(listOf(listOf("own") to 0), lanes(all[17]))
         // 07:00: the battery gave back below what it was stored at: a negative part, below the line.
         assertTrue(all[7].lanes.single().single().value < 0)
@@ -161,7 +162,7 @@ class HouseEarnTest {
         val past = running.copy(today = day.date.plusDays(5))
         assertEquals("Dagen är inte granskad, så vad batteriet sparade mot inget batteri är inte känt.", HouseEarn.notes(text(), past, emptySet(), day.money)[1])
         // An older day: its hours are no longer kept, its sums are.
-        val old = day.copy(buckets = day.buckets.map { it.copy(saving = null, savingCar = null, ownBattery = null) }, today = day.date.plusDays(5))
+        val old = day.copy(buckets = day.buckets.map { it.copy(saving = null, savingCar = null, ownBattery = null, sunGave = null) }, today = day.date.plusDays(5))
         assertNull(bars(old))
         assertEquals(1285.0, HouseEarn.total(old, setOf("sun"))!!, 0.0)
         // The sun is a whole day's figure, like the heat: it does not make up for the hours.
@@ -183,11 +184,15 @@ class HouseEarnTest {
         assertTrue(day12.words, day12.words.contains(" · Sol 7,00 kr"))
         assertTrue(HouseEarn.notes(text(), month, emptySet(), month.money).last().startsWith("Solens del är solenergin huset använde"))
         assertFalse(HouseEarn.notes(text(), month, setOf("sun"), month.money).joinToString(" ").contains("Solens del"))
-        // A battery site's day: the sun is a whole day's figure, in the headline and its toggle, said once in the notes.
+        // A battery site's past day: the sun in each hour's bar from the hour's meters, so no whole-day wording.
         val day = history("villa_day.json")
         assertTrue(EarnPart.SUN in HouseEarn.parts(day))
-        assertTrue(bars(day)!!.none { bar -> bar.lanes.flatten().any { it.series == "sun" } })
-        assertTrue(HouseEarn.notes(text(), day, emptySet(), day.money).last().endsWith("Den gäller hela dagen och ritas inte per timme."))
+        assertEquals(4, bars(day)!!.count { bar -> bar.lanes.flatten().any { it.series == "sun" } })
+        assertFalse(HouseEarn.notes(text(), day, emptySet(), day.money).last().endsWith("Den gäller hela dagen och ritas inte per timme."))
+        // Without the hours' figures (an older Home Assistant), the whole day's wording.
+        val whole = day.copy(buckets = day.buckets.map { it.copy(sunGave = null) })
+        assertTrue(bars(whole)!!.none { bar -> bar.lanes.flatten().any { it.series == "sun" } })
+        assertTrue(HouseEarn.notes(text(), whole, emptySet(), whole.money).last().endsWith("Den gäller hela dagen och ritas inte per timme."))
         // A site without a battery: the sun in each hour's bar, so no whole-day wording.
         val solar = history("solar_alone_day.json")
         assertEquals(listOf(EarnPart.SUN), HouseEarn.parts(solar))
