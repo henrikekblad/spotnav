@@ -1466,6 +1466,15 @@
   <string name="card_perfect_work_note" formatted="false">Cycles: kWh discharged over the battery\'s capacity. Switches: between charging and discharging. From and to the grid: kWh the battery charged from the grid and sold to it.</string>
   <string name="card_perfect_temperature_one" formatted="false">Battery cells: mean {mean}, highest {max}, {minutes} min above 30 °C ({days} day).</string>
   <string name="card_perfect_temperature_other" formatted="false">Battery cells: mean {mean}, highest {max}, {minutes} min above 30 °C ({days} days).</string>
+  <string name="card_perfect_best" formatted="false">SpotNav\'s rows are worked out with the best possible settings for your battery.</string>
+  <string name="card_perfect_best_some" formatted="false">SpotNav\'s rows are worked out with the best possible settings for your battery on {days} of the days, the others with the settings in place then.</string>
+  <string name="card_perfect_needs_phase_hold" formatted="false">For SpotNav to charge like this for real, the plant\'s own import limit must guard the fuse: turn on \"The import limit acts\" in the battery settings.</string>
+  <string name="card_perfect_needs_accepted" formatted="false">For SpotNav to charge like this for real, accept the risk if Home Assistant stops, in the battery settings.</string>
+  <string name="card_perfect_best_none" formatted="false">SpotNav\'s rows were worked out with the settings in place then, before the best possible settings, so they may be too low.</string>
+  <string name="card_perfect_older" formatted="false">{days} older days are left out: SpotNav\'s rows were worked out then under a limit that no longer applies, and those days cannot be worked out again.</string>
+  <string name="card_perfect_heading_recent" formatted="false">Share of perfect, last {days} days</string>
+  <string name="card_perfect_heading_day" formatted="false">Share of perfect, this day</string>
+  <string name="card_perfect_recent_note" formatted="false">A single day swings with what the next day\'s prices make of the energy left at midnight. Several days together say more.</string>
   <string name="card_house_saving_details_head" formatted="false">What SpotNav saved is compared with:</string>
   <string name="card_house_saving_details_battery" formatted="false">Battery: what it earned while SpotNav controlled it.</string>
   <string name="card_house_saving_details_battery_own" formatted="false">Battery: it ran under its own control, so what it earned is its own and not counted as SpotNav\'s.</string>

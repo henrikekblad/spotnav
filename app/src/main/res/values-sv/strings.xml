@@ -1453,6 +1453,15 @@
   <string name="card_perfect_work_note" formatted="false">Cykler: urladdade kWh delat med batteriets kapacitet. Växlingar: mellan laddning och urladdning. Från och till nätet: kWh som batteriet laddade från nätet och sålde till det.</string>
   <string name="card_perfect_temperature_one" formatted="false">Battericeller: medel {mean}, högst {max}, {minutes} min över 30 °C ({days} dygn).</string>
   <string name="card_perfect_temperature_other" formatted="false">Battericeller: medel {mean}, högst {max}, {minutes} min över 30 °C ({days} dygn).</string>
+  <string name="card_perfect_best" formatted="false">SpotNavs rader räknas med bästa möjliga inställningar för ditt batteri.</string>
+  <string name="card_perfect_best_some" formatted="false">SpotNavs rader räknas med bästa möjliga inställningar för ditt batteri för {days} av dygnen, de andra med inställningarna som gällde då.</string>
+  <string name="card_perfect_needs_phase_hold" formatted="false">För att SpotNav ska ladda så på riktigt behöver anläggningens egen importgräns skydda säkringen: slå på ”Importgränsen verkar” i batteriinställningarna.</string>
+  <string name="card_perfect_needs_accepted" formatted="false">För att SpotNav ska ladda så på riktigt behöver du godkänna risken om Home Assistant stannar, i batteriinställningarna.</string>
+  <string name="card_perfect_best_none" formatted="false">SpotNavs rader räknades med inställningarna som gällde då, före bästa möjliga inställningar, och kan därför vara för låga.</string>
+  <string name="card_perfect_older" formatted="false">{days} äldre dygn är inte med: SpotNavs rader räknades då med en begränsning som inte gäller längre, och de dygnen går inte att räkna om.</string>
+  <string name="card_perfect_heading_recent" formatted="false">Andel av perfekt, de {days} senaste dygnen</string>
+  <string name="card_perfect_heading_day" formatted="false">Andel av perfekt, den här dagen</string>
+  <string name="card_perfect_recent_note" formatted="false">En enskild dag svänger med vad nästa dags priser gör av energin som finns kvar vid midnatt. Flera dygn tillsammans säger mer.</string>
   <string name="card_house_saving_details_head" formatted="false">Det SpotNav sparade jämförs med:</string>
   <string name="card_house_saving_details_battery" formatted="false">Batteri: det batteriet tjänade medan SpotNav styrde det.</string>
   <string name="card_house_saving_details_battery_own" formatted="false">Batteri: det styrdes av sig självt, så det det tjänade är dess eget och räknas inte som SpotNavs.</string>

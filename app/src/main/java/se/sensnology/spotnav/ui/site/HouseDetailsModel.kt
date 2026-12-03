@@ -18,6 +18,9 @@ internal sealed interface DetailBlock {
 
     data class Note(val text: String) : DetailBlock
 
+    /** A heading inside a section over the blocks that follow it (the week up to a day under Andel av perfekt). */
+    data class Subheading(val text: String) : DetailBlock
+
     /** A way's share of the perfect plan, a bar of [percent] (0 to 100, `null`: none) and its [figure]; [inForce] marks the chosen mode. */
     data class Share(val name: String, val inForce: String?, val percent: Double?, val figure: String, val muted: Boolean) : DetailBlock
 
@@ -339,17 +342,32 @@ internal object HouseDetails {
         }
     }
 
-    private fun perfectNotes(text: SiteText, perfect: HouseHistory.Perfect, singleDay: Boolean, own: String): List<DetailBlock.Note> {
+    /** The plain notes under the shares (the card's `perfectNotes`); [explain] false leaves out what perfect is (said once, under the day's own rows). */
+    private fun perfectNotes(text: SiteText, perfect: HouseHistory.Perfect, singleDay: Boolean, own: String, explain: Boolean = true): List<DetailBlock.Note> {
         val words = text.words
         val notes = mutableListOf<String>()
         if (onlyPartial(perfect)) {
             notes += if (singleDay) words.say("perfect.partialDay") else words.say("perfect.partialOnly.${text.form(perfect.partial)}", "days" to perfect.partial.toString())
             return notes.map { DetailBlock.Note(it) }
         }
-        notes += words.say(
-            when (perfect.rules) { "max_profit" -> "perfect.explainSell"; "no_sell" -> "perfect.explainNoSell"; else -> "perfect.explain" },
-            "mode" to words.say("house.mode.max_profit")
-        )
+        if (explain) {
+            notes += words.say(
+                when (perfect.rules) { "max_profit" -> "perfect.explainSell"; "no_sell" -> "perfect.explainNoSell"; else -> "perfect.explain" },
+                "mode" to words.say("house.mode.max_profit")
+            )
+        }
+        // SpotNav's rows are planned under the best grid charge rule the battery's brand can reach, not the site's own
+        // cap; where the site does not run that rule yet, one line says what it takes.
+        val spotnavRows = WAYS.any { it != "own" && it != "self_consumption" && perfect.savings[it] != null }
+        if (spotnavRows && perfect.bestDays > 0) {
+            notes += if (perfect.bestDays >= perfect.days) words.say("perfect.best")
+            else words.say("perfect.bestSome", "days" to dayCount(text, perfect.bestDays))
+            perfect.bestNeeds?.let { notes += words.say("perfect.needs.$it") }
+        } else if (spotnavRows && perfect.days > 0) {
+            // Every day ran under the cap the site had then (before the best rule): its rows may be too low.
+            notes += words.say("perfect.bestNone")
+        }
+        if (perfect.olderDays > 0) notes += words.say("perfect.older", "days" to dayCount(text, perfect.olderDays))
         if (singleDay) notes += words.say("perfect.midnight")
         if (perfect.provisional > 0) {
             notes += if (singleDay) words.say("perfect.provisionalDay")
@@ -407,6 +425,10 @@ internal object HouseDetails {
         if (reviewed == null || !hasPerfect(perfect) || onlyPartial(perfect!!)) return null
         val words = text.words
         val blocks = mutableListOf<DetailBlock>()
+        // A day's share swings with what the next day's prices make of the energy left at midnight: the week up to it first.
+        val recent = reviewed.perfectRecent?.takeIf { answer.period == HistoryKind.DAY }
+        val withRecent = recent != null && hasPerfect(recent) && !onlyPartial(recent) && recent.days > perfect.days
+        if (withRecent) blocks += recentPerfect(text, recent!!, reviewed.mode, answer.money, own)
         blocks += perfectRows(text, perfect, reviewed.mode, answer.money, own)
         // The figures first, then every word about them together.
         val table = perfectTable(text, perfect, answer.money, own)
@@ -429,8 +451,16 @@ internal object HouseDetails {
             )
         }
         perfectTemperature(text, perfect)?.let { blocks += it }
-        return HouseDetailSection("perfect", words.say("perfect.headingPeriod"), blocks)
+        return HouseDetailSection("perfect", words.say(if (withRecent) "perfect.headingDay" else "perfect.headingPeriod"), blocks)
     }
+
+    /** The week up to a day (`perfect_recent`): its rows under their own heading, the notes about its days, and why a
+     * single day swings; the day's own rows follow under the section's heading ("this day"). */
+    private fun recentPerfect(text: SiteText, recent: HouseHistory.Perfect, inForce: String?, money: House.Money?, own: String): List<DetailBlock> =
+        listOf(DetailBlock.Subheading(text.words.say("perfect.headingRecent", "days" to recent.days.toString()))) +
+            perfectRows(text, recent, inForce, money, own) +
+            perfectNotes(text, recent, singleDay = false, own = own, explain = false) +
+            DetailBlock.Note(text.words.say("perfect.recentNote"))
 
     /** Before the first whole day with a perfect plan: SpotNav's modes and the battery's own way against plain self-consumption. */
     private fun modesSection(text: SiteText, answer: HouseHistory, own: String): HouseDetailSection? {

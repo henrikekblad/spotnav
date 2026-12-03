@@ -1461,6 +1461,15 @@
   <string name="card_perfect_work_note" formatted="false">Ciclos: kWh descargados divididos por la capacidad de la batería. Cambios: entre carga y descarga. De y a la red: kWh que la batería cargó de la red y le vendió.</string>
   <string name="card_perfect_temperature_one" formatted="false">Celdas de la batería: media {mean}, máxima {max}, {minutes} min por encima de 30 °C ({days} día).</string>
   <string name="card_perfect_temperature_other" formatted="false">Celdas de la batería: media {mean}, máxima {max}, {minutes} min por encima de 30 °C ({days} días).</string>
+  <string name="card_perfect_best" formatted="false">Las filas de SpotNav se calculan con los mejores ajustes posibles para tu batería.</string>
+  <string name="card_perfect_best_some" formatted="false">Las filas de SpotNav se calculan con los mejores ajustes posibles para tu batería en {days} de los días, los demás con los ajustes de entonces.</string>
+  <string name="card_perfect_needs_phase_hold" formatted="false">Para que SpotNav cargue así de verdad, el propio límite de importación de la instalación debe proteger el fusible: activa «El límite de importación actúa» en los ajustes de la batería.</string>
+  <string name="card_perfect_needs_accepted" formatted="false">Para que SpotNav cargue así de verdad, acepta el riesgo si Home Assistant se detiene, en los ajustes de la batería.</string>
+  <string name="card_perfect_best_none" formatted="false">Las filas de SpotNav se calcularon con los ajustes de entonces, antes de los mejores ajustes posibles, así que pueden ser demasiado bajas.</string>
+  <string name="card_perfect_older" formatted="false">{days} días más antiguos no cuentan: las filas de SpotNav se calcularon entonces con un límite que ya no se aplica, y esos días no se pueden volver a calcular.</string>
+  <string name="card_perfect_heading_recent" formatted="false">Parte del perfecto, últimos {days} días</string>
+  <string name="card_perfect_heading_day" formatted="false">Parte del perfecto, este día</string>
+  <string name="card_perfect_recent_note" formatted="false">Un solo día varía según lo que los precios del día siguiente hacen con la energía que queda a medianoche. Varios días juntos dicen más.</string>
   <string name="card_house_saving_details_head" formatted="false">Lo que SpotNav ahorró se compara con:</string>
   <string name="card_house_saving_details_battery" formatted="false">Batería: lo que ganó mientras SpotNav la controlaba.</string>
   <string name="card_house_saving_details_battery_own" formatted="false">Batería: funcionó con su propio control, así que lo que ganó es suyo y no cuenta como ahorro de SpotNav.</string>

@@ -1453,6 +1453,15 @@
   <string name="card_perfect_work_note" formatted="false">Cykler: afladede kWh delt med batteriets kapacitet. Skift: mellem opladning og afladning. Fra og til nettet: kWh, som batteriet ladede fra nettet og solgte til det.</string>
   <string name="card_perfect_temperature_one" formatted="false">Battericeller: gennemsnit {mean}, højest {max}, {minutes} min over 30 °C ({days} døgn).</string>
   <string name="card_perfect_temperature_other" formatted="false">Battericeller: gennemsnit {mean}, højest {max}, {minutes} min over 30 °C ({days} døgn).</string>
+  <string name="card_perfect_best" formatted="false">SpotNavs rækker regnes med de bedst mulige indstillinger for dit batteri.</string>
+  <string name="card_perfect_best_some" formatted="false">SpotNavs rækker regnes med de bedst mulige indstillinger for dit batteri for {days} af døgnene, de andre med de indstillinger, der gjaldt da.</string>
+  <string name="card_perfect_needs_phase_hold" formatted="false">For at SpotNav kan lade sådan i virkeligheden, skal anlæggets egen importgrænse beskytte sikringen: slå »Importgrænsen virker« til i batteriindstillingerne.</string>
+  <string name="card_perfect_needs_accepted" formatted="false">For at SpotNav kan lade sådan i virkeligheden, skal du acceptere risikoen hvis Home Assistant stopper, i batteriindstillingerne.</string>
+  <string name="card_perfect_best_none" formatted="false">SpotNavs rækker blev regnet med de indstillinger, der gjaldt dengang, før de bedst mulige indstillinger, og kan derfor være for lave.</string>
+  <string name="card_perfect_older" formatted="false">{days} ældre døgn er ikke med: SpotNavs rækker blev dengang regnet med en begrænsning, der ikke gælder længere, og de døgn kan ikke regnes om.</string>
+  <string name="card_perfect_heading_recent" formatted="false">Andel af perfekt, de seneste {days} døgn</string>
+  <string name="card_perfect_heading_day" formatted="false">Andel af perfekt, denne dag</string>
+  <string name="card_perfect_recent_note" formatted="false">En enkelt dag svinger med, hvad næste dags priser gør ved energien, der er tilbage ved midnat. Flere døgn sammen siger mere.</string>
   <string name="card_house_saving_details_head" formatted="false">Det SpotNav sparede, sammenlignes med:</string>
   <string name="card_house_saving_details_battery" formatted="false">Batteri: det batteriet tjente, mens SpotNav styrede det.</string>
   <string name="card_house_saving_details_battery_own" formatted="false">Batteri: det kørte på egen styring, så det, det tjente, er dets eget og regnes ikke som SpotNavs.</string>

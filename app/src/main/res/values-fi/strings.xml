@@ -1453,6 +1453,15 @@
   <string name="card_perfect_work_note" formatted="false">Syklit: puretut kWh jaettuna akun kapasiteetilla. Vaihdot: latauksen ja purun välillä. Verkosta ja verkkoon: kWh, jotka akku latasi verkosta ja myi sinne.</string>
   <string name="card_perfect_temperature_one" formatted="false">Akkukennot: keskiarvo {mean}, korkein {max}, {minutes} min yli 30 °C ({days} vrk).</string>
   <string name="card_perfect_temperature_other" formatted="false">Akkukennot: keskiarvo {mean}, korkein {max}, {minutes} min yli 30 °C ({days} vrk).</string>
+  <string name="card_perfect_best" formatted="false">SpotNavin rivit lasketaan akullesi parhailla mahdollisilla asetuksilla.</string>
+  <string name="card_perfect_best_some" formatted="false">SpotNavin rivit lasketaan akullesi parhailla mahdollisilla asetuksilla {days} vuorokautena, muut silloin voimassa olleilla asetuksilla.</string>
+  <string name="card_perfect_needs_phase_hold" formatted="false">Jotta SpotNav lataisi näin oikeasti, laitteiston oman tuontirajan on suojattava sulake: ota ”Tuontiraja toimii” käyttöön akun asetuksissa.</string>
+  <string name="card_perfect_needs_accepted" formatted="false">Jotta SpotNav lataisi näin oikeasti, hyväksy riski Home Assistantin pysähtymisestä akun asetuksissa.</string>
+  <string name="card_perfect_best_none" formatted="false">SpotNavin rivit laskettiin silloin voimassa olleilla asetuksilla, ennen parhaita mahdollisia asetuksia, joten ne voivat olla liian matalia.</string>
+  <string name="card_perfect_older" formatted="false">{days} vanhempaa vuorokautta ei ole mukana: SpotNavin rivit laskettiin silloin rajoituksella, joka ei ole enää voimassa, eikä niitä vuorokausia voi laskea uudelleen.</string>
+  <string name="card_perfect_heading_recent" formatted="false">Osuus täydellisestä, viimeiset {days} vuorokautta</string>
+  <string name="card_perfect_heading_day" formatted="false">Osuus täydellisestä, tämä päivä</string>
+  <string name="card_perfect_recent_note" formatted="false">Yksittäinen päivä heilahtelee sen mukaan, mitä seuraavan päivän hinnat tekevät keskiyöllä jäljellä olevalle energialle. Useampi vuorokausi yhdessä kertoo enemmän.</string>
   <string name="card_house_saving_details_head" formatted="false">SpotNavin säästöä verrataan:</string>
   <string name="card_house_saving_details_battery" formatted="false">Akku: mitä se ansaitsi SpotNavin ohjatessa sitä.</string>
   <string name="card_house_saving_details_battery_own" formatted="false">Akku: se toimi omalla ohjauksellaan, joten sen ansio on sen omaa eikä sitä lasketa SpotNavin säästöksi.</string>

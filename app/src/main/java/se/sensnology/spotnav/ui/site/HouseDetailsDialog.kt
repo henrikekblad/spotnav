@@ -104,6 +104,7 @@ internal class HouseDetailsDialog(
         is DetailBlock.Bars -> bars(section, block)
         is DetailBlock.Figure -> row(block.name, block.value, block.muted)
         is DetailBlock.Note -> note(block.text)
+        is DetailBlock.Subheading -> subheading(block.text)
         is DetailBlock.Share -> share(block)
         is DetailBlock.Table -> table(block)
         is DetailBlock.Ways -> ways(block)
@@ -218,14 +219,17 @@ internal class HouseDetailsDialog(
         }
     }
 
+    /** A heading inside a section, as the sources' heading. */
+    private fun subheading(text: String) = TextView(scope.context).apply {
+        textSize = 14f
+        setTextColor(scope.dark)
+        typeface = MEDIUM
+        this.text = text
+    }
+
     private fun sources(block: DetailBlock.Sources) = LinearLayout(scope.context).apply {
         orientation = LinearLayout.VERTICAL
-        addView(TextView(context).apply {
-            textSize = 14f
-            setTextColor(scope.dark)
-            typeface = MEDIUM
-            this.text = block.heading
-        }, wide().apply { topMargin = scope.dp(6) })
+        addView(subheading(block.heading), wide().apply { topMargin = scope.dp(6) })
         for (fact in block.facts) addView(note("• $fact"), wide().apply { topMargin = scope.dp(2) })
         for (line in block.notes) addView(note(line), wide().apply { topMargin = scope.dp(6) })
     }
