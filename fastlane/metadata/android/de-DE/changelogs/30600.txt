@@ -1,0 +1,5 @@
+Neu in 3.6:
+- Passend zu SpotNav für Home Assistant 3.0.0
+- Die Seite Jetzt sagt, warum der Speicher keinen Plan hat
+- Ertrag vergleicht SpotNav mit den bestmöglichen Einstellungen
+- Klarere Summen unter Ertrag

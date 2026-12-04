@@ -1,0 +1,5 @@
+Nytt i 3.6:
+- Følger SpotNav for Home Assistant 3.0.0
+- Siden Nå sier hvorfor batteriet ikke har en plan
+- Inntekt sammenligner SpotNav med best mulige innstillinger
+- Tydeligere summer under Inntekt

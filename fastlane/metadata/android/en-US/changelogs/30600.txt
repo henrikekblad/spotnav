@@ -1,0 +1,5 @@
+New in 3.6:
+- Follows SpotNav for Home Assistant 3.0.0
+- The Now page says why the battery has no plan
+- Earnings compares SpotNav with the best possible settings
+- Clearer sums under Earnings

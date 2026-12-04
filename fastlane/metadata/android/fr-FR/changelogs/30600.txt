@@ -1,0 +1,5 @@
+Nouveautés de la 3.6 :
+- Suit SpotNav pour Home Assistant 3.0.0
+- La page Maintenant dit pourquoi la batterie n'a pas de plan
+- Gains compare SpotNav aux meilleurs réglages possibles
+- Des totaux plus clairs sous Gains

@@ -1,0 +1,5 @@
+Nyt i 3.6:
+- Følger SpotNav til Home Assistant 3.0.0
+- Siden Nu fortæller, hvorfor batteriet ikke har en plan
+- Indtægt sammenligner SpotNav med de bedst mulige indstillinger
+- Tydeligere summer under Indtægt

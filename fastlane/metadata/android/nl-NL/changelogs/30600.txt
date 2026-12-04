@@ -1,0 +1,5 @@
+Nieuw in 3.6:
+- Volgt SpotNav voor Home Assistant 3.0.0
+- De pagina Nu zegt waarom de batterij geen plan heeft
+- Opbrengst vergelijkt SpotNav met de best mogelijke instellingen
+- Duidelijkere sommen onder Opbrengst

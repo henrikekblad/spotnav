@@ -1,0 +1,5 @@
+Uutta versiossa 3.6:
+- Seuraa SpotNav for Home Assistant 3.0.0 -versiota
+- Nyt-sivu kertoo, miksi akulla ei ole suunnitelmaa
+- Tuotto vertaa SpotNavia parhaisiin mahdollisiin asetuksiin
+- Selkeämmät summat Tuotto-kohdassa

@@ -1,0 +1,5 @@
+Novedades en 3.6:
+- Sigue a SpotNav para Home Assistant 3.0.0
+- La página Ahora dice por qué la batería no tiene plan
+- Ingresos compara SpotNav con los mejores ajustes posibles
+- Totales más claros en Ingresos
