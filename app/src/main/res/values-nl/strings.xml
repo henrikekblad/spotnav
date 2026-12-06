@@ -747,6 +747,11 @@
   <string name="card_demand_prices" formatted="false">{winter} / {summer} {unit} (winter / zomer)</string>
   <string name="card_demand_month" formatted="false">Deze maand: {kw} – {peaks}</string>
   <string name="card_demand_month_none" formatted="false">Nog geen piek deze maand</string>
+  <string name="card_demand_plans_keep_under" formatted="false">De plannen houden de piek onder {kw}</string>
+  <string name="card_demand_plans_top_one" formatted="false">Alleen getoond: bij één piek per maand sturen de plannen er niet op</string>
+  <string name="card_demand_plans_from" formatted="false">De plannen houden de piek laag vanaf {date}</string>
+  <string name="card_demand_plans_learning" formatted="false">De plannen houden de piek laag zodra twee weken gemeten zijn</string>
+  <string name="card_demand_plans_add_price" formatted="false">Voeg de prijs per kW toe, dan houden de plannen de piek laag</string>
   <string name="card_demand_reason_no_site" formatted="false">Wordt gemeten zodra de laadpaal bij een locatie met elektriciteitsmeter hoort.</string>
   <string name="card_demand_reason_needs_total_grid_power" formatted="false">Wordt gemeten zodra de locatie het totale netvermogen heeft.</string>
   <string name="card_demand_reason_unknown" formatted="false">Deze locatie kan het niet meten.</string>

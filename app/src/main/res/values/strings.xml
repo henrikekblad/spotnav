@@ -760,6 +760,11 @@
   <string name="card_demand_prices" formatted="false">{winter} / {summer} {unit} (winter / summer)</string>
   <string name="card_demand_month" formatted="false">This month: {kw} – {peaks}</string>
   <string name="card_demand_month_none" formatted="false">No peak yet this month</string>
+  <string name="card_demand_plans_keep_under" formatted="false">The plans keep the peak under {kw}</string>
+  <string name="card_demand_plans_top_one" formatted="false">Shown only: with a single peak a month, the plans do not steer by it</string>
+  <string name="card_demand_plans_from" formatted="false">The plans keep the peak low from {date}</string>
+  <string name="card_demand_plans_learning" formatted="false">The plans keep the peak low once two weeks are measured</string>
+  <string name="card_demand_plans_add_price" formatted="false">Add the price per kW and the plans keep the peak low</string>
   <string name="card_demand_reason_no_site" formatted="false">Measured once the charger is in a site with a grid meter.</string>
   <string name="card_demand_reason_needs_total_grid_power" formatted="false">Measured once the site has its total grid power.</string>
   <string name="card_demand_reason_unknown" formatted="false">This site cannot measure it.</string>

@@ -755,6 +755,11 @@
   <string name="card_demand_prices" formatted="false">{winter} / {summer} {unit} (invierno / verano)</string>
   <string name="card_demand_month" formatted="false">Este mes: {kw} – {peaks}</string>
   <string name="card_demand_month_none" formatted="false">Aún no hay pico este mes</string>
+  <string name="card_demand_plans_keep_under" formatted="false">Los planes mantienen el pico por debajo de {kw}</string>
+  <string name="card_demand_plans_top_one" formatted="false">Solo se muestra: con un único pico al mes, los planes no se guían por él</string>
+  <string name="card_demand_plans_from" formatted="false">Los planes mantienen el pico bajo a partir del {date}</string>
+  <string name="card_demand_plans_learning" formatted="false">Los planes mantienen el pico bajo cuando hay dos semanas medidas</string>
+  <string name="card_demand_plans_add_price" formatted="false">Añade el precio por kW y los planes mantienen el pico bajo</string>
   <string name="card_demand_reason_no_site" formatted="false">Se mide cuando el cargador forma parte de una instalación con contador eléctrico.</string>
   <string name="card_demand_reason_needs_total_grid_power" formatted="false">Se mide cuando la instalación tiene su potencia total de red.</string>
   <string name="card_demand_reason_unknown" formatted="false">Esta instalación no puede medirlo.</string>

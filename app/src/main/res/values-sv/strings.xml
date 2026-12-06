@@ -747,6 +747,11 @@
   <string name="card_demand_prices" formatted="false">{winter} / {summer} {unit} (vinter / sommar)</string>
   <string name="card_demand_month" formatted="false">Den här månaden: {kw} – {peaks}</string>
   <string name="card_demand_month_none" formatted="false">Ingen topp än den här månaden</string>
+  <string name="card_demand_plans_keep_under" formatted="false">Planerna håller toppen under {kw}</string>
+  <string name="card_demand_plans_top_one" formatted="false">Visas bara: med en enda topp i månaden styr planerna inte efter den</string>
+  <string name="card_demand_plans_from" formatted="false">Planerna håller toppen låg från {date}</string>
+  <string name="card_demand_plans_learning" formatted="false">Planerna håller toppen låg när två veckor är mätta</string>
+  <string name="card_demand_plans_add_price" formatted="false">Lägg till priset per kW så håller planerna toppen låg</string>
   <string name="card_demand_reason_no_site" formatted="false">Mäts när laddaren ingår i en anläggning med elmätare.</string>
   <string name="card_demand_reason_needs_total_grid_power" formatted="false">Mäts när anläggningen har nätets totala effekt.</string>
   <string name="card_demand_reason_unknown" formatted="false">Den här anläggningen kan inte mäta den.</string>

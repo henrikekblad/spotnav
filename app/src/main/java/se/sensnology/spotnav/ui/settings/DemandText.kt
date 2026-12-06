@@ -118,7 +118,11 @@ internal class DemandText(
                 priceText(component, demand.priceUnit),
                 demand.perComponent.getOrNull(index)?.let(::monthText)
             ).toMutableList()
+            // The level the plans keep this part's counted hours under, while they act on it.
+            val keep = demand.plans?.takeIf { it.acting }?.keepUnderKw?.getOrNull(index)
+            if (keep != null && keep > 0) lines += words.say("demand.plans.keepUnder", "kw" to kw(keep))
             if (!demand.available && index == demand.components.lastIndex) lines += reasonText(demand.reason)
+            if (index == demand.components.lastIndex) plansLine(demand)?.let { lines += it }
             Row(
                 index,
                 if (demand.components.size == 1) title else words.say("demand.part", "n" to (index + 1).toString()),
@@ -132,6 +136,31 @@ internal class DemandText(
             rows += Row(null, words.say("demand.addPart"), words.say("demand.add"), emptyList())
         }
         return rows + levelRows(demand).filter { it.power == Row.Power.ADD }
+    }
+
+    /**
+     * Why the plans do not keep the peaks low yet, under the last part, or `null` (the card's `plansLine`): only what a
+     * person can act on or wait for. A part billing one peak a month is shown only; a new price acts from its date;
+     * without any price per kW, the hint to add one. Nothing while acting, for a reason this app has no words for, nor
+     * from a Home Assistant without the plans' figures.
+     */
+    fun plansLine(demand: DemandBlock): String? {
+        val plans = demand.plans ?: return null
+        if (plans.acting) return null
+        return when (plans.reason) {
+            "top_one" -> words.say("demand.plans.topOne")
+            "new_price" -> plans.actsFrom?.let(::dayOf)?.let { words.say("demand.plans.from", "date" to it) }
+            "learning" -> words.say("demand.plans.learning")
+            "no_ceiling" ->
+                if (demand.components.any { it.winter != null || it.summer != null }) null else words.say("demand.plans.addPrice")
+            else -> null
+        }
+    }
+
+    /** An instant's day as the card names it ("tis 6 okt"), on the area's clock, else on the instant's own offset. */
+    private fun dayOf(iso: String): String? {
+        val at = runCatching { OffsetDateTime.parse(iso) }.getOrNull() ?: return null
+        return dateText(zone?.let { at.atZoneSameInstant(it).toLocalDate() } ?: at.toLocalDate())
     }
 
     /** The power level's row (a level stored), or the row adding one (none stored), as the card's `levelRows`. */

@@ -195,8 +195,42 @@ internal data class DemandBlock(
      */
     val powerLevel: PowerLevel? = null,
     /** What the site measured of [powerLevel] (`level_count`); `null` without a level or where the site cannot measure. */
-    val levelCount: LevelCount? = null
+    val levelCount: LevelCount? = null,
+    /**
+     * What the plans do with the demand charge (`plans`, asked for with the `reads` value `demand_plans`); `null` where
+     * the site cannot measure, and from a Home Assistant that does not send it.
+     */
+    val plans: DemandPlans? = null
 )
+
+/**
+ * The demand block's `plans` (Home Assistant 3.1): whether the plans keep the month's peaks low ([acting]) or only
+ * show the figures, why ([reason]: `no_ceiling`, `top_one`, `new_price`, `learning`, or a newer word), from when they
+ * act at the earliest ([actsFrom], an instant), and per part the level its counted hours are kept under this month
+ * ([keepUnderKw], aligned with the parts as Home Assistant read them; `null` where a part is not priced now).
+ */
+internal data class DemandPlans(val acting: Boolean, val reason: String?, val actsFrom: String?, val keepUnderKw: List<Double?>) {
+    companion object {
+        /** The block, or `null` when it cannot be read: the rows then show no plans' line rather than no tariff. */
+        fun parse(raw: Any?): DemandPlans? {
+            val json = raw as? JSONObject ?: return null
+            val acting = when (json.opt("state")) {
+                "acting" -> true
+                "shadow" -> false
+                else -> return null
+            }
+            val keep = json.opt("keep_under_kw") as? JSONArray ?: return null
+            val levels = (0 until keep.length()).map { index ->
+                when (val entry = keep.opt(index)) {
+                    JSONObject.NULL -> null
+                    is Number -> entry.toDouble().takeIf { it.isFinite() && it >= 0 } ?: return null
+                    else -> return null
+                }
+            }
+            return DemandPlans(acting, json.opt("reason") as? String, json.opt("acts_from") as? String, levels)
+        }
+    }
+}
 
 /** One fee of the grid tariff: `off`, `manual` or `included` (the area's price already holds the grid fee). */
 internal data class GridTariffFee(val policy: String, val explicitValue: Double?, val effectiveValue: Double?, val unit: String?) {
@@ -371,7 +405,7 @@ internal data class DashboardGridTariff(
         private fun demand(raw: Any?): DemandBlock {
             val json = raw as? JSONObject ?: bad()
             val keys = arrayOf("components", "available", "reason", "price_unit", "per_component", "hour", "import_target_kw")
-            // `effective_target_kw`, `power_level` and `level_count` are additive: sent only to an app that reads them.
+            // `effective_target_kw`, `power_level`, `level_count` and `plans` are additive: sent only to an app that reads them.
             exactKeys(json, *keys)
             val components = list(json.opt("components")).map(DemandComponent::parse)
             if (components.size > DemandComponent.MAX) bad()
@@ -394,7 +428,8 @@ internal data class DashboardGridTariff(
                 importTargetKw = nonNegativeOrNull(json.opt("import_target_kw")),
                 effectiveTargetKw = if (json.has("effective_target_kw")) nonNegativeOrNull(json.opt("effective_target_kw")) else null,
                 powerLevel = json.opt("power_level").let { if (it == null || it == JSONObject.NULL) null else PowerLevel.parse(it) },
-                levelCount = json.opt("level_count").let { if (it == null || it == JSONObject.NULL) null else LevelCount.parse(it) }
+                levelCount = json.opt("level_count").let { if (it == null || it == JSONObject.NULL) null else LevelCount.parse(it) },
+                plans = DemandPlans.parse(json.opt("plans"))
             )
         }
 

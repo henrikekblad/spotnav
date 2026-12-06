@@ -60,8 +60,46 @@ class DemandTextTest {
     }
 
     @Test fun aSiteThatCannotMeasureSaysWhyUnderTheLastPart() {
-        val rows = text().rows(pilot.copy(available = false, reason = "needs_total_grid_power", perComponent = emptyList()))
+        val rows = text().rows(pilot.copy(available = false, reason = "needs_total_grid_power", perComponent = emptyList(), plans = null))
         assertEquals("Mäts när anläggningen har nätets totala effekt.", rows[1].lines.last())
+    }
+
+    @Test fun underTheLastPartThePlansSayWhyTheyOnlyShowTheFiguresAsTheCardDoes() {
+        // The pilot's plans only show: its parts bill one peak a month.
+        assertEquals("shadow, top_one", pilot.plans!!.let { "${if (it.acting) "acting" else "shadow"}, ${it.reason}" })
+        val rows = text().rows(pilot)
+        assertEquals("Visas bara: med en enda topp i månaden styr planerna inte efter den", rows[1].lines.last())
+        assertTrue(rows[0].lines.none { it.startsWith("Planerna") || it.startsWith("Visas") })
+        val shadow = pilot.plans!!
+        fun last(plans: se.sensnology.spotnav.ha.dashboard.DemandPlans?, language: String = "sv") =
+            text(language).rows(pilot.copy(plans = plans))[1].lines.last()
+        assertEquals("Planerna håller toppen låg från tis 6 okt.", last(shadow.copy(reason = "new_price")))
+        assertEquals("The plans keep the peak low from Tue 6 Oct", last(shadow.copy(reason = "new_price"), "en"))
+        assertEquals("Planerna håller toppen låg när två veckor är mätta", last(shadow.copy(reason = "learning")))
+        // Nothing priced now while the parts have prices (a season without one), a reason the app has no words for, or
+        // no date to name: nothing more than the month.
+        val month = "Ingen topp än den här månaden"
+        assertEquals(month, last(shadow.copy(reason = "no_ceiling")))
+        assertEquals(month, last(shadow.copy(reason = "from_the_future")))
+        assertEquals(month, last(shadow.copy(reason = "new_price", actsFrom = null)))
+        assertEquals(month, last(null))
+        // Without any price per kW, the hint to add one.
+        val unpriced = pilot.copy(components = pilot.components.map { it.copy(winter = null, summer = null) }, plans = shadow.copy(reason = "no_ceiling"))
+        assertEquals("Lägg till priset per kW så håller planerna toppen låg", text().rows(unpriced)[1].lines.last())
+    }
+
+    @Test fun whileThePlansActEachPricedPartSaysTheLevelItIsKeptUnder() {
+        val acting = pilot.plans!!.copy(acting = true, reason = null, keepUnderKw = listOf(6.975, 0.0))
+        val rows = text().rows(pilot.copy(plans = acting))
+        assertEquals("Planerna håller toppen under 7,0 kW", rows[0].lines.last())
+        // A level of 0 or none (not priced now), and a part past the figures (a write in between), say nothing.
+        assertEquals("Ingen topp än den här månaden", rows[1].lines.last())
+        assertEquals("The plans keep the peak under 7.0 kW", text("en").rows(pilot.copy(plans = acting))[0].lines.last())
+        val short = text().rows(pilot.copy(plans = acting.copy(keepUnderKw = listOf(null))))
+        assertTrue(short.flatMap { it.lines }.none { it.startsWith("Planerna") })
+        // The level is said only while acting.
+        val shadow = text().rows(pilot.copy(plans = acting.copy(acting = false, reason = "learning")))
+        assertTrue(shadow[0].lines.none { it.startsWith("Planerna håller toppen under") })
     }
 
     @Test fun theHourAgainstTheImportTarget() {

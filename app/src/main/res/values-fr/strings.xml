@@ -755,6 +755,11 @@
   <string name="card_demand_prices" formatted="false">{winter} / {summer} {unit} (hiver / été)</string>
   <string name="card_demand_month" formatted="false">Ce mois-ci : {kw} – {peaks}</string>
   <string name="card_demand_month_none" formatted="false">Pas encore de pic ce mois-ci</string>
+  <string name="card_demand_plans_keep_under" formatted="false">Les plans maintiennent la pointe sous {kw}</string>
+  <string name="card_demand_plans_top_one" formatted="false">Affiché seulement : avec une seule pointe par mois, les plans ne s\'en servent pas</string>
+  <string name="card_demand_plans_from" formatted="false">Les plans maintiennent la pointe basse à partir du {date}</string>
+  <string name="card_demand_plans_learning" formatted="false">Les plans maintiennent la pointe basse dès que deux semaines sont mesurées</string>
+  <string name="card_demand_plans_add_price" formatted="false">Ajoutez le prix par kW et les plans maintiennent la pointe basse</string>
   <string name="card_demand_reason_no_site" formatted="false">Mesuré dès que la borne fait partie d\'un site avec compteur électrique.</string>
   <string name="card_demand_reason_needs_total_grid_power" formatted="false">Mesuré dès que le site a sa puissance réseau totale.</string>
   <string name="card_demand_reason_unknown" formatted="false">Ce site ne peut pas le mesurer.</string>

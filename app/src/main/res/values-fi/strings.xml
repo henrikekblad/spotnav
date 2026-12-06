@@ -747,6 +747,11 @@
   <string name="card_demand_prices" formatted="false">{winter} / {summer} {unit} (talvi / kesä)</string>
   <string name="card_demand_month" formatted="false">Tässä kuussa: {kw} – {peaks}</string>
   <string name="card_demand_month_none" formatted="false">Ei vielä huippua tässä kuussa</string>
+  <string name="card_demand_plans_keep_under" formatted="false">Suunnitelmat pitävät huipun alle {kw}</string>
+  <string name="card_demand_plans_top_one" formatted="false">Vain näytetään: kun kuukaudessa lasketaan yksi huippu, suunnitelmat eivät ohjaa sen mukaan</string>
+  <string name="card_demand_plans_from" formatted="false">Suunnitelmat pitävät huipun matalana {date} alkaen</string>
+  <string name="card_demand_plans_learning" formatted="false">Suunnitelmat pitävät huipun matalana, kun kahden viikon mittaukset on saatu</string>
+  <string name="card_demand_plans_add_price" formatted="false">Lisää hinta per kW, niin suunnitelmat pitävät huipun matalana</string>
   <string name="card_demand_reason_no_site" formatted="false">Mitataan, kun laturi kuuluu kohteeseen, jossa on sähkömittari.</string>
   <string name="card_demand_reason_needs_total_grid_power" formatted="false">Mitataan, kun kohteella on verkon kokonaisteho.</string>
   <string name="card_demand_reason_unknown" formatted="false">Tämä kohde ei voi mitata sitä.</string>
