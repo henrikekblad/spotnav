@@ -1293,6 +1293,7 @@
   <string name="card_battery_line_checking_after_update" formatted="false">Controleert de batterij opnieuw na een update.</string>
   <string name="card_battery_line_on" formatted="false">Aan: SpotNav stuurt de batterij aan.</string>
   <string name="card_battery_line_watching_ai_mode" formatted="false">Stuurt nog niets: de batterij blijft in AI-modus tot je de overname accepteert.</string>
+  <string name="card_battery_line_watching_planner" formatted="false">Stuurt nog niets: de eigen planner van de batterij stuurt haar tot je de overname accepteert.</string>
   <string name="card_battery_line_waiting" formatted="false">Wacht op een geschikt moment voor de controle.</string>
   <string name="card_battery_line_waiting_after_update" formatted="false">Wacht op een geschikt moment om de batterij na een update opnieuw te controleren.</string>
   <string name="card_battery_line_failed" formatted="false">De controle is mislukt: ‘{mode}’ werkte niet. Zet uit en weer aan om opnieuw te controleren.</string>
@@ -2154,6 +2155,7 @@
   <string name="card_house_period_line_open" formatted="false">Details van {period} openen</string>
   <string name="card_battery_need_integration_update" formatted="false">Werk de integratie {integration} bij naar {version} of nieuwer: eerdere versies hebben een bekend probleem met de aansturing van deze batterij.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">De aansturing van deze batterij wacht op de integratie {integration} {version} of nieuwer: eerdere versies breken de instellingen die SpotNav schrijft. SpotNav leest de batterij nog steeds en toont wat het zou doen.</string>
+  <string name="card_battery_need_emaldo_firmware_update" formatted="false">Werk de firmware van de box, Local control for Emaldo, bij naar {version} of nieuwer: eerdere versies vanaf 0.7 stuurt SpotNav niet aan. SpotNav leest de batterij nog wel en toont wat het zou doen.</string>
   <string name="card_house_sun_estimated" formatted="false">Dagen zonder de nachtelijke kwartierbeoordeling zijn geschat uit de uurstatistieken: binnen een uur vallen gekochte en verkochte energie tegen elkaar weg.</string>
   <string name="card_battery_need_no_battery_control" formatted="false">SpotNav kan batterijen van dit merk nog niet aansturen.</string>
   <string name="card_battery_need_firmware_unknown" formatted="false">Schakel de firmwaresensor van de batterij in Home Assistant in.</string>
@@ -2161,6 +2163,7 @@
   <string name="card_battery_need_needs_hacs" formatted="false">De besturing van de batterij vereist de HACS-integratie ({repo}); de ingebouwde integratie van Home Assistant heeft die niet.</string>
   <string name="card_battery_need_outside_control" formatted="false">Iets anders stuurt de batterij nu aan, dus SpotNav stuurt niets.</string>
   <string name="card_battery_need_ai_takeover_ack" formatted="false">Accepteer dat SpotNav het overneemt van de AI-modus van de batterij.</string>
+  <string name="card_battery_need_planner_takeover_ack" formatted="false">Accepteer dat het plan van SpotNav voorgaat op de eigen planner van de batterij.</string>
   <string name="card_battery_need_strategy_ack" formatted="false">Accepteer dat de opdrachten van SpotNav voorgaan op de strategie die de batterij in haar eigen cloud draait.</string>
   <string name="card_battery_need_hardware_test_first" formatted="false">Voer eerst de hardwaretest uit (Home Assistant → Ondersteuning → Hardwaretest uitvoeren): tot die één keer met deze batterij geslaagd is, toont SpotNav alleen wat het zou doen. Na een update controleert SpotNav de batterij zelf.</string>
   <string name="card_battery_need_hardware_test_again" formatted="false">Voer de hardwaretest opnieuw uit (Home Assistant → Ondersteuning → Hardwaretest uitvoeren): de controle van de batterij na een update is niet geslaagd, dus toont SpotNav alleen wat het zou doen tot de test slaagt.</string>

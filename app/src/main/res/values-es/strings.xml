@@ -1301,6 +1301,7 @@
   <string name="card_battery_line_checking_after_update" formatted="false">Comprobando la batería de nuevo tras una actualización.</string>
   <string name="card_battery_line_on" formatted="false">Activado: SpotNav controla la batería.</string>
   <string name="card_battery_line_watching_ai_mode" formatted="false">Aún no controla nada: la batería sigue en modo IA hasta que aceptes el traspaso del control.</string>
+  <string name="card_battery_line_watching_planner" formatted="false">Aún no controla nada: el planificador propio de la batería la controla hasta que aceptes la toma de control.</string>
   <string name="card_battery_line_waiting" formatted="false">Esperando un momento adecuado para la comprobación.</string>
   <string name="card_battery_line_waiting_after_update" formatted="false">Esperando un momento adecuado para volver a comprobar la batería tras una actualización.</string>
   <string name="card_battery_line_failed" formatted="false">La comprobación falló: «{mode}» no funcionó. Desactiva y vuelve a activar para comprobar de nuevo.</string>
@@ -2162,6 +2163,7 @@
   <string name="card_house_period_line_open" formatted="false">Abrir los detalles de {period}</string>
   <string name="card_battery_need_integration_update" formatted="false">Actualiza la integración {integration} a {version} o posterior: las versiones anteriores tienen un problema conocido con el control de esta batería.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">El control de esta batería espera a la integración {integration} {version} o posterior: las versiones anteriores rompen los ajustes que SpotNav escribe. SpotNav sigue leyendo la batería y muestra lo que haría.</string>
+  <string name="card_battery_need_emaldo_firmware_update" formatted="false">Actualiza el firmware de la caja, Local control for Emaldo, a {version} o posterior: SpotNav no controla versiones anteriores desde la 0.7. Sigue leyendo la batería y muestra lo que haría.</string>
   <string name="card_house_sun_estimated" formatted="false">Los días sin la revisión nocturna por cuartos de hora se estiman a partir de las estadísticas horarias: dentro de una hora, la energía comprada y la vendida se compensan.</string>
   <string name="card_battery_need_no_battery_control" formatted="false">SpotNav aún no puede controlar baterías de esta marca.</string>
   <string name="card_battery_need_firmware_unknown" formatted="false">Activa el sensor de firmware de la batería en Home Assistant.</string>
@@ -2169,6 +2171,7 @@
   <string name="card_battery_need_needs_hacs" formatted="false">El control de la batería requiere la integración HACS ({repo}); la integración incluida en Home Assistant no lo tiene.</string>
   <string name="card_battery_need_outside_control" formatted="false">Otra cosa controla la batería ahora, así que SpotNav no controla nada.</string>
   <string name="card_battery_need_ai_takeover_ack" formatted="false">Acepta que SpotNav tome el control del modo IA de la batería.</string>
+  <string name="card_battery_need_planner_takeover_ack" formatted="false">Acepta que el plan de SpotNav tenga prioridad sobre el planificador propio de la batería.</string>
   <string name="card_battery_need_strategy_ack" formatted="false">Acepta que los comandos de SpotNav tengan prioridad sobre la estrategia que la batería sigue en su propia nube.</string>
   <string name="card_battery_need_hardware_test_first" formatted="false">Ejecuta primero la prueba de hardware (Home Assistant → Soporte → Ejecutar prueba de hardware): hasta que la supere una vez con esta batería, SpotNav solo muestra lo que haría. Tras una actualización, SpotNav comprueba la batería por sí mismo.</string>
   <string name="card_battery_need_hardware_test_again" formatted="false">Vuelve a ejecutar la prueba de hardware (Home Assistant → Soporte → Ejecutar prueba de hardware): la comprobación de la batería tras una actualización no se superó, así que SpotNav solo muestra lo que haría hasta que la prueba se supere.</string>

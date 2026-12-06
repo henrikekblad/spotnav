@@ -153,6 +153,8 @@ internal class SiteSettingsText(private val words: CardWords, private val locale
                 // The repository holds a slash and comes after the first colon only.
                 "needs_hacs_integration" -> Step(words.say("battery.need.needsHacs", "repo" to need.substringAfter(':', "").ifEmpty { "HACS" }), false)
                 "ai_takeover_ack" -> Step(words.say("battery.need.aiTakeoverAck"), true)
+                // A battery whose own price planner stays set (an Emaldo box's): accepted with the same button in the card.
+                "planner_takeover_ack" -> Step(words.say("battery.need.plannerTakeoverAck"), true)
                 "strategy_ack" -> Step(words.say("battery.need.strategyAck"), true)
                 // These three say where in Home Assistant it is done: the app has a Support card too, without the test.
                 "hardware_test_first" -> Step(words.say("battery.need.hardwareTestFirst"), false)
@@ -160,6 +162,8 @@ internal class SiteSettingsText(private val words: CardWords, private val locale
                 "recipe_blocked" -> Step(words.say("battery.need.recipeBlocked"), false)
                 "integration_update" -> Step(words.say("battery.need.integrationUpdate", "integration" to parts.getOrElse(1) { "" }, "version" to parts.getOrElse(2) { "" }), false)
                 "integration_too_old" -> Step(words.say("battery.need.integrationTooOld", "integration" to parts.getOrElse(1) { "" }, "version" to parts.getOrElse(2) { "" }), false)
+                // The release after the code is the box's own firmware's (Local control for Emaldo), never an integration's.
+                "emaldo_firmware_update" -> Step(words.say("battery.need.emaldoFirmwareUpdate", "version" to parts.getOrElse(1) { "" }), false)
                 // The tester row above has its own line on whose it is.
                 "tester_signup" -> Step(words.say("battery.need.testerSignup"), false)
                 "control_code" -> Step(words.say("battery.need.controlCode"), false)

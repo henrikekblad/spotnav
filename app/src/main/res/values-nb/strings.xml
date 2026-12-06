@@ -1293,6 +1293,7 @@
   <string name="card_battery_line_checking_after_update" formatted="false">Sjekker batteriet igjen etter en oppdatering.</string>
   <string name="card_battery_line_on" formatted="false">På: SpotNav styrer batteriet.</string>
   <string name="card_battery_line_watching_ai_mode" formatted="false">Styrer ingenting ennå: batteriet blir i AI-modus til du godtar overtakelsen.</string>
+  <string name="card_battery_line_watching_planner" formatted="false">Styrer ingenting ennå: batteriets egen planlegger styrer det til du godtar overtakelsen.</string>
   <string name="card_battery_line_waiting" formatted="false">Venter på et passende tidspunkt for sjekken.</string>
   <string name="card_battery_line_waiting_after_update" formatted="false">Venter på et passende tidspunkt for å sjekke batteriet igjen etter en oppdatering.</string>
   <string name="card_battery_line_failed" formatted="false">Sjekken mislyktes: «{mode}» fungerte ikke. Slå av og på igjen for å sjekke på nytt.</string>
@@ -2154,6 +2155,7 @@
   <string name="card_house_period_line_open" formatted="false">Åpne detaljene for {period}</string>
   <string name="card_battery_need_integration_update" formatted="false">Oppdater integrasjonen {integration} til {version} eller nyere: tidligere versjoner har et kjent problem med styringen av dette batteriet.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">Styringen av dette batteriet venter på integrasjonen {integration} {version} eller nyere: tidligere versjoner ødelegger innstillingene SpotNav skriver. SpotNav leser fortsatt batteriet og viser hva det ville gjort.</string>
+  <string name="card_battery_need_emaldo_firmware_update" formatted="false">Oppdater boksens fastvare, Local control for Emaldo, til {version} eller nyere: SpotNav styrer ikke tidligere versjoner fra 0.7. Den leser fortsatt batteriet og viser hva den ville gjort.</string>
   <string name="card_house_sun_estimated" formatted="false">Dager uten nattens kvartersgjennomgang er anslått fra timestatistikken: innenfor en time utligner kjøpt og solgt energi hverandre.</string>
   <string name="card_battery_need_no_battery_control" formatted="false">SpotNav kan ikke styre batterier av dette merket ennå.</string>
   <string name="card_battery_need_firmware_unknown" formatted="false">Aktiver batteriets fastvaresensor i Home Assistant.</string>
@@ -2161,6 +2163,7 @@
   <string name="card_battery_need_needs_hacs" formatted="false">Batteriets styring krever HACS-integrasjonen ({repo}); Home Assistants innebygde integrasjon mangler den.</string>
   <string name="card_battery_need_outside_control" formatted="false">Noe annet styrer batteriet nå, så SpotNav styrer ingenting.</string>
   <string name="card_battery_need_ai_takeover_ack" formatted="false">Godta at SpotNav tar over fra batteriets AI-modus.</string>
+  <string name="card_battery_need_planner_takeover_ack" formatted="false">Godta at SpotNavs plan går foran batteriets egen planlegger.</string>
   <string name="card_battery_need_strategy_ack" formatted="false">Godta at SpotNavs kommandoer går foran strategien batteriet kjører i sin egen sky.</string>
   <string name="card_battery_need_hardware_test_first" formatted="false">Kjør maskinvaretesten (Home Assistant → Støtte → Kjør maskinvaretest) først: til den har bestått én gang på dette batteriet, viser SpotNav bare hva den ville gjort. Etter en oppdatering kontrollerer SpotNav batteriet selv.</string>
   <string name="card_battery_need_hardware_test_again" formatted="false">Kjør maskinvaretesten på nytt (Home Assistant → Støtte → Kjør maskinvaretest): batteriets kontroll etter en oppdatering besto ikke, så SpotNav viser bare hva den ville gjort til testen består.</string>
