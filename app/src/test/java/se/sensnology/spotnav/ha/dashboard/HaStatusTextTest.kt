@@ -238,6 +238,17 @@ class HaStatusTextTest {
         assertEquals(HaStatusWording.text("en", HaStatusWording.UNKNOWN_CODE), say("some_future_code", emptyMap()))
     }
 
+    @Test fun aChargerLeftOnAfterAFullCarIsAHeadlineOrAFactUnderTheSunsHeadline() {
+        val left = StatusLine("left_on_full", emptyMap())
+        assertEquals(
+            "Bilen är full. Laddaren lämnas på, så att förklimatisering och balansering tar ström från elnätet.",
+            HaStatusText.render(DashboardStatus(listOf(left), StatusTone.NORMAL), format("sv"), now)
+        )
+        val solar = StatusLine("solar_charging", mapOf("requested_a" to 10.0))
+        val joined = HaStatusText.render(DashboardStatus(listOf(solar, left), StatusTone.NORMAL), format("en"), now)!!
+        assertTrue(joined, joined.endsWith(" · The car is full. The charger is left on, so preconditioning and balancing draw from the grid."))
+    }
+
     @Test fun aBlockWithNoLinesHasNothingToSay() {
         assertEquals(null, HaStatusText.render(DashboardStatus(emptyList(), StatusTone.NORMAL), format("en"), now))
     }

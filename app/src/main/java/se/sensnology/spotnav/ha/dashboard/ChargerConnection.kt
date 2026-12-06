@@ -47,6 +47,9 @@ internal object FullCarRule {
     /** The car finishing that charge past the plan's last window (Home Assistant 1.9). */
     private const val TOP_OFF_LINE = "topping_off"
 
+    /** The car ended that charge full by itself and the charger is left on for what it draws on its own (Home Assistant 3.1). */
+    private const val LEFT_ON_LINE = "left_on_full"
+
     /** Whether the car needs no charge: its charge is at its target or maximum, or the need is 0 kWh. */
     fun carNeedsNoCharge(soc: DashboardSoc?): Boolean {
         val value = soc?.value ?: return false
@@ -60,7 +63,7 @@ internal object FullCarRule {
     }
 
     fun needAlreadyMet(status: DashboardStatus): Boolean =
-        status.lines.any { it.code == NEED_MET_LINE || it.code == SUN_PAST_LINE || it.code == CAR_ENDS_LINE || it.code == TOP_OFF_LINE }
+        status.lines.any { it.code == NEED_MET_LINE || it.code == SUN_PAST_LINE || it.code == CAR_ENDS_LINE || it.code == TOP_OFF_LINE || it.code == LEFT_ON_LINE }
 
     /** Whether this dashboard puts the advisory on screen. */
     fun advisory(dashboard: Dashboard?): Boolean =
