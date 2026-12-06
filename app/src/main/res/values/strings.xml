@@ -2180,6 +2180,12 @@
   <string name="card_battery_need_strategy_ack" formatted="false">Accept that SpotNav\'s commands override the strategy the battery runs in its own cloud.</string>
   <string name="card_battery_need_hardware_test_first" formatted="false">Run the hardware test (Home Assistant → Support → Run hardware test) first: until it has passed once on this battery, SpotNav only shows what it would do. After an update SpotNav checks the battery by itself.</string>
   <string name="card_battery_need_hardware_test_again" formatted="false">Run the hardware test again (Home Assistant → Support → Run hardware test): the battery\'s check after an update did not pass, so SpotNav only shows what it would do until the test passes.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_one" formatted="false">{kinds} waits for a hardware test on this battery (Support → Run hardware test); the rest of the control runs on.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_many" formatted="false">{kinds} wait for a hardware test on this battery (Support → Run hardware test); the rest of the control runs on.</string>
+  <string name="card_battery_need_kind_charge" formatted="false">grid charging</string>
+  <string name="card_battery_need_kind_sale" formatted="false">selling</string>
+  <string name="card_battery_need_kind_discharge_house" formatted="false">covering the house</string>
+  <string name="card_battery_need_kind_hold" formatted="false">holding</string>
   <string name="card_battery_need_recipe_blocked" formatted="false">SpotNav has paused control of this battery on its present firmware because of a known problem, and only shows what it would do. A SpotNav update that fixes it resumes control.</string>
   <string name="card_battery_need_tester_signup" formatted="false">Control of this battery brand is still being tested together with users. Become a tester (above) to run the hardware test.</string>
   <string name="card_battery_need_control_code" formatted="false">The hardware test passed. Control starts once you enter the control code you get by e-mail after the developer has read the result (Home Assistant → Support → Hardware test).</string>

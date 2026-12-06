@@ -2175,6 +2175,12 @@
   <string name="card_battery_need_strategy_ack" formatted="false">Acepta que los comandos de SpotNav tengan prioridad sobre la estrategia que la batería sigue en su propia nube.</string>
   <string name="card_battery_need_hardware_test_first" formatted="false">Ejecuta primero la prueba de hardware (Home Assistant → Soporte → Ejecutar prueba de hardware): hasta que la supere una vez con esta batería, SpotNav solo muestra lo que haría. Tras una actualización, SpotNav comprueba la batería por sí mismo.</string>
   <string name="card_battery_need_hardware_test_again" formatted="false">Vuelve a ejecutar la prueba de hardware (Home Assistant → Soporte → Ejecutar prueba de hardware): la comprobación de la batería tras una actualización no se superó, así que SpotNav solo muestra lo que haría hasta que la prueba se supere.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_one" formatted="false">{kinds} espera una prueba de hardware de esta batería (Soporte → Ejecutar prueba de hardware); el resto del control sigue funcionando.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_many" formatted="false">{kinds} esperan una prueba de hardware de esta batería (Soporte → Ejecutar prueba de hardware); el resto del control sigue funcionando.</string>
+  <string name="card_battery_need_kind_charge" formatted="false">la carga desde la red</string>
+  <string name="card_battery_need_kind_sale" formatted="false">la venta</string>
+  <string name="card_battery_need_kind_discharge_house" formatted="false">cubrir la casa</string>
+  <string name="card_battery_need_kind_hold" formatted="false">la retención de la batería</string>
   <string name="card_battery_need_recipe_blocked" formatted="false">SpotNav ha pausado el control de esta batería con su firmware actual por un problema conocido y solo muestra lo que haría. Una actualización de SpotNav que lo corrija reanuda el control.</string>
   <string name="card_battery_need_tester_signup" formatted="false">El control de esta marca de batería aún se está probando junto con usuarios. Hazte probador (arriba) para ejecutar la prueba de hardware.</string>
   <string name="card_battery_need_control_code" formatted="false">La prueba de hardware se superó. El control empieza cuando introduzcas el código de control que recibirás por correo electrónico cuando el desarrollador haya leído el resultado (Home Assistant → Soporte → Prueba de hardware).</string>

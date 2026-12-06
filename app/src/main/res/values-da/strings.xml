@@ -2167,6 +2167,12 @@
   <string name="card_battery_need_strategy_ack" formatted="false">Godkend, at SpotNavs kommandoer går forud for den strategi, batteriet kører i sin egen sky.</string>
   <string name="card_battery_need_hardware_test_first" formatted="false">Kør hardwaretesten (Home Assistant → Support → Kør hardwaretest) først: indtil den er bestået én gang på dette batteri, viser SpotNav kun, hvad den ville gøre. Efter en opdatering kontrollerer SpotNav selv batteriet.</string>
   <string name="card_battery_need_hardware_test_again" formatted="false">Kør hardwaretesten igen (Home Assistant → Support → Kør hardwaretest): batteriets kontrol efter en opdatering blev ikke bestået, så SpotNav viser kun, hvad den ville gøre, indtil testen er bestået.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_one" formatted="false">{kinds} venter på en hardwaretest af batteriet (Support → Kør hardwaretest); resten af styringen fortsætter.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_many" formatted="false">{kinds} venter på en hardwaretest af batteriet (Support → Kør hardwaretest); resten af styringen fortsætter.</string>
+  <string name="card_battery_need_kind_charge" formatted="false">netopladning</string>
+  <string name="card_battery_need_kind_sale" formatted="false">salg</string>
+  <string name="card_battery_need_kind_discharge_house" formatted="false">dækning af huset</string>
+  <string name="card_battery_need_kind_hold" formatted="false">tilbageholdelse af batteriet</string>
   <string name="card_battery_need_recipe_blocked" formatted="false">SpotNav har sat styringen af dette batteri på pause på dets nuværende firmware på grund af et kendt problem og viser kun, hvad den ville gøre. En SpotNav-opdatering, der retter det, genoptager styringen.</string>
   <string name="card_battery_need_tester_signup" formatted="false">Styringen af dette batterimærke testes stadig sammen med brugere. Bliv tester (ovenfor) for at køre hardwaretesten.</string>
   <string name="card_battery_need_control_code" formatted="false">Hardwaretesten bestod. Styringen starter, når du har indtastet kontrolkoden, som du får på e-mail, når udvikleren har læst resultatet (Home Assistant → Support → Hardwaretest).</string>

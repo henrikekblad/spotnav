@@ -103,6 +103,20 @@ class SiteSettingsTextTest {
         for (language in CardStringsXml.LANGUAGES) assertEquals(3, text(language).needs(shown).steps.size)
     }
 
+    @Test fun aHardwareTestAskedAgainForTheKindsAnUpdateAddedNamesThem() {
+        fun step(code: String, language: String = "en") = text(language).needs(withNeeds(code)).steps.single().text
+        assertEquals(
+            "Selling waits for a hardware test on this battery (Support → Run hardware test); the rest of the control runs on.",
+            step("hardware_test_again:sale")
+        )
+        assertTrue(step("hardware_test_again:charge,sale").startsWith("Grid charging and selling wait for a hardware test"))
+        assertTrue(step("hardware_test_again:charge,sale", "sv").startsWith("Nätladdning och försäljning väntar"))
+        // No kind this app knows, or none: the whole battery waits, as before.
+        val whole = step("hardware_test_again")
+        assertEquals(whole, step("hardware_test_again:levitate"))
+        assertFalse(whole.contains("{kinds}"))
+    }
+
     @Test fun anEmaldoBoxOnItsOwnPlannerAsksForTheAcknowledgementAndAnOlderFirmwareForTheUpdate() {
         // The vendored fixture: a box on firmware 0.9.0 whose own planner stays set, only watched until accepted.
         val planner = status("battery_control/needs_planner_ack.json")

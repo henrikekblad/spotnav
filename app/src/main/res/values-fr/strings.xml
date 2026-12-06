@@ -2175,6 +2175,12 @@
   <string name="card_battery_need_strategy_ack" formatted="false">Acceptez que les commandes de SpotNav passent avant la stratégie que la batterie suit dans son propre cloud.</string>
   <string name="card_battery_need_hardware_test_first" formatted="false">Lancez d\'abord le test matériel (Home Assistant → Assistance → Lancer le test matériel) : tant qu\'il n\'a pas réussi une fois avec cette batterie, SpotNav montre seulement ce qu\'il ferait. Après une mise à jour, SpotNav vérifie la batterie lui-même.</string>
   <string name="card_battery_need_hardware_test_again" formatted="false">Relancez le test matériel (Home Assistant → Assistance → Lancer le test matériel) : la vérification de la batterie après une mise à jour n\'a pas réussi, SpotNav montre donc seulement ce qu\'il ferait jusqu\'à ce que le test réussisse.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_one" formatted="false">{kinds} attend un test matériel de cette batterie (Assistance → Lancer le test matériel) ; le reste du contrôle continue.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_many" formatted="false">{kinds} attendent un test matériel de cette batterie (Assistance → Lancer le test matériel) ; le reste du contrôle continue.</string>
+  <string name="card_battery_need_kind_charge" formatted="false">la charge depuis le réseau</string>
+  <string name="card_battery_need_kind_sale" formatted="false">la vente</string>
+  <string name="card_battery_need_kind_discharge_house" formatted="false">la couverture de la maison</string>
+  <string name="card_battery_need_kind_hold" formatted="false">le maintien de la batterie</string>
   <string name="card_battery_need_recipe_blocked" formatted="false">SpotNav a mis en pause le pilotage de cette batterie avec son micrologiciel actuel en raison d\'un problème connu et montre seulement ce qu\'il ferait. Une mise à jour de SpotNav qui le corrige reprend le pilotage.</string>
   <string name="card_battery_need_tester_signup" formatted="false">Le pilotage de cette marque de batterie est encore testé avec des utilisateurs. Devenez testeur (ci-dessus) pour lancer le test matériel.</string>
   <string name="card_battery_need_control_code" formatted="false">Le test matériel a réussi. Le pilotage démarre dès que vous saisissez le code de pilotage reçu par e-mail une fois que le développeur a lu le résultat (Home Assistant → Assistance → Test matériel).</string>

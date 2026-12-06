@@ -2167,6 +2167,12 @@
   <string name="card_battery_need_strategy_ack" formatted="false">Bestätige, dass die Befehle von SpotNav Vorrang vor der Strategie haben, die der Speicher in seiner eigenen Cloud fährt.</string>
   <string name="card_battery_need_hardware_test_first" formatted="false">Führe zuerst den Hardwaretest aus (Home Assistant → Support → Hardwaretest ausführen): Bis er einmal mit diesem Speicher bestanden ist, zeigt SpotNav nur, was es tun würde. Nach einem Update prüft SpotNav den Speicher selbst.</string>
   <string name="card_battery_need_hardware_test_again" formatted="false">Führe den Hardwaretest erneut aus (Home Assistant → Support → Hardwaretest ausführen): Die Prüfung des Speichers nach einem Update ist nicht bestanden, daher zeigt SpotNav nur, was es tun würde, bis der Test bestanden ist.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_one" formatted="false">{kinds} wartet auf einen Hardwaretest dieses Speichers (Support → Hardwaretest ausführen); die übrige Steuerung läuft weiter.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_many" formatted="false">{kinds} warten auf einen Hardwaretest dieses Speichers (Support → Hardwaretest ausführen); die übrige Steuerung läuft weiter.</string>
+  <string name="card_battery_need_kind_charge" formatted="false">Netzladen</string>
+  <string name="card_battery_need_kind_sale" formatted="false">Verkauf</string>
+  <string name="card_battery_need_kind_discharge_house" formatted="false">Deckung des Hauses</string>
+  <string name="card_battery_need_kind_hold" formatted="false">Halten des Speichers</string>
   <string name="card_battery_need_recipe_blocked" formatted="false">SpotNav hat die Steuerung dieses Speichers mit seiner aktuellen Firmware wegen eines bekannten Problems pausiert und zeigt nur, was es tun würde. Ein SpotNav-Update, das es behebt, nimmt die Steuerung wieder auf.</string>
   <string name="card_battery_need_tester_signup" formatted="false">Die Steuerung dieser Speichermarke wird noch gemeinsam mit Nutzern getestet. Werde Tester (oben), um den Hardwaretest auszuführen.</string>
   <string name="card_battery_need_control_code" formatted="false">Der Hardwaretest ist bestanden. Die Steuerung startet, sobald du den Steuercode eingibst, den du per E-Mail bekommst, wenn der Entwickler das Ergebnis gelesen hat (Home Assistant → Support → Hardwaretest).</string>

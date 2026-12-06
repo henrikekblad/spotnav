@@ -158,7 +158,7 @@ internal class SiteSettingsText(private val words: CardWords, private val locale
                 "strategy_ack" -> Step(words.say("battery.need.strategyAck"), true)
                 // These three say where in Home Assistant it is done: the app has a Support card too, without the test.
                 "hardware_test_first" -> Step(words.say("battery.need.hardwareTestFirst"), false)
-                "hardware_test_again" -> Step(words.say("battery.need.hardwareTestAgain"), false)
+                "hardware_test_again" -> Step(hardwareTestAgain(parts.getOrElse(1) { "" }), false)
                 "recipe_blocked" -> Step(words.say("battery.need.recipeBlocked"), false)
                 "integration_update" -> Step(words.say("battery.need.integrationUpdate", "integration" to parts.getOrElse(1) { "" }, "version" to parts.getOrElse(2) { "" }), false)
                 "integration_too_old" -> Step(words.say("battery.need.integrationTooOld", "integration" to parts.getOrElse(1) { "" }, "version" to parts.getOrElse(2) { "" }), false)
@@ -185,6 +185,17 @@ internal class SiteSettingsText(private val words: CardWords, private val locale
             "count" to steps.size.toString(), "countWord" to CountWords.word(language(), steps.size).replaceFirstChar { it.titlecase(locale) }
         )
         return Needs(lines, heading, steps)
+    }
+
+    /**
+     * The hardware test asked again (the card's `hardwareTestAgainKinds`): only the kinds of command a recipe's update
+     * added wait (`hardware_test_again:charge,sale`), named; without a kind this app knows, the whole battery waits.
+     */
+    private fun hardwareTestAgain(kinds: String): String {
+        val names = kinds.split(',').mapNotNull { NEED_KINDS[it] }.map { words.say(it) }
+        if (names.isEmpty()) return words.say("battery.need.hardwareTestAgain")
+        val joined = conjunction(names).replaceFirstChar { it.titlecase(locale) }
+        return words.say(if (names.size == 1) "battery.need.hardwareTestAgainKindsOne" else "battery.need.hardwareTestAgainKindsMany", "kinds" to joined)
     }
 
     /** A list in running text as `Intl.ListFormat` writes it: "a, b and c" (the card's own); Finnish "ja", German "und" and so on. */
@@ -344,6 +355,12 @@ internal class SiteSettingsText(private val words: CardWords, private val locale
 
         /** The tester stages the card has words for (`BatteryControl.tester_view`); another reads as `none`. */
         val TESTER_STAGES = setOf("none", "asked", "tested", "control_code")
+
+        /** A battery's kinds of command in `hardware_test_again:<kinds>`, by Home Assistant's mode names (the card's `NEED_KINDS`). */
+        private val NEED_KINDS = mapOf(
+            "charge" to "battery.need.kind.charge", "sale" to "battery.need.kind.sale",
+            "discharge_house" to "battery.need.kind.dischargeHouse", "hold" to "battery.need.kind.hold"
+        )
 
         private val BRAND_NAMES = mapOf(
             "foxess" to "FoxESS", "ecoflow" to "EcoFlow", "marstek" to "Marstek", "solis" to "Solis",

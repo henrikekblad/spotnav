@@ -2167,6 +2167,12 @@
   <string name="card_battery_need_strategy_ack" formatted="false">Accepteer dat de opdrachten van SpotNav voorgaan op de strategie die de batterij in haar eigen cloud draait.</string>
   <string name="card_battery_need_hardware_test_first" formatted="false">Voer eerst de hardwaretest uit (Home Assistant → Ondersteuning → Hardwaretest uitvoeren): tot die één keer met deze batterij geslaagd is, toont SpotNav alleen wat het zou doen. Na een update controleert SpotNav de batterij zelf.</string>
   <string name="card_battery_need_hardware_test_again" formatted="false">Voer de hardwaretest opnieuw uit (Home Assistant → Ondersteuning → Hardwaretest uitvoeren): de controle van de batterij na een update is niet geslaagd, dus toont SpotNav alleen wat het zou doen tot de test slaagt.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_one" formatted="false">{kinds} wacht op een hardwaretest van deze batterij (Ondersteuning → Hardwaretest uitvoeren); de rest van de sturing loopt door.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_many" formatted="false">{kinds} wachten op een hardwaretest van deze batterij (Ondersteuning → Hardwaretest uitvoeren); de rest van de sturing loopt door.</string>
+  <string name="card_battery_need_kind_charge" formatted="false">laden van het net</string>
+  <string name="card_battery_need_kind_sale" formatted="false">verkoop</string>
+  <string name="card_battery_need_kind_discharge_house" formatted="false">het dekken van het huis</string>
+  <string name="card_battery_need_kind_hold" formatted="false">het vasthouden van de batterij</string>
   <string name="card_battery_need_recipe_blocked" formatted="false">SpotNav heeft de sturing van deze batterij met de huidige firmware gepauzeerd vanwege een bekend probleem en toont alleen wat het zou doen. Een SpotNav-update die het oplost, hervat de sturing.</string>
   <string name="card_battery_need_tester_signup" formatted="false">De besturing van dit batterijmerk wordt nog samen met gebruikers getest. Word tester (hierboven) om de hardwaretest uit te voeren.</string>
   <string name="card_battery_need_control_code" formatted="false">De hardwaretest is geslaagd. De besturing start zodra je de besturingscode invoert die je per e-mail krijgt nadat de ontwikkelaar het resultaat heeft gelezen (Home Assistant → Ondersteuning → Hardwaretest).</string>
