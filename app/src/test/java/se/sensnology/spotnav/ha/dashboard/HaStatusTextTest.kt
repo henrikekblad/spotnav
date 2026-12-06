@@ -249,6 +249,26 @@ class HaStatusTextTest {
         assertTrue(joined, joined.endsWith(" · The car is full. The charger is left on, so preconditioning and balancing draw from the grid."))
     }
 
+    @Test fun aNewerHomeAssistantsUnknownFactIsLeftOutAndAnUnknownHeadlineIsWordedNeutrally() {
+        val unknown = StatusLine("from_the_future", mapOf("n" to 3))
+        val charging = StatusLine("charging_now", emptyMap())
+        // A fact this app has no words for, after a headline it words: the headline alone, never "see Home Assistant".
+        assertEquals("Charging now.", HaStatusText.render(DashboardStatus(listOf(charging, unknown), StatusTone.NORMAL), format("en"), now))
+        // An unknown headline: the neutral sentence, with the facts this app words after it.
+        val neutral = HaStatusWording.text("en", HaStatusWording.UNKNOWN_CODE)!!.removeSuffix(".")
+        assertEquals(
+            "$neutral · Charging now.",
+            HaStatusText.render(DashboardStatus(listOf(unknown, charging, unknown), StatusTone.NORMAL), format("en"), now)
+        )
+        // The note keeps its own line whatever the headline.
+        val parts = HaStatusText.parts(
+            DashboardStatus(listOf(unknown, StatusLine("settings_suggested", mapOf("fields" to listOf("amps")))), StatusTone.NORMAL),
+            format("en"), now
+        )
+        assertEquals(HaStatusWording.text("en", HaStatusWording.UNKNOWN_CODE), parts.headline)
+        assertEquals(1, parts.notes.size)
+    }
+
     @Test fun aBlockWithNoLinesHasNothingToSay() {
         assertEquals(null, HaStatusText.render(DashboardStatus(emptyList(), StatusTone.NORMAL), format("en"), now))
     }

@@ -57,7 +57,10 @@ internal object HaStatusText {
      * separately. The headline is `null` when the block has no other line.
      */
     fun parts(status: DashboardStatus, format: StatusFormat, now: Instant): Parts {
-        val (notes, rest) = status.lines.partition { it.code == NOTE_CODE }
+        val (notes, all) = status.lines.partition { it.code == NOTE_CODE }
+        // A fact from a newer Home Assistant under a headline this app words says nothing: "see Home Assistant" joined
+        // after a real headline would read as a fault. An unknown headline keeps that neutral sentence.
+        val rest = all.filterIndexed { index, it -> index == 0 || it.code in HaStatusWording.CODE_KEYS }
         val words = rest.map { line(it, format, now, status.publicationAt) }
         // A sentence's own full stop would sit oddly before the joined facts ("06:00. · 20 kWh").
         val headline = words.mapIndexed { index, part ->
