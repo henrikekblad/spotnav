@@ -1465,7 +1465,8 @@
   <string name="card_perfect_needs_accepted" formatted="false">Om SpotNav echt zo te laten laden, accepteer je in de batterij-instellingen het risico als Home Assistant stopt.</string>
   <string name="card_perfect_best_none" formatted="false">De regels van SpotNav zijn berekend met de instellingen van toen, vóór de best mogelijke instellingen, en kunnen daardoor te laag zijn.</string>
   <string name="card_perfect_older" formatted="false">{days} oudere dagen tellen niet mee: de regels van SpotNav werden toen berekend met een beperking die niet meer geldt, en die dagen kunnen niet opnieuw worden berekend.</string>
-  <string name="card_perfect_heading_recent" formatted="false">Deel van perfect, laatste {days} dagen</string>
+  <string name="card_perfect_heading_recent" formatted="false">De laatste {days} dagen</string>
+  <string name="card_perfect_share_col" formatted="false">Deel</string>
   <string name="card_perfect_heading_day" formatted="false">Deel van perfect, deze dag</string>
   <string name="card_perfect_recent_note" formatted="false">Eén dag schommelt met wat de prijzen van de volgende dag maken van de energie die om middernacht over is. Meerdere dagen samen zeggen meer.</string>
   <string name="card_house_saving_details_head" formatted="false">Wat SpotNav bespaarde, wordt vergeleken met:</string>

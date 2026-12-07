@@ -1465,7 +1465,8 @@
   <string name="card_perfect_needs_accepted" formatted="false">For at SpotNav kan lade sådan i virkeligheden, skal du acceptere risikoen hvis Home Assistant stopper, i batteriindstillingerne.</string>
   <string name="card_perfect_best_none" formatted="false">SpotNavs rækker blev regnet med de indstillinger, der gjaldt dengang, før de bedst mulige indstillinger, og kan derfor være for lave.</string>
   <string name="card_perfect_older" formatted="false">{days} ældre døgn er ikke med: SpotNavs rækker blev dengang regnet med en begrænsning, der ikke gælder længere, og de døgn kan ikke regnes om.</string>
-  <string name="card_perfect_heading_recent" formatted="false">Andel af perfekt, de seneste {days} døgn</string>
+  <string name="card_perfect_heading_recent" formatted="false">De seneste {days} døgn</string>
+  <string name="card_perfect_share_col" formatted="false">Andel</string>
   <string name="card_perfect_heading_day" formatted="false">Andel af perfekt, denne dag</string>
   <string name="card_perfect_recent_note" formatted="false">En enkelt dag svinger med, hvad næste dags priser gør ved energien, der er tilbage ved midnat. Flere døgn sammen siger mere.</string>
   <string name="card_house_saving_details_head" formatted="false">Det SpotNav sparede, sammenlignes med:</string>

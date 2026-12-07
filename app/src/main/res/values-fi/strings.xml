@@ -1465,7 +1465,8 @@
   <string name="card_perfect_needs_accepted" formatted="false">Jotta SpotNav lataisi näin oikeasti, hyväksy riski Home Assistantin pysähtymisestä akun asetuksissa.</string>
   <string name="card_perfect_best_none" formatted="false">SpotNavin rivit laskettiin silloin voimassa olleilla asetuksilla, ennen parhaita mahdollisia asetuksia, joten ne voivat olla liian matalia.</string>
   <string name="card_perfect_older" formatted="false">{days} vanhempaa vuorokautta ei ole mukana: SpotNavin rivit laskettiin silloin rajoituksella, joka ei ole enää voimassa, eikä niitä vuorokausia voi laskea uudelleen.</string>
-  <string name="card_perfect_heading_recent" formatted="false">Osuus täydellisestä, viimeiset {days} vuorokautta</string>
+  <string name="card_perfect_heading_recent" formatted="false">Viimeiset {days} vuorokautta</string>
+  <string name="card_perfect_share_col" formatted="false">Osuus</string>
   <string name="card_perfect_heading_day" formatted="false">Osuus täydellisestä, tämä päivä</string>
   <string name="card_perfect_recent_note" formatted="false">Yksittäinen päivä heilahtelee sen mukaan, mitä seuraavan päivän hinnat tekevät keskiyöllä jäljellä olevalle energialle. Useampi vuorokausi yhdessä kertoo enemmän.</string>
   <string name="card_house_saving_details_head" formatted="false">SpotNavin säästöä verrataan:</string>

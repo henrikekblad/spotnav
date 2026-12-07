@@ -1473,7 +1473,8 @@
   <string name="card_perfect_needs_accepted" formatted="false">Pour que SpotNav charge vraiment ainsi, acceptez le risque si Home Assistant s\'arrête, dans les réglages de la batterie.</string>
   <string name="card_perfect_best_none" formatted="false">Les lignes de SpotNav ont été calculées avec les réglages de l\'époque, avant les meilleurs réglages possibles, et peuvent donc être trop basses.</string>
   <string name="card_perfect_older" formatted="false">{days} jours plus anciens ne sont pas comptés : les lignes de SpotNav étaient alors calculées avec une limite qui ne s\'applique plus, et ces jours ne peuvent pas être recalculés.</string>
-  <string name="card_perfect_heading_recent" formatted="false">Part du parfait, {days} derniers jours</string>
+  <string name="card_perfect_heading_recent" formatted="false">Les {days} derniers jours</string>
+  <string name="card_perfect_share_col" formatted="false">Part</string>
   <string name="card_perfect_heading_day" formatted="false">Part du parfait, ce jour</string>
   <string name="card_perfect_recent_note" formatted="false">Un seul jour varie selon ce que les prix du lendemain font de l\'énergie restante à minuit. Plusieurs jours ensemble en disent plus.</string>
   <string name="card_house_saving_details_head" formatted="false">Ce que SpotNav a économisé est comparé à :</string>

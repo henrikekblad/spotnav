@@ -772,6 +772,7 @@ internal object CardStrings {
         "perfect.bestNone" to R.string.card_perfect_best_none,
         "perfect.older" to R.string.card_perfect_older,
         "perfect.headingRecent" to R.string.card_perfect_heading_recent,
+        "perfect.share.col" to R.string.card_perfect_share_col,
         "perfect.headingDay" to R.string.card_perfect_heading_day,
         "perfect.recentNote" to R.string.card_perfect_recent_note,
         "house.saving.details.head" to R.string.card_house_saving_details_head,

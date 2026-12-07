@@ -1465,7 +1465,8 @@
   <string name="card_perfect_needs_accepted" formatted="false">För att SpotNav ska ladda så på riktigt behöver du godkänna risken om Home Assistant stannar, i batteriinställningarna.</string>
   <string name="card_perfect_best_none" formatted="false">SpotNavs rader räknades med inställningarna som gällde då, före bästa möjliga inställningar, och kan därför vara för låga.</string>
   <string name="card_perfect_older" formatted="false">{days} äldre dygn är inte med: SpotNavs rader räknades då med en begränsning som inte gäller längre, och de dygnen går inte att räkna om.</string>
-  <string name="card_perfect_heading_recent" formatted="false">Andel av perfekt, de {days} senaste dygnen</string>
+  <string name="card_perfect_heading_recent" formatted="false">De {days} senaste dygnen</string>
+  <string name="card_perfect_share_col" formatted="false">Andel</string>
   <string name="card_perfect_heading_day" formatted="false">Andel av perfekt, den här dagen</string>
   <string name="card_perfect_recent_note" formatted="false">En enskild dag svänger med vad nästa dags priser gör av energin som finns kvar vid midnatt. Flera dygn tillsammans säger mer.</string>
   <string name="card_house_saving_details_head" formatted="false">Det SpotNav sparade jämförs med:</string>

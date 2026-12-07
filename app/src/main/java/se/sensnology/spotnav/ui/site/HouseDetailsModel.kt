@@ -386,17 +386,25 @@ internal object HouseDetails {
     /** A count of days in words ("åtta dygn"), but one as a figure: "en dygn" is wrong where a day is neuter ("ett dygn"). */
     private fun dayCount(text: SiteText, days: Int): String = if (days == 1) "1" else text.numberWord(days)
 
-    private fun perfectTable(text: SiteText, perfect: HouseHistory.Perfect, money: House.Money?, own: String): DetailBlock.Ways? {
+    /** [withShare]: a day, whose bars the table's own share column replaces; its way in force is named in the table. */
+    private fun perfectTable(text: SiteText, perfect: HouseHistory.Perfect, money: House.Money?, own: String, inForce: String? = null, withShare: Boolean = false): DetailBlock.Ways? {
         if (onlyPartial(perfect)) return null
         val words = text.words
-        val head = listOf("perfect.money.saved", "perfect.work.cycles", "perfect.work.switches", "perfect.work.fromGrid", "perfect.work.toGrid").map { words.say(it) }
+        val head = (listOfNotNull("perfect.share.col".takeIf { withShare }) +
+            listOf("perfect.money.saved", "perfect.work.cycles", "perfect.work.switches", "perfect.work.fromGrid", "perfect.work.toGrid")).map { words.say(it) }
         val rows = order(perfect.mode).filter { perfect.savings[it] != null }.map { Triple(it, wayName(text, it, own), perfect.savings[it]) } +
             Triple("perfect", words.say("perfect.money.perfect"), perfect.saving)
         return DetailBlock.Ways(
             head,
             rows.map { (way, name, saving) ->
                 val work = perfect.work[way]
-                name to listOf(
+                val share = if (way == "perfect") 100.0 else perfect.shares[way]
+                val shareCell = when {
+                    share == null -> "–"
+                    way == "perfect" -> text.percent(100.0)
+                    else -> shareText(text, perfect, way, share, money)
+                }
+                (if (way == inForce) "$name · ${words.say("house.compare.inForce")}" else name) to listOfNotNull(shareCell.takeIf { withShare }) + listOf(
                     saving?.let { text.tidy(it, money) } ?: "–",
                     work?.let { text.fixed(it.cycles, 2) } ?: "–",
                     work?.let { text.fixed(it.switches.toDouble(), 0) } ?: "–",
@@ -427,13 +435,15 @@ internal object HouseDetails {
         val blocks = mutableListOf<DetailBlock>()
         // A day's share swings with what the next day's prices make of the energy left at midnight: the week up to it first.
         val recent = reviewed.perfectRecent?.takeIf { answer.period == HistoryKind.DAY }
-        val withRecent = recent != null && hasPerfect(recent) && !onlyPartial(recent) && recent.days > perfect.days
-        if (withRecent) blocks += recentPerfect(text, recent!!, reviewed.mode, answer.money, own)
-        blocks += perfectRows(text, perfect, reviewed.mode, answer.money, own)
-        // The figures first, then every word about them together.
-        val table = perfectTable(text, perfect, answer.money, own)
+        val withRecent = recent != null && hasPerfect(recent) && !onlyPartial(recent) && recent.days > 1 && recent.days != perfect.days
+        val day = answer.period == HistoryKind.DAY
+        // A period keeps its bars; a day's shares are in the table's column.
+        if (!day) blocks += perfectRows(text, perfect, reviewed.mode, answer.money, own)
+        // The table first, then every word about it together, then the last days' bars.
+        val table = perfectTable(text, perfect, answer.money, own, reviewed.mode, withShare = day)
         table?.let { blocks += it }
-        blocks += perfectNotes(text, perfect, answer.period == HistoryKind.DAY, own)
+        if (withRecent) blocks += DetailBlock.Note(words.say("perfect.recentNote"))
+        blocks += perfectNotes(text, perfect, day, own)
         if (table != null) {
             blocks += DetailBlock.Note(words.say("perfect.money.note", "amount" to wholeMoney(text, MIN_PERFECT_SAVING, answer.money)))
             blocks += DetailBlock.Note(words.say("perfect.work.note"))
@@ -451,16 +461,16 @@ internal object HouseDetails {
             )
         }
         perfectTemperature(text, perfect)?.let { blocks += it }
-        return HouseDetailSection("perfect", words.say(if (withRecent) "perfect.headingDay" else "perfect.headingPeriod"), blocks)
+        if (withRecent) blocks += recentPerfect(text, recent!!, reviewed.mode, answer.money, own)
+        return HouseDetailSection("perfect", words.say(if (day) "perfect.headingDay" else "perfect.headingPeriod"), blocks)
     }
 
-    /** The week up to a day (`perfect_recent`): its rows under their own heading, the notes about its days, and why a
-     * single day swings; the day's own rows follow under the section's heading ("this day"). */
+    /** The last days up to a day (`perfect_recent`), once below the day's table: their bars under their own heading and
+     * the notes about those days; why a single day swings is said above, under the day's table. */
     private fun recentPerfect(text: SiteText, recent: HouseHistory.Perfect, inForce: String?, money: House.Money?, own: String): List<DetailBlock> =
         listOf(DetailBlock.Subheading(text.words.say("perfect.headingRecent", "days" to recent.days.toString()))) +
             perfectRows(text, recent, inForce, money, own) +
-            perfectNotes(text, recent, singleDay = false, own = own, explain = false) +
-            DetailBlock.Note(text.words.say("perfect.recentNote"))
+            perfectNotes(text, recent, singleDay = false, own = own, explain = false)
 
     /** Before the first whole day with a perfect plan: SpotNav's modes and the battery's own way against plain self-consumption. */
     private fun modesSection(text: SiteText, answer: HouseHistory, own: String): HouseDetailSection? {

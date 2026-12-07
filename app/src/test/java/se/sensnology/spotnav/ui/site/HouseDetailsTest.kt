@@ -196,13 +196,13 @@ class HouseDetailsTest {
         assertEquals(listOf("77 %", "74 %", "69 %", "55 %"), shares.map { it.figure })
         assertEquals(77.0, shares[0].percent!!, 0.5)
         assertEquals("vald", shares[1].inForce)
-        // One table of what each way saved and the battery's work: a block per way, the perfect plan last.
+        // One table of what each way saved and the battery's work: a block per way, the one in force named, the perfect plan last.
         val table = perfect.blocks.filterIsInstance<DetailBlock.Ways>().single()
         assertEquals(listOf("Sparat", "Cykler", "Växlingar", "Från nätet", "Till nätet"), table.head)
         assertEquals(
             listOf(
                 "Batteriets egen styrning" to listOf("72 kr", "3,69", "36", "81,0", "3,6"),
-                "SpotNav Balanserad" to listOf("69 kr", "3,80", "18", "112,5", "0,0"),
+                "SpotNav Balanserad · vald" to listOf("69 kr", "3,80", "18", "112,5", "0,0"),
                 "SpotNav Max vinst" to listOf("64 kr", "4,91", "27", "135,0", "49,5"),
                 "SpotNav Egenförbrukning" to listOf("52 kr", "2,68", "9", "0,0", "0,0"),
                 "Perfekt" to listOf("94 kr", "4,02", "18", "126,0", "54,0")
@@ -301,24 +301,36 @@ class HouseDetailsTest {
         assertTrue(HouseHistoryRead.decode(withPerfect("older_days", "many")) is SiteRead.Failed)
     }
 
-    @Test fun aDayShowsTheWeekUpToItFirstUnderItsOwnHeadingThenTheDayItself() {
+    @Test fun aDayShowsItsSharesAsTheTablesColumnAndTheLastDaysBarsOnceBelowIt() {
         val perfect = sections(history("villa_day.json")).section("perfect")!!
         assertEquals("Andel av perfekt, den här dagen", perfect.title)
-        assertEquals(DetailBlock.Subheading("Andel av perfekt, de 7 senaste dygnen"), perfect.blocks.first())
-        // The week's rows, then the day's: every way twice.
+        // The day's table first, with each way's share in its first column and the perfect plan at 100 %.
+        val table = perfect.blocks.first() as DetailBlock.Ways
+        assertEquals("Andel", table.head.first())
+        assertEquals(listOf("77 %", "68 %", "63 %", "55 %", "100 %"), table.groups.map { it.second.first() })
+        assertEquals(6, table.groups.first().second.size)
+        // The last days' bars once, below the day's notes, under their own heading: every way once.
+        val heading = perfect.blocks.indexOf(DetailBlock.Subheading("De 7 senaste dygnen"))
+        assertEquals(perfect.blocks.indexOfFirst { it is DetailBlock.Share }, heading + 1)
         val shares = perfect.blocks.filterIsInstance<DetailBlock.Share>()
-        assertEquals(listOf("77 %", "72 %", "67 %", "55 %", "77 %", "68 %", "63 %", "55 %"), shares.map { it.figure })
+        assertEquals(listOf("77 %", "72 %", "67 %", "55 %"), shares.map { it.figure })
         val notes = perfect.notes()
         val why = "En enskild dag svänger med vad nästa dags priser gör av energin som finns kvar vid midnatt. Flera dygn tillsammans säger mer."
         assertTrue(notes.contains(why))
-        // What perfect is is said once, under the day's rows, after the week's note.
+        // What perfect is is said once, under the day's table, after why a day swings.
         assertEquals(1, notes.count { it.startsWith("Perfekt: bästa möjliga i efterhand") })
         assertTrue(notes.indexOf(why) < notes.indexOfFirst { it.startsWith("Perfekt: bästa möjliga i efterhand") })
-        // A week no longer than the day, or none, or a month: the plain heading and no week.
-        fun plain(h: HouseHistory) = sections(h).section("perfect")!!.let { it.title == "Andel av perfekt" && it.blocks.none { b -> b is DetailBlock.Subheading } }
+        // Without the last days, or with only one: the day's table and no bars; a month keeps its bars and no share column.
+        fun plain(h: HouseHistory) = sections(h).section("perfect")!!.let { section ->
+            section.title == "Andel av perfekt, den här dagen" && section.blocks.none { it is DetailBlock.Subheading || it is DetailBlock.Share }
+        }
         assertTrue(plain(history("villa_day.json") { h -> h.copy(review = h.review!!.copy(perfectRecent = null)) }))
         assertTrue(plain(history("villa_day.json") { h -> h.copy(review = h.review!!.copy(perfectRecent = h.review!!.perfectRecent!!.copy(days = 1))) }))
-        assertTrue(plain(history("villa_month.json") { h -> h.copy(review = h.review!!.copy(perfectRecent = history("villa_day.json").review!!.perfectRecent)) }))
+        val month = sections(history("villa_month.json") { h -> h.copy(review = h.review!!.copy(perfectRecent = history("villa_day.json").review!!.perfectRecent)) }).section("perfect")!!
+        assertEquals("Andel av perfekt", month.title)
+        assertTrue(month.blocks.none { it is DetailBlock.Subheading })
+        assertTrue(month.blocks.any { it is DetailBlock.Share })
+        assertTrue(month.blocks.filterIsInstance<DetailBlock.Ways>().single().head.first() != "Andel")
     }
 
     @Test fun theNotesSayOnWhichDaysSpotNavsRowsRanTheBestSettingsAndTheOlderDaysLeftOut() {
