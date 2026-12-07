@@ -1,0 +1,7 @@
+Nytt i 3.7:
+- Følger SpotNav for Home Assistant 3.1
+- Effektledd: nivået planene holder toppen under
+- Emaldo: godta at SpotNav går foran boksens egen planlegger
+- Sier når laderen står på for en full bil
+- Navngir batterikommandoene som venter på en maskinvaretest
+- Tydeligere andel av perfekt for en dag under Inntekt

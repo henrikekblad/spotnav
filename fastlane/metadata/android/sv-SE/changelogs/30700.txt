@@ -1,0 +1,7 @@
+Nytt i 3.7:
+- Följer SpotNav för Home Assistant 3.1
+- Effektavgift: nivån planerna håller toppen under
+- Emaldo: godkänn att SpotNav går före boxens egen planerare
+- Säger när laddaren lämnas på för en full bil
+- Namnger batterikommandona som väntar på ett hårdvarutest
+- Tydligare andel av perfekt för en dag under Intäkt

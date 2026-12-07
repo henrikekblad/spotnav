@@ -1,0 +1,7 @@
+Neu in 3.7:
+- Passend zu SpotNav für Home Assistant 3.1
+- Leistungspreis: die Höhe, unter der die Pläne die Spitze halten
+- Emaldo: bestätigen, dass SpotNav vor dem eigenen Planer der Box geht
+- Sagt, wenn die Ladestation bei vollem Auto eingeschaltet bleibt
+- Nennt die Speicherbefehle, die auf einen Hardwaretest warten
+- Klarerer Anteil am Perfekten für einen Tag unter Ertrag
