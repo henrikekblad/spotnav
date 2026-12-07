@@ -4,6 +4,7 @@ import java.time.Duration
 import java.time.Instant
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
+import se.sensnology.spotnav.app.ShortDates
 
 /**
  * The button of a status line that says the charger itself works against SpotNav (the card's `ownModeFix`): the
@@ -100,7 +101,7 @@ internal object ImportTargetRelease {
                 // Tonight's departure by its time; one more than a day ahead with its day, as the status lines say it.
                 val time = if (Duration.between(now, until) < Duration.ofHours(24) || zoned.toLocalDate() == now.atZone(zone).toLocalDate()) {
                     clock.format(zoned)
-                } else "${DateTimeFormatter.ofPattern("EEE d MMM", format.locale).format(zoned)} ${clock.format(zoned)}"
+                } else "${ShortDates.format("EEE d MMM", format.locale, zoned)} ${clock.format(zoned)}"
                 say("release.confirm.departure", mapOf("time" to time))
             }
         )

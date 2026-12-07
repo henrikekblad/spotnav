@@ -84,6 +84,14 @@ class ChargerConnectionTest {
     }
 
     @Test
+    fun `a full car whose charger is left on shows nothing when it takes no current`() {
+        assertFalse(advisory {
+            getJSONObject("status").getJSONArray("lines")
+                .put(JSONObject().put("code", "left_on_full").put("params", JSONObject()))
+        })
+    }
+
+    @Test
     fun `a charge to the car's own limit shows nothing when the car stops taking current`() {
         assertFalse(advisory {
             getJSONObject("status").getJSONArray("lines")

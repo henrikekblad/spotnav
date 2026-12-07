@@ -107,8 +107,9 @@ internal class WebhookHttpStatusException(
  * started the charge in the car, or the person is to start it in the car's app), and `car_ended_done` (3.0.0b9), the
  * status line of a car that stopped the plan's charge by itself with no level to show room (in place of
  * `waiting_for_vehicle_update`), and `fee_bands` (3.0.0b10), the grid tariff's fixed price for sold power and its grid
- * fee by time of day, and `car_planned` (3.0.0b10), the house's hours' `car_planned_kw`, the cars' planned charge, the
- * last. Every request the app sends names them.
+ * fee by time of day, and `car_planned` (3.0.0b10), the house's hours' `car_planned_kw`, the cars' planned charge, and
+ * `demand_plans` (3.1), the demand block's `plans`, what the plans do with the demand charge, the last. Every request
+ * the app sends names them.
  */
 internal object WebhookReads {
     val FIELDS: List<String> = listOf(
@@ -118,7 +119,8 @@ internal object WebhookReads {
         "phase_switching", "price_provider", "plan_facts", "own_mode_status", "sun_past_target", "setup",
         "import_target_status", "grid_tariff", "if_not_ready", "effective_target", "guest", "stop_unplug_unseen",
         "sun", "power_charger", "supplier_fees", "departure_calendar", "plug_in_saving", "power_level", "does_not_fit",
-        "charging_after_departure", "car_start", "car_ended_done", "fee_bands", "car_planned"
+        "charging_after_departure", "car_start", "car_ended_done", "fee_bands", "car_planned",
+        "demand_plans"
     )
 
     fun put(body: JSONObject): JSONObject = body.put("reads", JSONArray(FIELDS))

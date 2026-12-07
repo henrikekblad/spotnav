@@ -1,0 +1,7 @@
+Novedades en 3.7:
+- Sigue a SpotNav para Home Assistant 3.1
+- Término de potencia: el nivel bajo el que los planes mantienen el pico
+- Emaldo: acepta que SpotNav va antes que el planificador propio de la caja
+- Dice cuándo el cargador sigue encendido con el coche lleno
+- Nombra las órdenes de batería que esperan una prueba de hardware
+- Parte del perfecto más clara para un día en Ingresos

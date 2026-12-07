@@ -1,5 +1,6 @@
 package se.sensnology.spotnav.ui.site
 
+import se.sensnology.spotnav.app.ShortDates
 import se.sensnology.spotnav.ha.house.House
 import se.sensnology.spotnav.ha.house.HouseHistory
 import se.sensnology.spotnav.ui.common.CardWords
@@ -290,7 +291,7 @@ internal object HouseGraph {
             }
             HouseHistory.HistoryKind.MONTH -> {
                 val day = runCatching { LocalDate.parse(key) }.getOrNull()
-                val label = day?.let { DateTimeFormatter.ofPattern("EEE d MMM", locale).format(it).replace(".", "") } ?: key
+                val label = day?.let { ShortDates.format("EEE d MMM", locale, it) } ?: key
                 return label to (if (axisShown(index, total, 5)) (index + 1).toString() else "")
             }
             HouseHistory.HistoryKind.YEAR -> {

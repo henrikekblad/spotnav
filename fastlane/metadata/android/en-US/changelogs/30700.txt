@@ -1,0 +1,7 @@
+New in 3.7:
+- Follows SpotNav for Home Assistant 3.1
+- Demand charge: the level the plans keep the peak under
+- Emaldo: accept the takeover from the box's own planner
+- Says when a full car's charger is left on
+- Names the battery commands that wait for a hardware test
+- Clearer share of perfect for a day under Earnings

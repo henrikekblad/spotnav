@@ -747,6 +747,11 @@
   <string name="card_demand_prices" formatted="false">{winter} / {summer} {unit} (vinter / sommar)</string>
   <string name="card_demand_month" formatted="false">Den här månaden: {kw} – {peaks}</string>
   <string name="card_demand_month_none" formatted="false">Ingen topp än den här månaden</string>
+  <string name="card_demand_plans_keep_under" formatted="false">Planerna håller toppen under {kw}</string>
+  <string name="card_demand_plans_top_one" formatted="false">Visas bara: med en enda topp i månaden styr planerna inte efter den</string>
+  <string name="card_demand_plans_from" formatted="false">Planerna håller toppen låg från {date}</string>
+  <string name="card_demand_plans_learning" formatted="false">Planerna håller toppen låg när två veckor är mätta</string>
+  <string name="card_demand_plans_add_price" formatted="false">Lägg till priset per kW så håller planerna toppen låg</string>
   <string name="card_demand_reason_no_site" formatted="false">Mäts när laddaren ingår i en anläggning med elmätare.</string>
   <string name="card_demand_reason_needs_total_grid_power" formatted="false">Mäts när anläggningen har nätets totala effekt.</string>
   <string name="card_demand_reason_unknown" formatted="false">Den här anläggningen kan inte mäta den.</string>
@@ -1288,6 +1293,7 @@
   <string name="card_battery_line_checking_after_update" formatted="false">Kontrollerar batteriet igen efter en uppdatering.</string>
   <string name="card_battery_line_on" formatted="false">På: SpotNav styr batteriet.</string>
   <string name="card_battery_line_watching_ai_mode" formatted="false">Styr inget än: batteriet ligger kvar i AI-läget tills du godkänner övertagandet.</string>
+  <string name="card_battery_line_watching_planner" formatted="false">Styr inget än: batteriets egen planerare styr det tills du godkänner övertagandet.</string>
   <string name="card_battery_line_waiting" formatted="false">Väntar på ett lämpligt tillfälle för kontrollen.</string>
   <string name="card_battery_line_waiting_after_update" formatted="false">Väntar på ett lämpligt tillfälle att kontrollera batteriet igen efter en uppdatering.</string>
   <string name="card_battery_line_failed" formatted="false">Kontrollen misslyckades: ”{mode}” fungerade inte. Slå av och på igen för att kontrollera på nytt.</string>
@@ -1459,7 +1465,8 @@
   <string name="card_perfect_needs_accepted" formatted="false">För att SpotNav ska ladda så på riktigt behöver du godkänna risken om Home Assistant stannar, i batteriinställningarna.</string>
   <string name="card_perfect_best_none" formatted="false">SpotNavs rader räknades med inställningarna som gällde då, före bästa möjliga inställningar, och kan därför vara för låga.</string>
   <string name="card_perfect_older" formatted="false">{days} äldre dygn är inte med: SpotNavs rader räknades då med en begränsning som inte gäller längre, och de dygnen går inte att räkna om.</string>
-  <string name="card_perfect_heading_recent" formatted="false">Andel av perfekt, de {days} senaste dygnen</string>
+  <string name="card_perfect_heading_recent" formatted="false">De {days} senaste dygnen</string>
+  <string name="card_perfect_share_col" formatted="false">Andel</string>
   <string name="card_perfect_heading_day" formatted="false">Andel av perfekt, den här dagen</string>
   <string name="card_perfect_recent_note" formatted="false">En enskild dag svänger med vad nästa dags priser gör av energin som finns kvar vid midnatt. Flera dygn tillsammans säger mer.</string>
   <string name="card_house_saving_details_head" formatted="false">Det SpotNav sparade jämförs med:</string>
@@ -2149,6 +2156,7 @@
   <string name="card_house_period_line_open" formatted="false">Öppna detaljerna för {period}</string>
   <string name="card_battery_need_integration_update" formatted="false">Uppdatera integrationen {integration} till {version} eller senare: tidigare versioner har ett känt problem med styrningen av det här batteriet.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">Styrningen av det här batteriet väntar på integrationen {integration} {version} eller senare: tidigare versioner bryter inställningarna som SpotNav skriver. SpotNav läser fortfarande batteriet och visar vad det skulle göra.</string>
+  <string name="card_battery_need_emaldo_firmware_update" formatted="false">Uppdatera boxens programvara, Local control for Emaldo, till {version} eller senare: SpotNav styr inte tidigare versioner från 0.7. Den läser fortfarande batteriet och visar vad den skulle göra.</string>
   <string name="card_house_sun_estimated" formatted="false">Dagar utan nattens kvartsgranskning är uppskattade från timstatistiken: inom en timme tar köpt och såld energi ut varandra.</string>
   <string name="card_battery_need_no_battery_control" formatted="false">SpotNav kan inte styra batterier av det här märket ännu.</string>
   <string name="card_battery_need_firmware_unknown" formatted="false">Aktivera batteriets firmware-sensor i Home Assistant.</string>
@@ -2156,9 +2164,16 @@
   <string name="card_battery_need_needs_hacs" formatted="false">Batteriets styrning kräver HACS-integrationen ({repo}); Home Assistants inbyggda integration saknar den.</string>
   <string name="card_battery_need_outside_control" formatted="false">Något annat styr batteriet just nu, så SpotNav styr inget.</string>
   <string name="card_battery_need_ai_takeover_ack" formatted="false">Godkänn att SpotNav tar över från batteriets AI-läge.</string>
+  <string name="card_battery_need_planner_takeover_ack" formatted="false">Godkänn att SpotNavs plan går före batteriets egen planerare.</string>
   <string name="card_battery_need_strategy_ack" formatted="false">Godkänn att SpotNavs kommandon går före strategin som batteriet kör i sitt eget moln.</string>
   <string name="card_battery_need_hardware_test_first" formatted="false">Kör hårdvarutestet (Home Assistant → Support → Kör hårdvarutest) först: tills det har gått igenom en gång på det här batteriet visar SpotNav bara vad det skulle göra. Efter en uppdatering kontrollerar SpotNav batteriet själv.</string>
   <string name="card_battery_need_hardware_test_again" formatted="false">Kör hårdvarutestet igen (Home Assistant → Support → Kör hårdvarutest): batteriets kontroll efter en uppdatering gick inte igenom, så SpotNav visar bara vad det skulle göra tills testet går igenom.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_one" formatted="false">{kinds} väntar på ett hårdvarutest av batteriet (Support → Kör hårdvarutest); resten av styrningen fortsätter.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_many" formatted="false">{kinds} väntar på ett hårdvarutest av batteriet (Support → Kör hårdvarutest); resten av styrningen fortsätter.</string>
+  <string name="card_battery_need_kind_charge" formatted="false">nätladdning</string>
+  <string name="card_battery_need_kind_sale" formatted="false">försäljning</string>
+  <string name="card_battery_need_kind_discharge_house" formatted="false">täckning av huset</string>
+  <string name="card_battery_need_kind_hold" formatted="false">hållning av batteriet</string>
   <string name="card_battery_need_recipe_blocked" formatted="false">SpotNav har pausat styrningen av det här batteriet på dess nuvarande firmware på grund av ett känt problem och visar bara vad det skulle göra. En SpotNav-uppdatering som rättar det återupptar styrningen.</string>
   <string name="card_battery_need_tester_signup" formatted="false">Styrningen av det här batterimärket testas fortfarande tillsammans med användare. Bli testare (ovan) för att köra hårdvarutestet.</string>
   <string name="card_battery_need_control_code" formatted="false">Hårdvarutestet gick igenom. Styrningen startar när du har skrivit in kontrollkoden som du får via e-post när utvecklaren har läst resultatet (Home Assistant → Support → Hårdvarutest).</string>

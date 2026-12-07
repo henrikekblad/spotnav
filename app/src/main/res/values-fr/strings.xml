@@ -755,6 +755,11 @@
   <string name="card_demand_prices" formatted="false">{winter} / {summer} {unit} (hiver / été)</string>
   <string name="card_demand_month" formatted="false">Ce mois-ci : {kw} – {peaks}</string>
   <string name="card_demand_month_none" formatted="false">Pas encore de pic ce mois-ci</string>
+  <string name="card_demand_plans_keep_under" formatted="false">Les plans maintiennent la pointe sous {kw}</string>
+  <string name="card_demand_plans_top_one" formatted="false">Affiché seulement : avec une seule pointe par mois, les plans ne s\'en servent pas</string>
+  <string name="card_demand_plans_from" formatted="false">Les plans maintiennent la pointe basse à partir du {date}</string>
+  <string name="card_demand_plans_learning" formatted="false">Les plans maintiennent la pointe basse dès que deux semaines sont mesurées</string>
+  <string name="card_demand_plans_add_price" formatted="false">Ajoutez le prix par kW et les plans maintiennent la pointe basse</string>
   <string name="card_demand_reason_no_site" formatted="false">Mesuré dès que la borne fait partie d\'un site avec compteur électrique.</string>
   <string name="card_demand_reason_needs_total_grid_power" formatted="false">Mesuré dès que le site a sa puissance réseau totale.</string>
   <string name="card_demand_reason_unknown" formatted="false">Ce site ne peut pas le mesurer.</string>
@@ -1296,6 +1301,7 @@
   <string name="card_battery_line_checking_after_update" formatted="false">Vérifie à nouveau la batterie après une mise à jour.</string>
   <string name="card_battery_line_on" formatted="false">Activé : SpotNav pilote la batterie.</string>
   <string name="card_battery_line_watching_ai_mode" formatted="false">Ne pilote encore rien : la batterie reste en mode IA jusqu’à ce que vous acceptiez la prise de contrôle.</string>
+  <string name="card_battery_line_watching_planner" formatted="false">Ne pilote encore rien : le planificateur propre de la batterie la pilote jusqu\'à ce que vous acceptiez la reprise.</string>
   <string name="card_battery_line_waiting" formatted="false">Attend un moment adapté pour la vérification.</string>
   <string name="card_battery_line_waiting_after_update" formatted="false">Attend un moment adapté pour revérifier la batterie après une mise à jour.</string>
   <string name="card_battery_line_failed" formatted="false">La vérification a échoué : « {mode} » n’a pas fonctionné. Désactivez puis réactivez pour vérifier à nouveau.</string>
@@ -1467,7 +1473,8 @@
   <string name="card_perfect_needs_accepted" formatted="false">Pour que SpotNav charge vraiment ainsi, acceptez le risque si Home Assistant s\'arrête, dans les réglages de la batterie.</string>
   <string name="card_perfect_best_none" formatted="false">Les lignes de SpotNav ont été calculées avec les réglages de l\'époque, avant les meilleurs réglages possibles, et peuvent donc être trop basses.</string>
   <string name="card_perfect_older" formatted="false">{days} jours plus anciens ne sont pas comptés : les lignes de SpotNav étaient alors calculées avec une limite qui ne s\'applique plus, et ces jours ne peuvent pas être recalculés.</string>
-  <string name="card_perfect_heading_recent" formatted="false">Part du parfait, {days} derniers jours</string>
+  <string name="card_perfect_heading_recent" formatted="false">Les {days} derniers jours</string>
+  <string name="card_perfect_share_col" formatted="false">Part</string>
   <string name="card_perfect_heading_day" formatted="false">Part du parfait, ce jour</string>
   <string name="card_perfect_recent_note" formatted="false">Un seul jour varie selon ce que les prix du lendemain font de l\'énergie restante à minuit. Plusieurs jours ensemble en disent plus.</string>
   <string name="card_house_saving_details_head" formatted="false">Ce que SpotNav a économisé est comparé à :</string>
@@ -2157,6 +2164,7 @@
   <string name="card_house_period_line_open" formatted="false">Ouvrir les détails de {period}</string>
   <string name="card_battery_need_integration_update" formatted="false">Mettez à jour l\'intégration {integration} vers {version} ou plus récent : les versions antérieures ont un problème connu avec le pilotage de cette batterie.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">Le pilotage de cette batterie attend l\'intégration {integration} {version} ou plus récente : les versions antérieures cassent les réglages que SpotNav écrit. SpotNav lit toujours la batterie et montre ce qu\'il ferait.</string>
+  <string name="card_battery_need_emaldo_firmware_update" formatted="false">Mettez à jour le firmware du boîtier, Local control for Emaldo, en {version} ou plus récent : SpotNav ne pilote pas les versions antérieures à partir de la 0.7. Il lit toujours la batterie et montre ce qu\'il ferait.</string>
   <string name="card_house_sun_estimated" formatted="false">Les jours sans l\'examen de la nuit au quart d\'heure sont estimés à partir des statistiques horaires : au sein d\'une heure, l\'énergie achetée et l\'énergie vendue se compensent.</string>
   <string name="card_battery_need_no_battery_control" formatted="false">SpotNav ne sait pas encore piloter les batteries de cette marque.</string>
   <string name="card_battery_need_firmware_unknown" formatted="false">Activez le capteur de micrologiciel de la batterie dans Home Assistant.</string>
@@ -2164,9 +2172,16 @@
   <string name="card_battery_need_needs_hacs" formatted="false">La commande de la batterie nécessite l\'intégration HACS ({repo}) ; l\'intégration intégrée à Home Assistant ne l\'a pas.</string>
   <string name="card_battery_need_outside_control" formatted="false">Autre chose pilote la batterie en ce moment, SpotNav ne pilote donc rien.</string>
   <string name="card_battery_need_ai_takeover_ack" formatted="false">Acceptez que SpotNav prenne le relais du mode IA de la batterie.</string>
+  <string name="card_battery_need_planner_takeover_ack" formatted="false">Acceptez que le plan de SpotNav passe avant le planificateur propre de la batterie.</string>
   <string name="card_battery_need_strategy_ack" formatted="false">Acceptez que les commandes de SpotNav passent avant la stratégie que la batterie suit dans son propre cloud.</string>
   <string name="card_battery_need_hardware_test_first" formatted="false">Lancez d\'abord le test matériel (Home Assistant → Assistance → Lancer le test matériel) : tant qu\'il n\'a pas réussi une fois avec cette batterie, SpotNav montre seulement ce qu\'il ferait. Après une mise à jour, SpotNav vérifie la batterie lui-même.</string>
   <string name="card_battery_need_hardware_test_again" formatted="false">Relancez le test matériel (Home Assistant → Assistance → Lancer le test matériel) : la vérification de la batterie après une mise à jour n\'a pas réussi, SpotNav montre donc seulement ce qu\'il ferait jusqu\'à ce que le test réussisse.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_one" formatted="false">{kinds} attend un test matériel de cette batterie (Assistance → Lancer le test matériel) ; le reste du contrôle continue.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_many" formatted="false">{kinds} attendent un test matériel de cette batterie (Assistance → Lancer le test matériel) ; le reste du contrôle continue.</string>
+  <string name="card_battery_need_kind_charge" formatted="false">la charge depuis le réseau</string>
+  <string name="card_battery_need_kind_sale" formatted="false">la vente</string>
+  <string name="card_battery_need_kind_discharge_house" formatted="false">la couverture de la maison</string>
+  <string name="card_battery_need_kind_hold" formatted="false">le maintien de la batterie</string>
   <string name="card_battery_need_recipe_blocked" formatted="false">SpotNav a mis en pause le pilotage de cette batterie avec son micrologiciel actuel en raison d\'un problème connu et montre seulement ce qu\'il ferait. Une mise à jour de SpotNav qui le corrige reprend le pilotage.</string>
   <string name="card_battery_need_tester_signup" formatted="false">Le pilotage de cette marque de batterie est encore testé avec des utilisateurs. Devenez testeur (ci-dessus) pour lancer le test matériel.</string>
   <string name="card_battery_need_control_code" formatted="false">Le test matériel a réussi. Le pilotage démarre dès que vous saisissez le code de pilotage reçu par e-mail une fois que le développeur a lu le résultat (Home Assistant → Assistance → Test matériel).</string>

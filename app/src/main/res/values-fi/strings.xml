@@ -747,6 +747,11 @@
   <string name="card_demand_prices" formatted="false">{winter} / {summer} {unit} (talvi / kesä)</string>
   <string name="card_demand_month" formatted="false">Tässä kuussa: {kw} – {peaks}</string>
   <string name="card_demand_month_none" formatted="false">Ei vielä huippua tässä kuussa</string>
+  <string name="card_demand_plans_keep_under" formatted="false">Suunnitelmat pitävät huipun alle {kw}</string>
+  <string name="card_demand_plans_top_one" formatted="false">Vain näytetään: kun kuukaudessa lasketaan yksi huippu, suunnitelmat eivät ohjaa sen mukaan</string>
+  <string name="card_demand_plans_from" formatted="false">Suunnitelmat pitävät huipun matalana {date} alkaen</string>
+  <string name="card_demand_plans_learning" formatted="false">Suunnitelmat pitävät huipun matalana, kun kahden viikon mittaukset on saatu</string>
+  <string name="card_demand_plans_add_price" formatted="false">Lisää hinta per kW, niin suunnitelmat pitävät huipun matalana</string>
   <string name="card_demand_reason_no_site" formatted="false">Mitataan, kun laturi kuuluu kohteeseen, jossa on sähkömittari.</string>
   <string name="card_demand_reason_needs_total_grid_power" formatted="false">Mitataan, kun kohteella on verkon kokonaisteho.</string>
   <string name="card_demand_reason_unknown" formatted="false">Tämä kohde ei voi mitata sitä.</string>
@@ -1288,6 +1293,7 @@
   <string name="card_battery_line_checking_after_update" formatted="false">Tarkistetaan akku uudelleen päivityksen jälkeen.</string>
   <string name="card_battery_line_on" formatted="false">Päällä: SpotNav ohjaa akkua.</string>
   <string name="card_battery_line_watching_ai_mode" formatted="false">Ei vielä ohjaa: akku pysyy AI-tilassa, kunnes hyväksyt ohjauksen siirron.</string>
+  <string name="card_battery_line_watching_planner" formatted="false">Ei vielä ohjaa: akun oma suunnittelija ohjaa sitä, kunnes hyväksyt ohjauksen siirron.</string>
   <string name="card_battery_line_waiting" formatted="false">Odotetaan sopivaa hetkeä tarkistukselle.</string>
   <string name="card_battery_line_waiting_after_update" formatted="false">Odotetaan sopivaa hetkeä tarkistaa akku uudelleen päivityksen jälkeen.</string>
   <string name="card_battery_line_failed" formatted="false">Tarkistus epäonnistui: ”{mode}” ei toiminut. Kytke pois ja päälle tarkistaaksesi uudelleen.</string>
@@ -1459,7 +1465,8 @@
   <string name="card_perfect_needs_accepted" formatted="false">Jotta SpotNav lataisi näin oikeasti, hyväksy riski Home Assistantin pysähtymisestä akun asetuksissa.</string>
   <string name="card_perfect_best_none" formatted="false">SpotNavin rivit laskettiin silloin voimassa olleilla asetuksilla, ennen parhaita mahdollisia asetuksia, joten ne voivat olla liian matalia.</string>
   <string name="card_perfect_older" formatted="false">{days} vanhempaa vuorokautta ei ole mukana: SpotNavin rivit laskettiin silloin rajoituksella, joka ei ole enää voimassa, eikä niitä vuorokausia voi laskea uudelleen.</string>
-  <string name="card_perfect_heading_recent" formatted="false">Osuus täydellisestä, viimeiset {days} vuorokautta</string>
+  <string name="card_perfect_heading_recent" formatted="false">Viimeiset {days} vuorokautta</string>
+  <string name="card_perfect_share_col" formatted="false">Osuus</string>
   <string name="card_perfect_heading_day" formatted="false">Osuus täydellisestä, tämä päivä</string>
   <string name="card_perfect_recent_note" formatted="false">Yksittäinen päivä heilahtelee sen mukaan, mitä seuraavan päivän hinnat tekevät keskiyöllä jäljellä olevalle energialle. Useampi vuorokausi yhdessä kertoo enemmän.</string>
   <string name="card_house_saving_details_head" formatted="false">SpotNavin säästöä verrataan:</string>
@@ -2149,6 +2156,7 @@
   <string name="card_house_period_line_open" formatted="false">Avaa tiedot: {period}</string>
   <string name="card_battery_need_integration_update" formatted="false">Päivitä integraatio {integration} versioon {version} tai uudempaan: aiemmissa versioissa on tunnettu ongelma tämän akun ohjauksessa.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">Tämän akun ohjaus odottaa integraation {integration} versiota {version} tai uudempaa: aiemmat versiot rikkovat asetukset, joita SpotNav kirjoittaa. SpotNav lukee akkua edelleen ja näyttää, mitä se tekisi.</string>
+  <string name="card_battery_need_emaldo_firmware_update" formatted="false">Päivitä laitteen laiteohjelmisto Local control for Emaldo versioon {version} tai uudempaan: SpotNav ei ohjaa aiempia versioita 0.7:stä alkaen. Se lukee akkua edelleen ja näyttää, mitä se tekisi.</string>
   <string name="card_house_sun_estimated" formatted="false">Päivät ilman yön varttitarkastusta on arvioitu tuntitilastoista: tunnin sisällä ostettu ja myyty energia kumoavat toisensa.</string>
   <string name="card_battery_need_no_battery_control" formatted="false">SpotNav ei vielä osaa ohjata tämän merkin akkuja.</string>
   <string name="card_battery_need_firmware_unknown" formatted="false">Ota akun laiteohjelmistoanturi käyttöön Home Assistantissa.</string>
@@ -2156,9 +2164,16 @@
   <string name="card_battery_need_needs_hacs" formatted="false">Akun ohjaus vaatii HACS-integraation ({repo}); Home Assistantin sisäänrakennetusta integraatiosta se puuttuu.</string>
   <string name="card_battery_need_outside_control" formatted="false">Jokin muu ohjaa akkua nyt, joten SpotNav ei ohjaa mitään.</string>
   <string name="card_battery_need_ai_takeover_ack" formatted="false">Hyväksy, että SpotNav ottaa ohjauksen akun AI-tilalta.</string>
+  <string name="card_battery_need_planner_takeover_ack" formatted="false">Hyväksy, että SpotNavin suunnitelma ohittaa akun oman suunnittelijan.</string>
   <string name="card_battery_need_strategy_ack" formatted="false">Hyväksy, että SpotNavin komennot ohittavat strategian, jota akku ajaa omassa pilvessään.</string>
   <string name="card_battery_need_hardware_test_first" formatted="false">Aja ensin laitteistotesti (Home Assistant → Tuki → Aja laitteistotesti): kunnes se on mennyt kerran läpi tällä akulla, SpotNav vain näyttää, mitä se tekisi. Päivityksen jälkeen SpotNav tarkistaa akun itse.</string>
   <string name="card_battery_need_hardware_test_again" formatted="false">Aja laitteistotesti uudelleen (Home Assistant → Tuki → Aja laitteistotesti): akun tarkistus päivityksen jälkeen ei mennyt läpi, joten SpotNav vain näyttää, mitä se tekisi, kunnes testi menee läpi.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_one" formatted="false">{kinds} odottaa tämän akun laitteistotestiä (Tuki → Aja laitteistotesti); muu ohjaus jatkuu.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_many" formatted="false">{kinds} odottavat tämän akun laitteistotestiä (Tuki → Aja laitteistotesti); muu ohjaus jatkuu.</string>
+  <string name="card_battery_need_kind_charge" formatted="false">verkosta lataaminen</string>
+  <string name="card_battery_need_kind_sale" formatted="false">myynti</string>
+  <string name="card_battery_need_kind_discharge_house" formatted="false">talon kattaminen</string>
+  <string name="card_battery_need_kind_hold" formatted="false">akun pidättäminen</string>
   <string name="card_battery_need_recipe_blocked" formatted="false">SpotNav on keskeyttänyt tämän akun ohjauksen sen nykyisellä laiteohjelmistolla tunnetun ongelman vuoksi ja vain näyttää, mitä se tekisi. Ongelman korjaava SpotNav-päivitys jatkaa ohjausta.</string>
   <string name="card_battery_need_tester_signup" formatted="false">Tämän akkumerkin ohjausta testataan vielä yhdessä käyttäjien kanssa. Ryhdy testaajaksi (yllä), niin voit ajaa laitteistotestin.</string>
   <string name="card_battery_need_control_code" formatted="false">Laitteistotesti meni läpi. Ohjaus alkaa, kun syötät ohjauskoodin, jonka saat sähköpostilla kehittäjän luettua tuloksen (Home Assistant → Tuki → Laitteistotesti).</string>

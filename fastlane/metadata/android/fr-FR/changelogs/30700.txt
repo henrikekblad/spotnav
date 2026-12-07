@@ -1,0 +1,7 @@
+Nouveautés de la 3.7 :
+- Suit SpotNav pour Home Assistant 3.1
+- Tarif de puissance : le niveau sous lequel les plans maintiennent la pointe
+- Emaldo : acceptez que SpotNav passe avant le planificateur de la box
+- Indique quand la borne reste allumée avec une voiture pleine
+- Nomme les commandes de batterie qui attendent un test matériel
+- Part du parfait plus claire pour un jour sous Gains

@@ -40,6 +40,6 @@ class ChargingPhasesTextTest {
     @Test fun theHistoryMonthIsAbbreviatedInTheLocale() {
         val october = java.time.LocalDate.of(2026, 10, 3)
         assertEquals("Oct", ChargingPhasesText.monthAbbreviation(october, java.util.Locale.UK))
-        assertEquals("okt.", ChargingPhasesText.monthAbbreviation(october, java.util.Locale.forLanguageTag("sv")))
+        assertEquals("okt", ChargingPhasesText.monthAbbreviation(october, java.util.Locale.forLanguageTag("sv")))
     }
 }

@@ -760,6 +760,11 @@
   <string name="card_demand_prices" formatted="false">{winter} / {summer} {unit} (winter / summer)</string>
   <string name="card_demand_month" formatted="false">This month: {kw} – {peaks}</string>
   <string name="card_demand_month_none" formatted="false">No peak yet this month</string>
+  <string name="card_demand_plans_keep_under" formatted="false">The plans keep the peak under {kw}</string>
+  <string name="card_demand_plans_top_one" formatted="false">Shown only: with a single peak a month, the plans do not steer by it</string>
+  <string name="card_demand_plans_from" formatted="false">The plans keep the peak low from {date}</string>
+  <string name="card_demand_plans_learning" formatted="false">The plans keep the peak low once two weeks are measured</string>
+  <string name="card_demand_plans_add_price" formatted="false">Add the price per kW and the plans keep the peak low</string>
   <string name="card_demand_reason_no_site" formatted="false">Measured once the charger is in a site with a grid meter.</string>
   <string name="card_demand_reason_needs_total_grid_power" formatted="false">Measured once the site has its total grid power.</string>
   <string name="card_demand_reason_unknown" formatted="false">This site cannot measure it.</string>
@@ -1301,6 +1306,7 @@
   <string name="card_battery_line_checking_after_update" formatted="false">Checking the battery again after an update.</string>
   <string name="card_battery_line_on" formatted="false">On: SpotNav runs the battery.</string>
   <string name="card_battery_line_watching_ai_mode" formatted="false">Not controlling yet: the battery stays in AI mode until you accept the takeover.</string>
+  <string name="card_battery_line_watching_planner" formatted="false">Not controlling yet: the battery\'s own planner runs it until you accept the takeover.</string>
   <string name="card_battery_line_waiting" formatted="false">Waiting for a suitable moment for the check.</string>
   <string name="card_battery_line_waiting_after_update" formatted="false">Waiting for a suitable moment to check the battery again after an update.</string>
   <string name="card_battery_line_failed" formatted="false">The check failed: “{mode}” did not work. Turn the switch off and on to check again.</string>
@@ -1472,7 +1478,8 @@
   <string name="card_perfect_needs_accepted" formatted="false">For SpotNav to charge like this for real, accept the risk if Home Assistant stops, in the battery settings.</string>
   <string name="card_perfect_best_none" formatted="false">SpotNav\'s rows were worked out with the settings in place then, before the best possible settings, so they may be too low.</string>
   <string name="card_perfect_older" formatted="false">{days} older days are left out: SpotNav\'s rows were worked out then under a limit that no longer applies, and those days cannot be worked out again.</string>
-  <string name="card_perfect_heading_recent" formatted="false">Share of perfect, last {days} days</string>
+  <string name="card_perfect_heading_recent" formatted="false">The last {days} days</string>
+  <string name="card_perfect_share_col" formatted="false">Share</string>
   <string name="card_perfect_heading_day" formatted="false">Share of perfect, this day</string>
   <string name="card_perfect_recent_note" formatted="false">A single day swings with what the next day\'s prices make of the energy left at midnight. Several days together say more.</string>
   <string name="card_house_saving_details_head" formatted="false">What SpotNav saved is compared with:</string>
@@ -2162,6 +2169,7 @@
   <string name="card_house_period_line_open" formatted="false">Open the details for {period}</string>
   <string name="card_battery_need_integration_update" formatted="false">Update the {integration} integration to {version} or newer: earlier releases have a known problem with this battery\'s control.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">Control of this battery waits for the {integration} integration {version} or newer: earlier releases break the settings SpotNav writes. SpotNav still reads the battery and shows what it would do.</string>
+  <string name="card_battery_need_emaldo_firmware_update" formatted="false">Update the box\'s firmware, Local control for Emaldo, to {version} or newer: SpotNav does not control earlier releases from 0.7 on. It still reads the battery and shows what it would do.</string>
   <string name="card_house_sun_estimated" formatted="false">Days without the nightly quarter-hour review are estimated from the hourly statistics: within an hour, the energy bought and the energy sold net against each other.</string>
   <string name="card_battery_need_no_battery_control" formatted="false">SpotNav cannot run this brand of battery yet.</string>
   <string name="card_battery_need_firmware_unknown" formatted="false">Enable the battery\'s firmware sensor in Home Assistant.</string>
@@ -2169,9 +2177,16 @@
   <string name="card_battery_need_needs_hacs" formatted="false">This battery\'s control needs the HACS integration ({repo}); Home Assistant\'s built-in integration lacks it.</string>
   <string name="card_battery_need_outside_control" formatted="false">Something else runs the battery now, so SpotNav controls nothing.</string>
   <string name="card_battery_need_ai_takeover_ack" formatted="false">Accept that SpotNav takes over from the battery\'s AI mode.</string>
+  <string name="card_battery_need_planner_takeover_ack" formatted="false">Accept that SpotNav\'s plan goes before the battery\'s own planner.</string>
   <string name="card_battery_need_strategy_ack" formatted="false">Accept that SpotNav\'s commands override the strategy the battery runs in its own cloud.</string>
   <string name="card_battery_need_hardware_test_first" formatted="false">Run the hardware test (Home Assistant → Support → Run hardware test) first: until it has passed once on this battery, SpotNav only shows what it would do. After an update SpotNav checks the battery by itself.</string>
   <string name="card_battery_need_hardware_test_again" formatted="false">Run the hardware test again (Home Assistant → Support → Run hardware test): the battery\'s check after an update did not pass, so SpotNav only shows what it would do until the test passes.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_one" formatted="false">{kinds} waits for a hardware test on this battery (Support → Run hardware test); the rest of the control runs on.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_many" formatted="false">{kinds} wait for a hardware test on this battery (Support → Run hardware test); the rest of the control runs on.</string>
+  <string name="card_battery_need_kind_charge" formatted="false">grid charging</string>
+  <string name="card_battery_need_kind_sale" formatted="false">selling</string>
+  <string name="card_battery_need_kind_discharge_house" formatted="false">covering the house</string>
+  <string name="card_battery_need_kind_hold" formatted="false">holding</string>
   <string name="card_battery_need_recipe_blocked" formatted="false">SpotNav has paused control of this battery on its present firmware because of a known problem, and only shows what it would do. A SpotNav update that fixes it resumes control.</string>
   <string name="card_battery_need_tester_signup" formatted="false">Control of this battery brand is still being tested together with users. Become a tester (above) to run the hardware test.</string>
   <string name="card_battery_need_control_code" formatted="false">The hardware test passed. Control starts once you enter the control code you get by e-mail after the developer has read the result (Home Assistant → Support → Hardware test).</string>

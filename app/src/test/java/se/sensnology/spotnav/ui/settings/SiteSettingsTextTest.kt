@@ -103,6 +103,43 @@ class SiteSettingsTextTest {
         for (language in CardStringsXml.LANGUAGES) assertEquals(3, text(language).needs(shown).steps.size)
     }
 
+    @Test fun aHardwareTestAskedAgainForTheKindsAnUpdateAddedNamesThem() {
+        fun step(code: String, language: String = "en") = text(language).needs(withNeeds(code)).steps.single().text
+        assertEquals(
+            "Selling waits for a hardware test on this battery (Support → Run hardware test); the rest of the control runs on.",
+            step("hardware_test_again:sale")
+        )
+        assertTrue(step("hardware_test_again:charge,sale").startsWith("Grid charging and selling wait for a hardware test"))
+        assertTrue(step("hardware_test_again:charge,sale", "sv").startsWith("Nätladdning och försäljning väntar"))
+        // No kind this app knows, or none: the whole battery waits, as before.
+        val whole = step("hardware_test_again")
+        assertEquals(whole, step("hardware_test_again:levitate"))
+        assertFalse(whole.contains("{kinds}"))
+    }
+
+    @Test fun anEmaldoBoxOnItsOwnPlannerAsksForTheAcknowledgementAndAnOlderFirmwareForTheUpdate() {
+        // The vendored fixture: a box on firmware 0.9.0 whose own planner stays set, only watched until accepted.
+        val planner = status("battery_control/needs_planner_ack.json")
+        assertEquals("watching:planner", planner.line)
+        val needs = text().needs(planner)
+        assertEquals("One thing left before SpotNav can control the battery", needs.heading)
+        assertEquals("Accept that SpotNav's plan goes before the battery's own planner.", needs.steps.single().text)
+        // Accepted with the card's button, as the AI-mode takeover.
+        assertTrue(needs.steps.single().inHomeAssistant)
+        assertEquals("Godkänn att SpotNavs plan går före batteriets egen planerare.", text("sv").needs(planner).steps.single().text)
+        val update = text().needs(withNeeds("emaldo_firmware_update:0.9.0"))
+        assertEquals(
+            "Update the box's firmware, Local control for Emaldo, to 0.9.0 or newer: SpotNav does not control earlier releases from 0.7 on. It still reads the battery and shows what it would do.",
+            update.steps.single().text
+        )
+        assertFalse(update.steps.single().inHomeAssistant)
+        for (language in CardStringsXml.LANGUAGES) {
+            val both = text(language).needs(withNeeds("planner_takeover_ack", "emaldo_firmware_update:0.9.0"))
+            assertEquals(2, both.steps.size)
+            assertTrue(language, both.steps[1].text.contains("0.9.0") && both.steps[1].text.contains("Local control for Emaldo"))
+        }
+    }
+
     @Test fun theLinesNobodyCanActOnComeFirstAndTheDisabledSettingsAreOneStep() {
         val shown = withNeeds(
             "control_disabled:remote_ems", "outside_control:foreign_command", "hardware_test_first", "control_disabled:grid_charge",

@@ -1,0 +1,7 @@
+Nieuw in 3.7:
+- Volgt SpotNav voor Home Assistant 3.1
+- Capaciteitstarief: het niveau waaronder de plannen de piek houden
+- Emaldo: bevestig dat SpotNav voor de eigen planner van de box gaat
+- Zegt wanneer de laadpaal bij een volle auto aan blijft
+- Noemt de batterijopdrachten die op een hardwaretest wachten
+- Duidelijker aandeel van perfect voor een dag onder Opbrengst

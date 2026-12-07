@@ -1,11 +1,11 @@
 package se.sensnology.spotnav.ui.site
 
+import se.sensnology.spotnav.app.ShortDates
 import se.sensnology.spotnav.ha.house.House
 import se.sensnology.spotnav.ha.house.HouseHistory
 import se.sensnology.spotnav.ha.house.HouseLoads
 import java.time.LocalDate
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 
 /** What the Energy flow tab shows for the shown period. */
 internal sealed interface FlowContent {
@@ -95,7 +95,7 @@ internal object FlowModel {
 
     /** A day as the card's `dateLabel` writes it: "tis 12 nov". */
     private fun dateLabel(text: SiteText, day: LocalDate): String =
-        DateTimeFormatter.ofPattern("EEE d MMM", text.locale).format(day).replace(".", "")
+        ShortDates.format("EEE d MMM", text.locale, day)
 
     /** A history that was refused: its stable code, or none. Unsupported where the integration lacks the action or this version. */
     class FlowFailure(val code: String?, val unsupportedVersion: Boolean = false) {

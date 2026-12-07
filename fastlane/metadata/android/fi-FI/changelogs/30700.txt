@@ -1,0 +1,7 @@
+Uutta versiossa 3.7:
+- Seuraa SpotNav for Home Assistant 3.1 -versiota
+- Tehomaksu: taso, jonka alle suunnitelmat pitävät huipun
+- Emaldo: hyväksy, että SpotNav menee laitteen oman suunnittelijan edelle
+- Kertoo, kun laturi jätetään päälle täyden auton kanssa
+- Nimeää akkukomennot, jotka odottavat laitteistotestiä
+- Selkeämpi osuus täydellisestä päivälle Tuotto-kohdassa

@@ -13,6 +13,7 @@ import android.widget.RadioButton
 import android.widget.SeekBar
 import android.widget.TextView
 import se.sensnology.spotnav.R
+import se.sensnology.spotnav.app.ShortDates
 import se.sensnology.spotnav.chargers.ChargerProfile
 import se.sensnology.spotnav.app.AppLanguageSettings
 import se.sensnology.spotnav.chart.DashboardChart
@@ -58,7 +59,6 @@ import se.sensnology.spotnav.vehicles.VehicleStatus
 import se.sensnology.spotnav.widget.WidgetSettings
 import java.time.DayOfWeek
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
 import java.util.Locale
 
@@ -310,7 +310,7 @@ internal class PlanCardController(scope: ViewScope, private val shell: ScreenShe
             onDateRadio.isChecked = date != null
             dateButton.visibility = if (date != null) View.VISIBLE else View.GONE
             dateButton.isEnabled = onDateRadio.isEnabled && departureDays != null
-            dateButton.text = date?.let { DateTimeFormatter.ofPattern("EEE d MMM", dayLocale()).format(it) }.orEmpty()
+            dateButton.text = date?.let { ShortDates.format("EEE d MMM", dayLocale(), it) }.orEmpty()
             dateHelp.visibility = if (date != null) View.VISIBLE else View.GONE
             weekdayGroup.visibility = if (date == null) View.VISIBLE else View.GONE
             weekdayBoxes.forEach { it.isEnabled = dailyRadio.isEnabled }

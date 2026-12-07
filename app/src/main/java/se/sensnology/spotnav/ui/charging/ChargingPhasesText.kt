@@ -1,8 +1,8 @@
 package se.sensnology.spotnav.ui.charging
 
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import java.util.Locale
+import se.sensnology.spotnav.app.ShortDates
 
 /**
  * The words of the charger card's two short rows, kept apart from the view so they are tested
@@ -16,5 +16,5 @@ internal object ChargingPhasesText {
 
     /** The month of [date] abbreviated as [locale] writes it ("Oct", "okt."), for the history row. */
     fun monthAbbreviation(date: LocalDate, locale: Locale): String =
-        DateTimeFormatter.ofPattern("LLL", locale).format(date)
+        ShortDates.format("LLL", locale, date)
 }

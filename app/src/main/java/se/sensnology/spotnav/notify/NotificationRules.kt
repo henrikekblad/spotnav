@@ -219,7 +219,9 @@ internal object NotificationRules {
         // The car stopped the plan's charge by itself and nothing shows it has room: no window starts it again.
         "car_ended_done",
         // The car ends a charge to its own limit itself: one that stops there is full, not a fault.
-        "charging_to_vehicle_limit", "topping_off", "not_reached_after_departure"
+        "charging_to_vehicle_limit", "topping_off", "not_reached_after_departure",
+        // The car ended that charge full and the charger is left on for what the car draws by itself.
+        "left_on_full"
     )
 
     private val CLOCK: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")

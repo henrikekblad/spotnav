@@ -747,6 +747,11 @@
   <string name="card_demand_prices" formatted="false">{winter} / {summer} {unit} (Winter / Sommer)</string>
   <string name="card_demand_month" formatted="false">Diesen Monat: {kw} – {peaks}</string>
   <string name="card_demand_month_none" formatted="false">Noch keine Spitze in diesem Monat</string>
+  <string name="card_demand_plans_keep_under" formatted="false">Die Pläne halten die Spitze unter {kw}</string>
+  <string name="card_demand_plans_top_one" formatted="false">Nur angezeigt: bei einer einzigen Spitze im Monat steuern die Pläne nicht danach</string>
+  <string name="card_demand_plans_from" formatted="false">Die Pläne halten die Spitze ab {date} niedrig</string>
+  <string name="card_demand_plans_learning" formatted="false">Die Pläne halten die Spitze niedrig, sobald zwei Wochen gemessen sind</string>
+  <string name="card_demand_plans_add_price" formatted="false">Preis pro kW eintragen, dann halten die Pläne die Spitze niedrig</string>
   <string name="card_demand_reason_no_site" formatted="false">Wird gemessen, sobald die Ladestation zu einem Standort mit Stromzähler gehört.</string>
   <string name="card_demand_reason_needs_total_grid_power" formatted="false">Wird gemessen, sobald der Standort die gesamte Netzleistung hat.</string>
   <string name="card_demand_reason_unknown" formatted="false">Dieser Standort kann ihn nicht messen.</string>
@@ -1288,6 +1293,7 @@
   <string name="card_battery_line_checking_after_update" formatted="false">Prüft den Speicher nach einem Update erneut.</string>
   <string name="card_battery_line_on" formatted="false">An: SpotNav steuert den Speicher.</string>
   <string name="card_battery_line_watching_ai_mode" formatted="false">Steuert noch nichts: Der Speicher bleibt im KI-Modus, bis du die Übernahme bestätigst.</string>
+  <string name="card_battery_line_watching_planner" formatted="false">Steuert noch nichts: der eigene Planer des Speichers steuert ihn, bis du die Übernahme bestätigst.</string>
   <string name="card_battery_line_waiting" formatted="false">Wartet auf einen passenden Zeitpunkt für die Prüfung.</string>
   <string name="card_battery_line_waiting_after_update" formatted="false">Wartet auf einen passenden Zeitpunkt, um den Speicher nach einem Update erneut zu prüfen.</string>
   <string name="card_battery_line_failed" formatted="false">Die Prüfung ist fehlgeschlagen: „{mode}“ hat nicht funktioniert. Aus- und wieder einschalten, um erneut zu prüfen.</string>
@@ -1459,7 +1465,8 @@
   <string name="card_perfect_needs_accepted" formatted="false">Damit SpotNav wirklich so lädt, akzeptiere in den Batterieeinstellungen das Risiko, falls Home Assistant stoppt.</string>
   <string name="card_perfect_best_none" formatted="false">SpotNavs Zeilen wurden mit den damals geltenden Einstellungen gerechnet, vor den bestmöglichen Einstellungen, und können daher zu niedrig sein.</string>
   <string name="card_perfect_older" formatted="false">{days} ältere Tage sind nicht dabei: SpotNavs Zeilen wurden damals mit einer Begrenzung gerechnet, die nicht mehr gilt, und diese Tage lassen sich nicht neu rechnen.</string>
-  <string name="card_perfect_heading_recent" formatted="false">Anteil am Perfekten, letzte {days} Tage</string>
+  <string name="card_perfect_heading_recent" formatted="false">Die letzten {days} Tage</string>
+  <string name="card_perfect_share_col" formatted="false">Anteil</string>
   <string name="card_perfect_heading_day" formatted="false">Anteil am Perfekten, dieser Tag</string>
   <string name="card_perfect_recent_note" formatted="false">Ein einzelner Tag schwankt mit dem, was die Preise des nächsten Tages aus der um Mitternacht verbliebenen Energie machen. Mehrere Tage zusammen sagen mehr.</string>
   <string name="card_house_saving_details_head" formatted="false">Was SpotNav gespart hat, wird verglichen mit:</string>
@@ -2149,6 +2156,7 @@
   <string name="card_house_period_line_open" formatted="false">Details für {period} öffnen</string>
   <string name="card_battery_need_integration_update" formatted="false">Aktualisiere die Integration {integration} auf {version} oder neuer: frühere Versionen haben ein bekanntes Problem mit der Steuerung dieses Speichers.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">Die Steuerung dieses Speichers wartet auf die Integration {integration} {version} oder neuer: frühere Versionen machen die Einstellungen unbrauchbar, die SpotNav schreibt. SpotNav liest den Speicher weiterhin und zeigt, was es tun würde.</string>
+  <string name="card_battery_need_emaldo_firmware_update" formatted="false">Aktualisiere die Firmware der Box, Local control for Emaldo, auf {version} oder neuer: frühere Versionen ab 0.7 steuert SpotNav nicht. SpotNav liest den Speicher weiter und zeigt, was es tun würde.</string>
   <string name="card_house_sun_estimated" formatted="false">Tage ohne die nächtliche Viertelstundenprüfung sind aus der Stundenstatistik geschätzt: Innerhalb einer Stunde gleichen sich gekaufte und verkaufte Energie aus.</string>
   <string name="card_battery_need_no_battery_control" formatted="false">SpotNav kann Speicher dieser Marke noch nicht steuern.</string>
   <string name="card_battery_need_firmware_unknown" formatted="false">Aktiviere den Firmware-Sensor des Speichers in Home Assistant.</string>
@@ -2156,9 +2164,16 @@
   <string name="card_battery_need_needs_hacs" formatted="false">Die Steuerung des Speichers braucht die HACS-Integration ({repo}); der eingebauten Integration von Home Assistant fehlt sie.</string>
   <string name="card_battery_need_outside_control" formatted="false">Gerade steuert etwas anderes den Speicher, daher steuert SpotNav nichts.</string>
   <string name="card_battery_need_ai_takeover_ack" formatted="false">Bestätige, dass SpotNav den KI-Modus des Speichers ablöst.</string>
+  <string name="card_battery_need_planner_takeover_ack" formatted="false">Bestätige, dass der Plan von SpotNav Vorrang vor dem eigenen Planer des Speichers hat.</string>
   <string name="card_battery_need_strategy_ack" formatted="false">Bestätige, dass die Befehle von SpotNav Vorrang vor der Strategie haben, die der Speicher in seiner eigenen Cloud fährt.</string>
   <string name="card_battery_need_hardware_test_first" formatted="false">Führe zuerst den Hardwaretest aus (Home Assistant → Support → Hardwaretest ausführen): Bis er einmal mit diesem Speicher bestanden ist, zeigt SpotNav nur, was es tun würde. Nach einem Update prüft SpotNav den Speicher selbst.</string>
   <string name="card_battery_need_hardware_test_again" formatted="false">Führe den Hardwaretest erneut aus (Home Assistant → Support → Hardwaretest ausführen): Die Prüfung des Speichers nach einem Update ist nicht bestanden, daher zeigt SpotNav nur, was es tun würde, bis der Test bestanden ist.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_one" formatted="false">{kinds} wartet auf einen Hardwaretest dieses Speichers (Support → Hardwaretest ausführen); die übrige Steuerung läuft weiter.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_many" formatted="false">{kinds} warten auf einen Hardwaretest dieses Speichers (Support → Hardwaretest ausführen); die übrige Steuerung läuft weiter.</string>
+  <string name="card_battery_need_kind_charge" formatted="false">Netzladen</string>
+  <string name="card_battery_need_kind_sale" formatted="false">Verkauf</string>
+  <string name="card_battery_need_kind_discharge_house" formatted="false">Deckung des Hauses</string>
+  <string name="card_battery_need_kind_hold" formatted="false">Halten des Speichers</string>
   <string name="card_battery_need_recipe_blocked" formatted="false">SpotNav hat die Steuerung dieses Speichers mit seiner aktuellen Firmware wegen eines bekannten Problems pausiert und zeigt nur, was es tun würde. Ein SpotNav-Update, das es behebt, nimmt die Steuerung wieder auf.</string>
   <string name="card_battery_need_tester_signup" formatted="false">Die Steuerung dieser Speichermarke wird noch gemeinsam mit Nutzern getestet. Werde Tester (oben), um den Hardwaretest auszuführen.</string>
   <string name="card_battery_need_control_code" formatted="false">Der Hardwaretest ist bestanden. Die Steuerung startet, sobald du den Steuercode eingibst, den du per E-Mail bekommst, wenn der Entwickler das Ergebnis gelesen hat (Home Assistant → Support → Hardwaretest).</string>

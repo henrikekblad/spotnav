@@ -440,6 +440,13 @@ class NotificationRulesTest {
         assertNull(snapshot.stopReason)
     }
 
+    @Test fun aFullCarWhoseChargerIsLeftOnIsNoFaultAsATopOff() {
+        val left = startIdle()
+        left.getJSONObject("status").getJSONArray("lines").put(JSONObject().put("code", "left_on_full").put("params", JSONObject()))
+        val snapshot = NotificationRules.snapshot(Dashboard.parse(left), Instant.parse("2026-09-22T07:00:00Z"), ZoneId.of("UTC"))
+        assertNull(snapshot.stopReason)
+    }
+
     @Test fun aDeadlineTooShortIsAtRiskAndAMetNeedIsNoFault() {
         val json = startIdle()
         json.getJSONObject("planning").put("reason", "deadline_too_short")

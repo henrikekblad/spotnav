@@ -238,6 +238,37 @@ class HaStatusTextTest {
         assertEquals(HaStatusWording.text("en", HaStatusWording.UNKNOWN_CODE), say("some_future_code", emptyMap()))
     }
 
+    @Test fun aChargerLeftOnAfterAFullCarIsAHeadlineOrAFactUnderTheSunsHeadline() {
+        val left = StatusLine("left_on_full", emptyMap())
+        assertEquals(
+            "Bilen är full. Laddaren lämnas på, så att förklimatisering och balansering tar ström från elnätet.",
+            HaStatusText.render(DashboardStatus(listOf(left), StatusTone.NORMAL), format("sv"), now)
+        )
+        val solar = StatusLine("solar_charging", mapOf("requested_a" to 10.0))
+        val joined = HaStatusText.render(DashboardStatus(listOf(solar, left), StatusTone.NORMAL), format("en"), now)!!
+        assertTrue(joined, joined.endsWith(" · The car is full. The charger is left on, so preconditioning and balancing draw from the grid."))
+    }
+
+    @Test fun aNewerHomeAssistantsUnknownFactIsLeftOutAndAnUnknownHeadlineIsWordedNeutrally() {
+        val unknown = StatusLine("from_the_future", mapOf("n" to 3))
+        val charging = StatusLine("charging_now", emptyMap())
+        // A fact this app has no words for, after a headline it words: the headline alone, never "see Home Assistant".
+        assertEquals("Charging now.", HaStatusText.render(DashboardStatus(listOf(charging, unknown), StatusTone.NORMAL), format("en"), now))
+        // An unknown headline: the neutral sentence, with the facts this app words after it.
+        val neutral = HaStatusWording.text("en", HaStatusWording.UNKNOWN_CODE)!!.removeSuffix(".")
+        assertEquals(
+            "$neutral · Charging now.",
+            HaStatusText.render(DashboardStatus(listOf(unknown, charging, unknown), StatusTone.NORMAL), format("en"), now)
+        )
+        // The note keeps its own line whatever the headline.
+        val parts = HaStatusText.parts(
+            DashboardStatus(listOf(unknown, StatusLine("settings_suggested", mapOf("fields" to listOf("amps")))), StatusTone.NORMAL),
+            format("en"), now
+        )
+        assertEquals(HaStatusWording.text("en", HaStatusWording.UNKNOWN_CODE), parts.headline)
+        assertEquals(1, parts.notes.size)
+    }
+
     @Test fun aBlockWithNoLinesHasNothingToSay() {
         assertEquals(null, HaStatusText.render(DashboardStatus(emptyList(), StatusTone.NORMAL), format("en"), now))
     }
@@ -963,7 +994,7 @@ class ImportTargetStatusTextTest {
 
     @Test fun aReleasedTargetSaysWhoSetItAsideAndUntilWhen() {
         val released = mapOf("departure" to "2026-09-23T05:00:00+00:00", "target_kw" to 6.0, "automatic" to false)
-        assertEquals("Effektmålet är släppt av dig till kl. ${day()} 07:00.", say("import_target_released", released))
+        assertEquals("Effektmålet är släppt av dig till kl. ons 23 sep 07:00.", say("import_target_released", released))
         assertEquals(
             "Effektmålet släpps: bilen behöver effekten för att bli klar till avresan.",
             say("import_target_released", released + mapOf("automatic" to true, "departure" to null))
@@ -981,7 +1012,4 @@ class ImportTargetStatusTextTest {
         assertEquals("Gästbil · klar, väntar på urkoppling", say("guest_done", emptyMap()))
         assertEquals("Guest car · done, waiting to be unplugged", HaStatusText.line(StatusLine("guest_done", emptyMap()), format("en"), now))
     }
-
-    private fun day() = java.time.format.DateTimeFormatter.ofPattern("EEE d MMM", java.util.Locale.forLanguageTag("sv"))
-        .format(java.time.ZonedDateTime.parse("2026-09-23T07:00:00+02:00[Europe/Stockholm]"))
 }

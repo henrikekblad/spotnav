@@ -104,6 +104,24 @@ class GridTariffBlockTest {
         assertNull(DashboardGridTariff.parse(JSONObject(example).put("demand", HaFixtures.json("grid_tariff/pilot_demand.json").getJSONObject("demand").put("power_level", JSONObject(level).put("level_kw", 0)))))
     }
 
+    @Test fun thePlansFiguresAreAskedForAndRead() {
+        assertTrue("demand_plans" in WebhookReads.FIELDS)
+        val plans = withDemand { }.demand!!.plans!!
+        assertEquals(DemandPlans(false, "top_one", "2026-10-06T06:00:00+00:00", listOf(6.975, 0.0)), plans)
+        val acting = JSONObject().put("state", "acting").put("reason", JSONObject.NULL).put("acts_from", JSONObject.NULL)
+            .put("keep_under_kw", org.json.JSONArray().put(5.5).put(JSONObject.NULL))
+        assertEquals(DemandPlans(true, null, null, listOf(5.5, null)), withDemand { put("plans", acting) }.demand!!.plans)
+        // A Home Assistant before them, a site that cannot measure, and figures this app cannot read: no plans' line,
+        // the block itself still read.
+        assertNull(withDemand { remove("plans") }.demand!!.plans)
+        assertNull(withDemand { put("plans", JSONObject.NULL) }.demand!!.plans)
+        for (odd in listOf(JSONObject(acting.toString()).put("state", "steering"), JSONObject(acting.toString()).put("keep_under_kw", org.json.JSONArray().put(-1)))) {
+            val read = withDemand { put("plans", odd) }.demand!!
+            assertNull(read.plans)
+            assertEquals(2, read.components.size)
+        }
+    }
+
     @Test fun aWriteNamesTheStoredLevelAndASetOrRemovedOneIsSentAsStated() {
         val held = withDemand { put("power_level", JSONObject(level)); put("level_count", JSONObject(count)) }
         assertEquals(10.0, held.storedBody().getJSONObject("power_level").getDouble("level_kw"), 0.0)

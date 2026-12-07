@@ -747,6 +747,11 @@
   <string name="card_demand_prices" formatted="false">{winter} / {summer} {unit} (winter / zomer)</string>
   <string name="card_demand_month" formatted="false">Deze maand: {kw} – {peaks}</string>
   <string name="card_demand_month_none" formatted="false">Nog geen piek deze maand</string>
+  <string name="card_demand_plans_keep_under" formatted="false">De plannen houden de piek onder {kw}</string>
+  <string name="card_demand_plans_top_one" formatted="false">Alleen getoond: bij één piek per maand sturen de plannen er niet op</string>
+  <string name="card_demand_plans_from" formatted="false">De plannen houden de piek laag vanaf {date}</string>
+  <string name="card_demand_plans_learning" formatted="false">De plannen houden de piek laag zodra twee weken gemeten zijn</string>
+  <string name="card_demand_plans_add_price" formatted="false">Voeg de prijs per kW toe, dan houden de plannen de piek laag</string>
   <string name="card_demand_reason_no_site" formatted="false">Wordt gemeten zodra de laadpaal bij een locatie met elektriciteitsmeter hoort.</string>
   <string name="card_demand_reason_needs_total_grid_power" formatted="false">Wordt gemeten zodra de locatie het totale netvermogen heeft.</string>
   <string name="card_demand_reason_unknown" formatted="false">Deze locatie kan het niet meten.</string>
@@ -1288,6 +1293,7 @@
   <string name="card_battery_line_checking_after_update" formatted="false">Controleert de batterij opnieuw na een update.</string>
   <string name="card_battery_line_on" formatted="false">Aan: SpotNav stuurt de batterij aan.</string>
   <string name="card_battery_line_watching_ai_mode" formatted="false">Stuurt nog niets: de batterij blijft in AI-modus tot je de overname accepteert.</string>
+  <string name="card_battery_line_watching_planner" formatted="false">Stuurt nog niets: de eigen planner van de batterij stuurt haar tot je de overname accepteert.</string>
   <string name="card_battery_line_waiting" formatted="false">Wacht op een geschikt moment voor de controle.</string>
   <string name="card_battery_line_waiting_after_update" formatted="false">Wacht op een geschikt moment om de batterij na een update opnieuw te controleren.</string>
   <string name="card_battery_line_failed" formatted="false">De controle is mislukt: ‘{mode}’ werkte niet. Zet uit en weer aan om opnieuw te controleren.</string>
@@ -1459,7 +1465,8 @@
   <string name="card_perfect_needs_accepted" formatted="false">Om SpotNav echt zo te laten laden, accepteer je in de batterij-instellingen het risico als Home Assistant stopt.</string>
   <string name="card_perfect_best_none" formatted="false">De regels van SpotNav zijn berekend met de instellingen van toen, vóór de best mogelijke instellingen, en kunnen daardoor te laag zijn.</string>
   <string name="card_perfect_older" formatted="false">{days} oudere dagen tellen niet mee: de regels van SpotNav werden toen berekend met een beperking die niet meer geldt, en die dagen kunnen niet opnieuw worden berekend.</string>
-  <string name="card_perfect_heading_recent" formatted="false">Deel van perfect, laatste {days} dagen</string>
+  <string name="card_perfect_heading_recent" formatted="false">De laatste {days} dagen</string>
+  <string name="card_perfect_share_col" formatted="false">Deel</string>
   <string name="card_perfect_heading_day" formatted="false">Deel van perfect, deze dag</string>
   <string name="card_perfect_recent_note" formatted="false">Eén dag schommelt met wat de prijzen van de volgende dag maken van de energie die om middernacht over is. Meerdere dagen samen zeggen meer.</string>
   <string name="card_house_saving_details_head" formatted="false">Wat SpotNav bespaarde, wordt vergeleken met:</string>
@@ -2149,6 +2156,7 @@
   <string name="card_house_period_line_open" formatted="false">Details van {period} openen</string>
   <string name="card_battery_need_integration_update" formatted="false">Werk de integratie {integration} bij naar {version} of nieuwer: eerdere versies hebben een bekend probleem met de aansturing van deze batterij.</string>
   <string name="card_battery_need_integration_too_old" formatted="false">De aansturing van deze batterij wacht op de integratie {integration} {version} of nieuwer: eerdere versies breken de instellingen die SpotNav schrijft. SpotNav leest de batterij nog steeds en toont wat het zou doen.</string>
+  <string name="card_battery_need_emaldo_firmware_update" formatted="false">Werk de firmware van de box, Local control for Emaldo, bij naar {version} of nieuwer: eerdere versies vanaf 0.7 stuurt SpotNav niet aan. SpotNav leest de batterij nog wel en toont wat het zou doen.</string>
   <string name="card_house_sun_estimated" formatted="false">Dagen zonder de nachtelijke kwartierbeoordeling zijn geschat uit de uurstatistieken: binnen een uur vallen gekochte en verkochte energie tegen elkaar weg.</string>
   <string name="card_battery_need_no_battery_control" formatted="false">SpotNav kan batterijen van dit merk nog niet aansturen.</string>
   <string name="card_battery_need_firmware_unknown" formatted="false">Schakel de firmwaresensor van de batterij in Home Assistant in.</string>
@@ -2156,9 +2164,16 @@
   <string name="card_battery_need_needs_hacs" formatted="false">De besturing van de batterij vereist de HACS-integratie ({repo}); de ingebouwde integratie van Home Assistant heeft die niet.</string>
   <string name="card_battery_need_outside_control" formatted="false">Iets anders stuurt de batterij nu aan, dus SpotNav stuurt niets.</string>
   <string name="card_battery_need_ai_takeover_ack" formatted="false">Accepteer dat SpotNav het overneemt van de AI-modus van de batterij.</string>
+  <string name="card_battery_need_planner_takeover_ack" formatted="false">Accepteer dat het plan van SpotNav voorgaat op de eigen planner van de batterij.</string>
   <string name="card_battery_need_strategy_ack" formatted="false">Accepteer dat de opdrachten van SpotNav voorgaan op de strategie die de batterij in haar eigen cloud draait.</string>
   <string name="card_battery_need_hardware_test_first" formatted="false">Voer eerst de hardwaretest uit (Home Assistant → Ondersteuning → Hardwaretest uitvoeren): tot die één keer met deze batterij geslaagd is, toont SpotNav alleen wat het zou doen. Na een update controleert SpotNav de batterij zelf.</string>
   <string name="card_battery_need_hardware_test_again" formatted="false">Voer de hardwaretest opnieuw uit (Home Assistant → Ondersteuning → Hardwaretest uitvoeren): de controle van de batterij na een update is niet geslaagd, dus toont SpotNav alleen wat het zou doen tot de test slaagt.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_one" formatted="false">{kinds} wacht op een hardwaretest van deze batterij (Ondersteuning → Hardwaretest uitvoeren); de rest van de sturing loopt door.</string>
+  <string name="card_battery_need_hardware_test_again_kinds_many" formatted="false">{kinds} wachten op een hardwaretest van deze batterij (Ondersteuning → Hardwaretest uitvoeren); de rest van de sturing loopt door.</string>
+  <string name="card_battery_need_kind_charge" formatted="false">laden van het net</string>
+  <string name="card_battery_need_kind_sale" formatted="false">verkoop</string>
+  <string name="card_battery_need_kind_discharge_house" formatted="false">het dekken van het huis</string>
+  <string name="card_battery_need_kind_hold" formatted="false">het vasthouden van de batterij</string>
   <string name="card_battery_need_recipe_blocked" formatted="false">SpotNav heeft de sturing van deze batterij met de huidige firmware gepauzeerd vanwege een bekend probleem en toont alleen wat het zou doen. Een SpotNav-update die het oplost, hervat de sturing.</string>
   <string name="card_battery_need_tester_signup" formatted="false">De besturing van dit batterijmerk wordt nog samen met gebruikers getest. Word tester (hierboven) om de hardwaretest uit te voeren.</string>
   <string name="card_battery_need_control_code" formatted="false">De hardwaretest is geslaagd. De besturing start zodra je de besturingscode invoert die je per e-mail krijgt nadat de ontwikkelaar het resultaat heeft gelezen (Home Assistant → Ondersteuning → Hardwaretest).</string>
