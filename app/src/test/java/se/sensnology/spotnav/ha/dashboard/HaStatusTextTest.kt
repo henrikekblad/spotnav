@@ -994,7 +994,7 @@ class ImportTargetStatusTextTest {
 
     @Test fun aReleasedTargetSaysWhoSetItAsideAndUntilWhen() {
         val released = mapOf("departure" to "2026-09-23T05:00:00+00:00", "target_kw" to 6.0, "automatic" to false)
-        assertEquals("Effektmålet är släppt av dig till kl. ${day()} 07:00.", say("import_target_released", released))
+        assertEquals("Effektmålet är släppt av dig till kl. ons 23 sep 07:00.", say("import_target_released", released))
         assertEquals(
             "Effektmålet släpps: bilen behöver effekten för att bli klar till avresan.",
             say("import_target_released", released + mapOf("automatic" to true, "departure" to null))
@@ -1012,7 +1012,4 @@ class ImportTargetStatusTextTest {
         assertEquals("Gästbil · klar, väntar på urkoppling", say("guest_done", emptyMap()))
         assertEquals("Guest car · done, waiting to be unplugged", HaStatusText.line(StatusLine("guest_done", emptyMap()), format("en"), now))
     }
-
-    private fun day() = java.time.format.DateTimeFormatter.ofPattern("EEE d MMM", java.util.Locale.forLanguageTag("sv"))
-        .format(java.time.ZonedDateTime.parse("2026-09-23T07:00:00+02:00[Europe/Stockholm]"))
 }
