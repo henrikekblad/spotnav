@@ -5,8 +5,8 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
-import java.time.format.DateTimeFormatter
 import java.util.Locale
+import se.sensnology.spotnav.app.ShortDates
 
 /**
  * The days a dated departure may name, in the area's zone: today, a week on, and where a date
@@ -44,8 +44,7 @@ internal object DepartureText {
      * date, and `null` for a day that has gone by. With no known [today] the date is just spelled.
      */
     fun day(date: LocalDate, today: LocalDate?, locale: Locale, todayWord: String, tomorrowWord: String): String? {
-        val spelled = DateTimeFormatter.ofPattern("EEE d MMM", if (locale.language == "en") Locale.UK else locale)
-            .format(date)
+        val spelled = ShortDates.format("EEE d MMM", if (locale.language == "en") Locale.UK else locale, date)
         return when {
             today == null -> spelled
             date.isBefore(today) -> null

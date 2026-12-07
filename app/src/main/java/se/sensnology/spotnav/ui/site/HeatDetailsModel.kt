@@ -1,5 +1,6 @@
 package se.sensnology.spotnav.ui.site
 
+import se.sensnology.spotnav.app.ShortDates
 import se.sensnology.spotnav.ha.heat.HeatHistory
 import se.sensnology.spotnav.ha.house.HouseHistory.HistoryKind
 import java.time.LocalDate
@@ -40,7 +41,7 @@ internal object HeatDetailsModel {
 
     private fun money(text: SiteText, minor: Double, answer: HeatHistory) = HeatUseModel.money(text, minor, answer.money)
 
-    private fun dateLabel(text: SiteText, day: LocalDate) = DateTimeFormatter.ofPattern("EEE d MMM", text.locale).format(day).replace(".", "")
+    private fun dateLabel(text: SiteText, day: LocalDate) = ShortDates.format("EEE d MMM", text.locale, day)
 
     fun monthLabel(text: SiteText, month: String): String =
         runCatching { DateTimeFormatter.ofPattern("LLLL yyyy", text.locale).format(YearMonth.parse(month).atDay(15)) }.getOrDefault(month)

@@ -1,5 +1,6 @@
 package se.sensnology.spotnav.ui.site
 
+import se.sensnology.spotnav.app.ShortDates
 import se.sensnology.spotnav.ui.common.CardWords
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -89,20 +90,18 @@ internal object Periods {
             HistoryPeriod.DAY -> when (shown) {
                 today -> words.say("house.picker.today")
                 today.minusDays(1) -> words.say("house.picker.yesterday")
-                else -> clean(DateTimeFormatter.ofPattern("EEE d MMM", locale).format(shown))
+                else -> ShortDates.format("EEE d MMM", locale, shown)
             }
-            HistoryPeriod.MONTH -> clean(DateTimeFormatter.ofPattern("LLL yyyy", locale).format(shown))
+            HistoryPeriod.MONTH -> ShortDates.format("LLL yyyy", locale, shown)
             HistoryPeriod.YEAR -> shown.year.toString()
         }
     }
 
     /** A period as a list names it: a whole month ("november 2026"), a year. */
     fun optionLabel(locale: Locale, period: HistoryPeriod, first: LocalDate): String = when (period) {
-        HistoryPeriod.DAY -> clean(DateTimeFormatter.ofPattern("EEE d MMM", locale).format(first))
+        HistoryPeriod.DAY -> ShortDates.format("EEE d MMM", locale, first)
         HistoryPeriod.MONTH -> DateTimeFormatter.ofPattern("LLLL yyyy", locale).format(first)
         HistoryPeriod.YEAR -> first.year.toString()
     }
 
-    /** Short names without the full stops some languages' abbreviations carry ("nov." is "nov"). */
-    private fun clean(text: String): String = text.replace(".", "")
 }

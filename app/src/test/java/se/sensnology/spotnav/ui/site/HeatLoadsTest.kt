@@ -102,11 +102,11 @@ class HeatLoadsTest {
         assertEquals("Bastupass: Inga bastupass", words.times(sauna))
         assertTrue(words.deadlineControl(sauna).startsWith("SpotNav startar aldrig ett aggregat på relä"))
         val line = words.notReadyLine(sauna, sauna.notReady!!)
-        assertTrue(line, line.startsWith("Bastupasset tis 17 nov. 17:00 blir inte klart i tid: det når 60,0 °C."))
+        assertTrue(line, line.startsWith("Bastupasset tis 17 nov 17:00 blir inte klart i tid: det når 60,0 °C."))
         assertTrue(line, line.endsWith("Säkringen ger för lite utrymme."))
         // The fuse is never set aside: no "Allow the peak".
         assertEquals(listOf("take_what_fits", "later_session"), words.notReadyChoices(sauna, sauna.notReady!!).map { it.action })
-        assertEquals("Senare bastupass (tis 17 nov. 18:00)", words.notReadyChoices(sauna, sauna.notReady!!)[1].label)
+        assertEquals("Senare bastupass (tis 17 nov 18:00)", words.notReadyChoices(sauna, sauna.notReady!!)[1].label)
         assertEquals("mån–fre", words.weekdays(listOf(1, 2, 3, 4, 5)))
         assertEquals("varje dag", words.weekdays((1..7).toList()))
         assertEquals("Bada nu", words.nowLabel(spa))

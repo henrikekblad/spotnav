@@ -1,6 +1,7 @@
 package se.sensnology.spotnav.vehicles
 
 import se.sensnology.spotnav.R
+import se.sensnology.spotnav.app.ShortDates
 import se.sensnology.spotnav.ha.dashboard.CameraEntity
 import se.sensnology.spotnav.ha.dashboard.Dashboard
 import se.sensnology.spotnav.ha.dashboard.PictureKind
@@ -9,7 +10,6 @@ import se.sensnology.spotnav.ha.settings.HaCameraSettings
 import se.sensnology.spotnav.ha.settings.HaPlanningSettings
 import java.time.OffsetDateTime
 import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -80,7 +80,7 @@ internal object CameraSetup {
 
     /** When a picture was taken, as its caption says it ("Wed 7 Oct 14:12"), in [zone]; as sent when unreadable. */
     fun takenAt(iso: String, zone: ZoneId, locale: Locale): String = try {
-        OffsetDateTime.parse(iso).atZoneSameInstant(zone).format(DateTimeFormatter.ofPattern("EEE d MMM HH:mm", locale))
+        ShortDates.format("EEE d MMM HH:mm", locale, OffsetDateTime.parse(iso).atZoneSameInstant(zone))
     } catch (failure: Exception) {
         iso
     }

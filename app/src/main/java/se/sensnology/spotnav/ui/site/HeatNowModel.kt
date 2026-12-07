@@ -1,5 +1,6 @@
 package se.sensnology.spotnav.ui.site
 
+import se.sensnology.spotnav.app.ShortDates
 import se.sensnology.spotnav.ha.heat.Heat
 import se.sensnology.spotnav.ha.heat.HeatSteering
 import se.sensnology.spotnav.ui.common.CardWords
@@ -51,7 +52,7 @@ internal object HeatNowModel {
     fun moment(text: SiteText, now: Instant, zone: java.time.ZoneId, at: Instant): String {
         val clock = text.clock(at, zone)
         val day = at.atZone(zone).toLocalDate()
-        return if (day == now.atZone(zone).toLocalDate()) clock else "${DAY.withLocale(text.locale).format(at.atZone(zone))} $clock"
+        return if (day == now.atZone(zone).toLocalDate()) clock else "${ShortDates.format(DAY.withLocale(text.locale), at.atZone(zone))} $clock"
     }
 
     /**

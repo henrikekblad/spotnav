@@ -1,11 +1,11 @@
 package se.sensnology.spotnav.ui.site
 
+import se.sensnology.spotnav.app.ShortDates
 import se.sensnology.spotnav.ha.house.House
 import se.sensnology.spotnav.ha.house.HouseHistory
 import se.sensnology.spotnav.ha.house.HouseHistory.HistoryKind
 import se.sensnology.spotnav.ha.house.HouseSources
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 /** One block of a section of the house's details sheet; the view draws each as the card does (`house-history.ts`). */
@@ -598,7 +598,7 @@ internal object HouseDetails {
 
     /** The date as a short label without a closing full stop ("10 nov"), for a sentence that ends in its own. */
     private fun shortDate(date: LocalDate, locale: Locale): String =
-        DateTimeFormatter.ofPattern("d MMM", locale).format(date).replace(".", "")
+        ShortDates.format("d MMM", locale, date)
 
     /** Last: how the figures above are counted, what SpotNav's saving is compared with, how the energy flow is allocated, and where the figures come from. */
     private fun howSection(text: SiteText, answer: HouseHistory, house: House?): HouseDetailSection {

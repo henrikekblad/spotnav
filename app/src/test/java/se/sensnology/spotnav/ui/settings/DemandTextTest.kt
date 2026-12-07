@@ -73,7 +73,7 @@ class DemandTextTest {
         val shadow = pilot.plans!!
         fun last(plans: se.sensnology.spotnav.ha.dashboard.DemandPlans?, language: String = "sv") =
             text(language).rows(pilot.copy(plans = plans))[1].lines.last()
-        assertEquals("Planerna håller toppen låg från tis 6 okt.", last(shadow.copy(reason = "new_price")))
+        assertEquals("Planerna håller toppen låg från tis 6 okt", last(shadow.copy(reason = "new_price")))
         assertEquals("The plans keep the peak low from Tue 6 Oct", last(shadow.copy(reason = "new_price"), "en"))
         assertEquals("Planerna håller toppen låg när två veckor är mätta", last(shadow.copy(reason = "learning")))
         // Nothing priced now while the parts have prices (a season without one), a reason the app has no words for, or

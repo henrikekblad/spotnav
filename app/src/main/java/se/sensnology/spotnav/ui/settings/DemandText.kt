@@ -1,5 +1,6 @@
 package se.sensnology.spotnav.ui.settings
 
+import se.sensnology.spotnav.app.ShortDates
 import se.sensnology.spotnav.app.noMinusZero
 import se.sensnology.spotnav.ha.dashboard.DemandBlock
 import se.sensnology.spotnav.ha.dashboard.DemandComponent
@@ -81,7 +82,7 @@ internal class DemandText(
     }
 
     /** A day as the card names it: "tis 22 sep". */
-    fun dateText(date: LocalDate): String = DateTimeFormatter.ofPattern("EEE d MMM", dates).format(date)
+    fun dateText(date: LocalDate): String = ShortDates.format("EEE d MMM", dates, date)
 
     /** A clock time on the area's clock, or "" without one. */
     fun clockText(iso: String): String {

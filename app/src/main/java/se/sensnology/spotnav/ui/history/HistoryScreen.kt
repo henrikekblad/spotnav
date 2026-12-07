@@ -14,6 +14,7 @@ import android.widget.Spinner
 import android.widget.TextView
 import se.sensnology.spotnav.R
 import se.sensnology.spotnav.app.AppLanguageSettings
+import se.sensnology.spotnav.app.ShortDates
 import se.sensnology.spotnav.chargers.ChargerProfileStore
 import se.sensnology.spotnav.chart.ChartTheme
 import se.sensnology.spotnav.ha.client.PowerMonthRead
@@ -394,7 +395,7 @@ internal class HistoryScreen(shell: ScreenShell) : ScreenPart(shell) {
     }
 
     private fun dayName(day: SessionDay): String =
-        DateTimeFormatter.ofPattern("EEE d MMM", textLocale).format(day.date)
+        ShortDates.format("EEE d MMM", textLocale, day.date)
 
     /** One day's figures: the date, then whatever Home Assistant could state for it. */
     private fun dayText(day: SessionDay, figures: HistoryFigures): String {
@@ -430,7 +431,7 @@ internal class HistoryScreen(shell: ScreenShell) : ScreenPart(shell) {
     }
 
     private fun sessionTitle(row: ChargeSessionRow): String {
-        val day = DateTimeFormatter.ofPattern("EEE d MMM", textLocale).format(row.start)
+        val day = ShortDates.format("EEE d MMM", textLocale, row.start)
         val clock = DateTimeFormatter.ofPattern("HH:mm")
         val times = row.end?.let { "${clock.format(row.start)}–${clock.format(it)}" } ?: clock.format(row.start)
         return "$day $times"

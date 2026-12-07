@@ -2,6 +2,7 @@ package se.sensnology.spotnav.ha.dashboard
 
 import se.sensnology.spotnav.app.DistanceUnit
 import se.sensnology.spotnav.app.MoneyText
+import se.sensnology.spotnav.app.ShortDates
 import se.sensnology.spotnav.prices.PriceMarkets
 import java.text.NumberFormat
 import java.time.DayOfWeek
@@ -154,7 +155,7 @@ internal object HaStatusText {
         fun moment(instant: Instant): String {
             val zoned = instant.atZone(zone!!)
             if (zoned.toLocalDate() == now.atZone(zone).toLocalDate()) return clock(instant)
-            val day = DateTimeFormatter.ofPattern("EEE d MMM", format.locale).format(zoned)
+            val day = ShortDates.format("EEE d MMM", format.locale, zoned)
             return "$day ${clock(instant)}"
         }
         // An amount of money as the market writes it: its own major unit when the amount is in the market's currency,
