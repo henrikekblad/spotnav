@@ -54,7 +54,8 @@ internal object FullCarRule {
     fun carNeedsNoCharge(soc: DashboardSoc?): Boolean {
         val value = soc?.value ?: return false
         if (soc.needKwh != null && soc.needKwh <= 0.0) return true
-        val ceiling = soc.vehicleMaxPercent?.takeIf { it.isFinite() }
+        // The limit the target is planned to: the car's own, or the target SpotNav raises it to.
+        val ceiling = soc.targetMaxPercent?.takeIf { it.isFinite() }
             ?.let { floor(it).toInt().coerceIn(0, 100) } ?: 100
         // Python's round (half to even), as the integration and the card read the target.
         val target = soc.targetPercent?.takeIf { it.isFinite() }?.let { min(Math.rint(it).toInt(), ceiling) }

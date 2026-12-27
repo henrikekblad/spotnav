@@ -172,7 +172,11 @@ internal data class DashboardSoc(
      * Assistant caps a manual amount at, and the kWh slider's top. `null` without a level or a battery
      * size, and from a Home Assistant that does not state it.
      */
-    val roomKwh: Double? = null
+    val roomKwh: Double? = null,
+    /** The limit the stored target is planned to (`target_max_percent`): the car's own, or the target SpotNav raises it to. Absent means the car's own. */
+    val targetMaxPercent: Double? = vehicleMaxPercent,
+    /** The highest SpotNav raises the car's own limit to for a target above it (`raise_max_percent`); `null` when it raises nothing. */
+    val raiseMaxPercent: Double? = null
 )
 
 internal data class DashboardVehicle(
@@ -855,8 +859,13 @@ internal data class Dashboard(
             vehicles = array(json, "vehicles").objects().map {
                 DashboardVehicleRef(requiredText(it, "id"), optText(it, "name") ?: requiredText(it, "id"))
             },
-            roomKwh = optNum(json, "room_kwh")?.takeIf { it >= 0.0 }
+            roomKwh = optNum(json, "room_kwh")?.takeIf { it >= 0.0 },
+            targetMaxPercent = if (json.has("target_max_percent")) percentOrNull(json, "target_max_percent") else percentOrNull(json, "vehicle_max_percent"),
+            raiseMaxPercent = percentOrNull(json, "raise_max_percent")
         )
+
+        /** A percentage 0..100, else `null`, as the card's `boundedOrNull`. */
+        private fun percentOrNull(json: JSONObject, key: String): Double? = optNum(json, key)?.takeIf { it in 0.0..100.0 }
 
         /** One `vehicles` row, as the dashboard and the vehicle writes' own answers state it. */
         fun parseVehicle(json: JSONObject) = DashboardVehicle(

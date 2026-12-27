@@ -20,6 +20,7 @@ import se.sensnology.spotnav.ui.common.SLIDER_TRACK_DP
 import se.sensnology.spotnav.ui.common.SliderMarks
 import se.sensnology.spotnav.ui.common.SliderTicks
 import se.sensnology.spotnav.ui.common.TrackBandDrawable
+import se.sensnology.spotnav.ui.common.cardWords
 import se.sensnology.spotnav.ui.common.darker
 import se.sensnology.spotnav.ui.common.ViewScope
 import se.sensnology.spotnav.ui.common.onLaidOut
@@ -228,6 +229,18 @@ internal class TargetSocController(scope: ViewScope) : ViewScope(scope) {
                     TargetVerdict.TO_LIMIT -> t(
                         R.string.paired_target_to_limit,
                         percentText(TargetNeed.chargeCeiling(facts.limit).toDouble(), locale)
+                    )
+                    TargetVerdict.RAISE -> cardWords().say(
+                        "settings.soc.raiseLimit",
+                        "limit" to percentText(TargetNeed.chargeCeiling(facts.limit).toDouble(), locale),
+                        "value" to percentText(
+                            TargetNeed.effectiveTarget(target, TargetNeed.targetCeiling(target, facts.limit, facts.raiseMax)).toDouble(),
+                            locale
+                        )
+                    )
+                    TargetVerdict.CAPPED -> cardWords().say(
+                        "settings.soc.limitCaps",
+                        "limit" to percentText(TargetNeed.chargeCeiling(facts.limit).toDouble(), locale)
                     )
                     TargetVerdict.NONE -> ""
                 }

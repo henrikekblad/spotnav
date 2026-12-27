@@ -121,8 +121,21 @@ class PairedTargetTest {
         assertEquals(TargetVerdict.NO_NEED, PairedTarget.verdict(facts, 0.0))
         // At the limit the charge ends there too: said once, as the limit line.
         assertEquals(TargetVerdict.TO_LIMIT, PairedTarget.verdict(facts, 80.0))
-        assertEquals(TargetVerdict.TO_LIMIT, PairedTarget.verdict(facts, 90.0))
+        // Above a limit SpotNav cannot write, the limit caps the target.
+        assertEquals(TargetVerdict.CAPPED, PairedTarget.verdict(facts, 90.0))
         assertEquals(TargetVerdict.NONE, PairedTarget.verdict(facts, 70.0))
+    }
+
+    @Test fun aTargetAboveALimitSpotNavRaisesSaysSoAndNeedsTheEnergyToIt() {
+        val d = dashboard("target_soc_two_vehicles")
+        val facts = PairedTarget.facts(d.soc!!, d.vehicles, null).copy(raiseMax = 95.0)
+        assertEquals(TargetVerdict.RAISE, PairedTarget.verdict(facts, 90.0))
+        assertEquals(TargetVerdict.TO_LIMIT, PairedTarget.verdict(facts, 80.0))
+        // Raised to the target, up to the highest the limit is written to.
+        assertEquals(90.0, TargetNeed.targetCeiling(90.0, 80.0, 95.0)!!, 0.0)
+        assertEquals(95.0, TargetNeed.targetCeiling(100.0, 80.0, 95.0)!!, 0.0)
+        assertEquals(80.0, TargetNeed.targetCeiling(90.0, 80.0, null)!!, 0.0)
+        assertEquals(0.5 * (77 / 0.9), PairedTarget.needKwh(facts, 90.0)!!, 1e-9)
     }
 
     @Test fun theStatedNeedIsUsedExactlyForTheSavedTargetAndTheFormulaForAnyOther() {
