@@ -85,7 +85,7 @@ class SiteSettingsTextTest {
         // The vendored fixture: three disabled settings gathered into one step, then the AI-mode takeover.
         val live = text().needs(status("battery_control/live.json"))
         assertEquals("Two things left before SpotNav can control the battery", live.heading)
-        assertEquals("Turn on three disabled settings on the battery's device in Home Assistant: Remote EMS, Control mode, and Charge limit.", live.steps[0].text)
+        assertEquals("Enable three disabled entities on the battery's device in Home Assistant: Remote EMS, Control mode, and Charge limit. Only enable them: SpotNav sets their values itself when it controls the battery.", live.steps[0].text)
         assertEquals("Accept that SpotNav takes over from the battery's AI mode.", live.steps[1].text)
         val shown = withNeeds("ai_takeover_ack", "integration_update:solax_modbus:2026.11.04", "integration_too_old:solis_modbus:4.6.0", "some_new_code")
         val needs = text().needs(shown)
@@ -148,7 +148,7 @@ class SiteSettingsTextTest {
         val en = text().needs(shown)
         assertEquals(listOf("Something else runs the battery now, so SpotNav controls nothing."), en.lines)
         assertEquals("Eight things left before SpotNav can control the battery", en.heading)
-        assertEquals("Turn on two disabled settings on the battery's device in Home Assistant: Remote EMS and Grid charge.", en.steps[0].text)
+        assertEquals("Enable two disabled entities on the battery's device in Home Assistant: Remote EMS and Grid charge. Only enable them: SpotNav sets their values itself when it controls the battery.", en.steps[0].text)
         assertTrue(en.steps[1].text.startsWith("Run the hardware test (Home Assistant → Support → "))
         assertFalse(en.steps[1].inHomeAssistant)
         assertEquals("SpotNav could not hand the battery back. Set these by hand, in this order: number.a → 5, switch.b → on. This line goes away once they read so.", en.steps[2].text)
@@ -159,7 +159,7 @@ class SiteSettingsTextTest {
         val one = text("sv").needs(withNeeds("control_disabled:remote_ems", "no_battery_control", "mirrored_read_only"))
         assertEquals(listOf("SpotNav kan inte styra batterier av det här märket ännu."), one.lines.take(1))
         assertEquals("En sak kvar innan SpotNav kan styra batteriet", one.heading)
-        assertEquals("Slå på den avstängda inställningen Remote EMS på batteriets enhet i Home Assistant.", one.steps.single().text)
+        assertEquals("Aktivera den inaktiverade entiteten Remote EMS på batteriets enhet i Home Assistant. Aktivera den bara: SpotNav ställer själv in dess värde när det styr batteriet.", one.steps.single().text)
         for (language in CardStringsXml.LANGUAGES) assertEquals(8, text(language).needs(shown).steps.size)
     }
 
@@ -272,7 +272,12 @@ class SiteSettingsTextTest {
         assertEquals("Styr: sänker värmen till 19:00.", sv.controlLine(controlled))
         assertEquals("Styr: sänker värmen till 19:00, för varmt inne.", sv.controlLine(controlled.copy(wouldReason = "room_warm")))
         assertEquals("Styr: sänker värmen för taket till 19:00.", sv.controlLine(controlled.with { copy(reason = "ceiling") }))
-        assertEquals("Av: SpotNav visar bara vad den skulle göra.", sv.controlLine(controlled.with { copy(enabled = false, state = "off") }))
+        // Zones SpotNav still sets are said under an Off pump, as the card says it.
+        assertEquals(
+            "Av: SpotNav visar bara vad den skulle göra med värmepumpen. Termostaterna under Zoner styr SpotNav ändå.",
+            sv.controlLine(controlled.with { copy(enabled = false, state = "off") })
+        )
+        assertEquals("Av: SpotNav visar bara vad den skulle göra.", sv.controlLine(controlled.with { copy(enabled = false, state = "off") }.copy(zones = emptyList())))
         // The safety reasons, the hot water's among them.
         assertEquals("Styr: extra varmvatten är på, ingen sänkning.", sv.controlLine(controlled.with { copy(lowered = false, reason = "hot_water") }))
         assertEquals("Styr: varmvattnet är svalt, ingen sänkning.", sv.controlLine(controlled.with { copy(lowered = false, reason = "hot_water_low") }))

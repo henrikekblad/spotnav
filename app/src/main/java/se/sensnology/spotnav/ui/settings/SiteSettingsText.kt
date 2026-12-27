@@ -173,7 +173,22 @@ internal class SiteSettingsText(private val words: CardWords, private val locale
                         .joinToString(", ") { "${it.substringBefore('=')} → ${it.substringAfter('=')}" }
                     Step(words.say("battery.need.restoreByHand", "list" to list), false)
                 }
-                "self_managed" -> Step(words.say("battery.need.selfManaged"), false)
+                // `self_managed:<setting>:<value>, <setting>:<value>`: the settings on the battery that keep SpotNav out,
+                // named so the person changes that one and not a mode that is already right (the card's own).
+                "self_managed" -> {
+                    val settings = need.substringAfter(':', "").split(", ").mapNotNull { item ->
+                        val at = item.indexOf(':')
+                        if (at > 0) "${item.substring(0, at)} (${item.substring(at + 1)})" else null
+                    }
+                    Step(
+                        if (settings.isEmpty()) words.say("battery.need.selfManaged")
+                        else words.say("battery.need.selfManagedBy", "settings" to settings.joinToString(", ")),
+                        false
+                    )
+                }
+                // `<domain>:<setting>` after the code: a setting in the integration's own options that keeps control
+                // waiting, said as what to set; one this app has no words for is shown as Home Assistant gives it.
+                "integration_setting" -> Step(INTEGRATION_SETTINGS[need.substringAfter(':', "")]?.let { words.say(it) } ?: need, false)
                 "inverter_power_zero" -> Step(words.say("battery.need.inverterPowerZero"), false)
                 "grid_setpoint_selling" -> Step(words.say("battery.need.gridSetpointSelling"), false)
                 else -> null
@@ -186,6 +201,12 @@ internal class SiteSettingsText(private val words: CardWords, private val locale
         )
         return Needs(lines, heading, steps)
     }
+
+    /** The integration settings that keep control waiting (`integration_setting:<domain>:<setting>`), the card's own. */
+    private val INTEGRATION_SETTINGS = mapOf(
+        "ef_powerocean_tcpmodbus:battery_hold" to "battery.need.ecoflowBatteryHold",
+        "ef_powerocean_tcpmodbus:scan_interval" to "battery.need.ecoflowPollInterval",
+    )
 
     /**
      * The hardware test asked again (the card's `hardwareTestAgainKinds`): only the kinds of command a recipe's update
@@ -267,7 +288,10 @@ internal class SiteSettingsText(private val words: CardWords, private val locale
      */
     fun controlLine(settings: HeatSettings): String? {
         val control = settings.control ?: return null
-        if (!control.enabled || control.state == "off") return words.say("heat.control.off")
+        // A zone's thermostat SpotNav sets (its own opt-in) is set whatever this switch: said so, as the card does.
+        if (!control.enabled || control.state == "off") {
+            return words.say(if (settings.zones.any { it.control }) "heat.control.offZones" else "heat.control.off")
+        }
         val own = if (settings.controlPath in RELAY_WORD_PATHS) "heat.control" else "heat.control.path"
         val reason = control.reason ?: ""
         return when (control.state) {
