@@ -1493,6 +1493,17 @@ internal object CardStrings {
         "battery.needs.heading.other" to R.string.card_battery_needs_heading_other,
         "battery.need.controlsDisabled.one" to R.string.card_battery_need_controls_disabled_one,
         "battery.need.controlsDisabled.other" to R.string.card_battery_need_controls_disabled_other,
+        "battery.need.ecoflowBatteryHold" to R.string.card_battery_need_ecoflow_battery_hold,
+        "battery.need.ecoflowPollInterval" to R.string.card_battery_need_ecoflow_poll_interval,
+        "battery.need.selfManagedBy" to R.string.card_battery_need_self_managed_by,
+        "settings.vehicle.limitOwn" to R.string.card_settings_vehicle_limit_own,
+        "settings.vehicle.targetUnused" to R.string.card_settings_vehicle_target_unused,
+        "heat.test.explainZones" to R.string.card_heat_test_explain_zones,
+        "heat.control.offZones" to R.string.card_heat_control_off_zones,
+        "house.productionGap" to R.string.card_house_production_gap,
+        "house.noPlan.productionGap" to R.string.card_house_no_plan_production_gap,
+        "settings.soc.raiseLimit" to R.string.card_settings_soc_raise_limit,
+        "settings.soc.limitCaps" to R.string.card_settings_soc_limit_caps,
     )
 
     /** The resource name of the card's [key]: `demand.top.1` is `card_demand_top_1`, `site.importTarget` `card_site_import_target`. */

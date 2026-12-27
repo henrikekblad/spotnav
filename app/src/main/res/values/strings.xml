@@ -2196,8 +2196,8 @@
   <string name="card_battery_need_grid_setpoint_selling" formatted="false">The Victron GX\'s grid setpoint is far below 0, so the battery keeps selling to the grid whatever SpotNav plans. Set it back to a small value (the GX\'s default is 50 W) in its ESS settings if that is not what you want; SpotNav does not change it.</string>
   <string name="card_battery_needs_heading_one" formatted="false">One thing left before SpotNav can control the battery</string>
   <string name="card_battery_needs_heading_other" formatted="false">{countWord} things left before SpotNav can control the battery</string>
-  <string name="card_battery_need_controls_disabled_one" formatted="false">Turn on the disabled setting {names} on the battery\'s device in Home Assistant.</string>
-  <string name="card_battery_need_controls_disabled_other" formatted="false">Turn on {countWord} disabled settings on the battery\'s device in Home Assistant: {names}.</string>
+  <string name="card_battery_need_controls_disabled_one" formatted="false">Enable the disabled entity {names} on the battery\'s device in Home Assistant. Only enable it: SpotNav sets its value itself when it controls the battery.</string>
+  <string name="card_battery_need_controls_disabled_other" formatted="false">Enable {countWord} disabled entities on the battery\'s device in Home Assistant: {names}. Only enable them: SpotNav sets their values itself when it controls the battery.</string>
   <string name="ha_price_provider_omie">Prices from OMIE (via Home Assistant)</string>
   <string name="ha_price_provider_energyzero">Prices from EnergyZero (via Home Assistant)</string>
   <string name="ha_price_provider_easyenergy">Prices from easyEnergy (your tariff, tax and VAT included)</string>
@@ -2221,4 +2221,15 @@
   <string name="card_house_heat_day_past" formatted="false">Heat that day: {heat} of the house\'s {house} ({share})</string>
   <string name="card_house_heat_ambiguous" formatted="false">More than one meter could be the heat pump\'s ({names}): choose it in Settings, Site.</string>
   <string name="card_house_heat_unusable" formatted="false">The heat pump meter chosen is neither a power nor an energy sensor: choose another in Settings, Site.</string>
+  <string name="card_battery_need_ecoflow_battery_hold" formatted="false">In EF-PowerOcean-TcpModbus → Configure, set Battery Hold to Emulated. With Native this PowerOcean may ignore the hold, and the inverter keeps it if Home Assistant stops. SpotNav still reads the battery and shows what it would do.</string>
+  <string name="card_battery_need_ecoflow_poll_interval" formatted="false">In EF-PowerOcean-TcpModbus → Configure, set Poll Interval to 10 s or less (5 is its default). At a longer interval the inverter drops the connection between polls and SpotNav\'s commands never arrive. SpotNav still reads the battery and shows what it would do.</string>
+  <string name="card_battery_need_self_managed_by" formatted="false">A setting on the battery keeps SpotNav from controlling it: {settings}. Change it in the battery\'s app or its integration if SpotNav is to control it.</string>
+  <string name="card_settings_vehicle_limit_own" formatted="false">The car\'s own limit, the one set in the car</string>
+  <string name="card_settings_vehicle_target_unused" formatted="false">Not used now: this charger plans by energy (kWh)</string>
+  <string name="card_heat_test_explain_zones" formatted="false">SpotNav works out what it would do with the heating and shows it here. Nothing is sent to the heat pump yet. The thermostats under Zones are still set by SpotNav.</string>
+  <string name="card_heat_control_off_zones" formatted="false">Off: SpotNav only shows what it would do with the heat pump. The thermostats under Zones are still set by SpotNav.</string>
+  <string name="card_house_production_gap" formatted="false">The house\'s use cannot be worked out: the solar source {names} in the Energy dashboard has no hourly statistics. Remove it under Settings → Dashboards → Energy, or fix it so it records statistics.</string>
+  <string name="card_house_no_plan_production_gap" formatted="false">No battery plan: the house\'s use cannot be worked out, because the solar source {names} in the Energy dashboard has no hourly statistics. Remove it under Settings → Dashboards → Energy, or fix it so it records statistics.</string>
+  <string name="card_settings_soc_raise_limit" formatted="false">Above the vehicle\'s limit of {limit}: SpotNav raises it to {value} for this charge and puts it back when the car is unplugged</string>
+  <string name="card_settings_soc_limit_caps" formatted="false">The vehicle\'s own limit of {limit} caps this target</string>
 </resources>

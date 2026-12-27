@@ -2183,8 +2183,8 @@
   <string name="card_battery_need_grid_setpoint_selling" formatted="false">Victron GX\'ens net-setpunkt (grid setpoint) ligger langt under 0, så batteriet bliver ved med at sælge til nettet, uanset hvad SpotNav planlægger. Sæt det tilbage til en lille værdi (GX\'ens standard er 50 W) i ESS-indstillingerne, hvis du ikke vil det; SpotNav ændrer det ikke.</string>
   <string name="card_battery_needs_heading_one" formatted="false">Én ting mangler, før SpotNav kan styre batteriet</string>
   <string name="card_battery_needs_heading_other" formatted="false">{countWord} ting mangler, før SpotNav kan styre batteriet</string>
-  <string name="card_battery_need_controls_disabled_one" formatted="false">Slå den deaktiverede indstilling {names} til på batteriets enhed i Home Assistant.</string>
-  <string name="card_battery_need_controls_disabled_other" formatted="false">Slå {countWord} deaktiverede indstillinger til på batteriets enhed i Home Assistant: {names}.</string>
+  <string name="card_battery_need_controls_disabled_one" formatted="false">Aktivér den deaktiverede entitet {names} på batteriets enhed i Home Assistant. Aktivér den blot: SpotNav indstiller selv dens værdi, når det styrer batteriet.</string>
+  <string name="card_battery_need_controls_disabled_other" formatted="false">Aktivér {countWord} deaktiverede entiteter på batteriets enhed i Home Assistant: {names}. Aktivér dem blot: SpotNav indstiller selv deres værdier, når det styrer batteriet.</string>
   <string name="ha_price_provider_omie">Priser fra OMIE (via Home Assistant)</string>
   <string name="ha_price_provider_energyzero">Priser fra EnergyZero (via Home Assistant)</string>
   <string name="ha_price_provider_easyenergy">Priser fra easyEnergy (din tarif, afgift og moms inkluderet)</string>
@@ -2208,4 +2208,15 @@
   <string name="card_house_heat_day_past" formatted="false">Varme den dag: {heat} af husets {house} ({share})</string>
   <string name="card_house_heat_ambiguous" formatted="false">Flere målere kan være varmepumpens ({names}): vælg den under Indstillinger, Anlæg.</string>
   <string name="card_house_heat_unusable" formatted="false">Den valgte varmepumpemåler er hverken en effekt- eller energisensor: vælg en anden under Indstillinger, Anlæg.</string>
+  <string name="card_battery_need_ecoflow_battery_hold" formatted="false">I EF-PowerOcean-TcpModbus → Konfigurer, sæt Battery Hold til Emulated. Med Native kan denne PowerOcean ignorere hold, og inverteren beholder det, hvis Home Assistant stopper. SpotNav læser stadig batteriet og viser, hvad det ville gøre.</string>
+  <string name="card_battery_need_ecoflow_poll_interval" formatted="false">I EF-PowerOcean-TcpModbus → Konfigurer, sæt Poll Interval til 10 s eller mindre (5 er standard). Med et længere interval lukker inverteren forbindelsen mellem aflæsningerne, og SpotNavs kommandoer når aldrig frem. SpotNav læser stadig batteriet og viser, hvad det ville gøre.</string>
+  <string name="card_battery_need_self_managed_by" formatted="false">En indstilling på batteriet forhindrer SpotNav i at styre det: {settings}. Skift den i batteriets app eller integration, hvis SpotNav skal styre det.</string>
+  <string name="card_settings_vehicle_limit_own" formatted="false">Bilens egen grænse, den der er indstillet i bilen</string>
+  <string name="card_settings_vehicle_target_unused" formatted="false">Bruges ikke nu: laderen planlægger efter energi (kWh)</string>
+  <string name="card_heat_test_explain_zones" formatted="false">SpotNav regner ud, hvad den ville gøre med varmen, og viser det her. Intet sendes til varmepumpen endnu. Termostaterne under Zoner indstiller den alligevel.</string>
+  <string name="card_heat_control_off_zones" formatted="false">Fra: SpotNav viser kun, hvad den ville gøre med varmepumpen. Termostaterne under Zoner indstiller den alligevel.</string>
+  <string name="card_house_production_gap" formatted="false">Husets forbrug kan ikke beregnes: solkilden {names} i Energipanelet har ingen timestatistik. Fjern den under Indstillinger → Dashboards → Energi, eller ret den, så den gemmer statistik.</string>
+  <string name="card_house_no_plan_production_gap" formatted="false">Ingen batteriplan: husets forbrug kan ikke beregnes, fordi solkilden {names} i Energipanelet ikke har nogen timestatistik. Fjern den under Indstillinger → Dashboards → Energi, eller ret den, så den gemmer statistik.</string>
+  <string name="card_settings_soc_raise_limit" formatted="false">Over bilens grænse på {limit}: SpotNav hæver den til {value} for denne opladning og sætter den tilbage, når bilen kobles fra</string>
+  <string name="card_settings_soc_limit_caps" formatted="false">Bilens egen grænse på {limit} begrænser dette mål</string>
 </resources>
