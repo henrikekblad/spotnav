@@ -37,6 +37,7 @@ import se.sensnology.spotnav.ha.settings.ChargePeriods
 import se.sensnology.spotnav.ha.settings.HaCameraChoice
 import se.sensnology.spotnav.ha.settings.HaIdentificationSettings
 import se.sensnology.spotnav.ha.settings.HaPlanningSettings
+import se.sensnology.spotnav.ha.settings.HaSettingsDriver
 import se.sensnology.spotnav.ha.settings.IdentifyMode
 import se.sensnology.spotnav.ui.common.ValueCue
 import se.sensnology.spotnav.ui.common.ViewScope
@@ -362,7 +363,9 @@ internal class PairedSettingsCards(
         }
         // The car's own charge limit, when it reports one: written to the car where Home Assistant can.
         vehicle.chargeLimit?.let { limit ->
+            // As in the card: the car keeps its own limit; the planner only plans below it.
             valueRow(body, t(R.string.vehicle_card_limit_label), t(R.string.vehicle_card_limit_value, limit),
+                help = cardWords().say("settings.vehicle.limitOwn"),
                 onTap = if (vehicle.limitWritable) ({
                     // A slider over what the car's integration takes (1-100 in whole percent when it says nothing).
                     editLimitSlider(t(R.string.vehicle_card_limit_label), limit, vehicle.limitRange,
@@ -375,8 +378,11 @@ internal class PairedSettingsCards(
         // there at the target it is planned with, and the minimum stops at that same target.
         val plannedTarget = vehicle.targetPercent ?: TargetSlider.default(vehicle.chargeLimit?.toDouble()).toDouble()
         if (vehicle.targetStated) {
+            // A plan of the energy to add, not of a target level, leaves the planned car's target unused: said under it.
+            val plannedByEnergy = dash.settings != null && dash.settings.driver != HaSettingsDriver.TARGET_SOC
             valueRow(body, t(R.string.vehicle_target), vehicle.targetPercent
-                ?.let { t(R.string.vehicle_card_soc_value, SocDisplay.wholePercent(it)) } ?: t(R.string.paired_value_unset)) {
+                ?.let { t(R.string.vehicle_card_soc_value, SocDisplay.wholePercent(it)) } ?: t(R.string.paired_value_unset),
+                help = if (vehicle.planned && plannedByEnergy) cardWords().say("settings.vehicle.targetUnused") else null) {
                 // That the target follows the car to every charger is said in its editor.
                 editTargetSlider(t(R.string.vehicle_target), vehicle.targetPercent, vehicle.chargeLimit?.toDouble(),
                     t(R.string.vehicle_target_follows)) { value, done ->
