@@ -131,6 +131,8 @@ internal class HousePage(
     private val schematic = HouseSchematicView(context, colours)
     /** The ring's legend under the drawing: each part of the house with its figure. */
     private val legend = note().apply { gravity = Gravity.CENTER_HORIZONTAL; setLineSpacing(dp(2).toFloat(), 1f) }
+    /** An Energy dashboard solar source without its hours: why the house has no figure, in the warning colour, as the card's line. */
+    private val productionGap = line().apply { textSize = 14f; setTextColor(HousePlanBox.WARNING); visibility = View.GONE }
     private val plan = line()
     private val money = line()
     private val notes = note()
@@ -195,6 +197,7 @@ internal class HousePage(
         body.addView(why, wide().apply { topMargin = dp(4) })
         body.addView(schematic, wide().apply { topMargin = dp(8) })
         body.addView(legend, wide().apply { topMargin = dp(4) })
+        body.addView(productionGap, wide().apply { topMargin = dp(10) })
         body.addView(plan, wide().apply { topMargin = dp(10) })
         body.addView(money, wide().apply { topMargin = dp(6) })
         body.addView(notes, wide().apply { topMargin = dp(6) })
@@ -311,7 +314,7 @@ internal class HousePage(
         if (house == null) {
             state.text = words.say(if (failed) "house.failed" else "house.loading")
             state.visibility = View.VISIBLE
-            listOf(pills, why, schematic, legend, plan, money, notes, learning, heatMeter).forEach { it.visibility = View.GONE }
+            listOf(pills, why, schematic, legend, productionGap, plan, money, notes, learning, heatMeter).forEach { it.visibility = View.GONE }
             periodRow.visibility = View.GONE
             flowGroup.visibility = View.GONE
             boxes.values.forEach { it.panel.visibility = View.GONE }
@@ -328,7 +331,8 @@ internal class HousePage(
         schematic.visibility = View.VISIBLE
         schematic.show(picture)
         show(legend, NowText.legend(picture.legend, colours, density))
-        say(plan, HouseNowModel.planSentence(text, house, now))
+        say(productionGap, HouseNowModel.productionGapLine(text, house))
+        say(plan, HouseNowModel.planSentenceBesideGap(text, house, now))
         say(money, HouseNowModel.moneyLine(text, house))
         say(notes, HouseNowModel.notesLine(text, house, live))
         say(learning, HouseNowModel.learningLines(text, house).joinToString("\n").ifEmpty { null })

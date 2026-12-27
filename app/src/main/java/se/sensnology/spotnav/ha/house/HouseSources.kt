@@ -20,7 +20,9 @@ internal data class HouseSources(
     val temperature: Temperature?,
     val countsBattery: Boolean,
     val heat: Heat?,
-    val batteryEstimates: List<String>
+    val batteryEstimates: List<String>,
+    /** The Energy dashboard's solar statistics that lack their hours, so the house's use cannot be worked out; empty from a backend before them. */
+    val productionMissing: List<String> = emptyList()
 ) {
     data class Temperature(val active: Boolean, val reason: String?)
 
@@ -55,7 +57,8 @@ internal data class HouseSources(
                         hours = comparison?.takeIf { c -> c.has("hours") }?.optInt("hours")
                     )
                 },
-                batteryEstimates = estimates?.let { a -> (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotEmpty() } } }.orEmpty()
+                batteryEstimates = estimates?.let { a -> (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotEmpty() } } }.orEmpty(),
+                productionMissing = sources.optJSONArray("production_missing")?.let { a -> (0 until a.length()).mapNotNull { a.optString(it).takeIf { s -> s.isNotEmpty() } } }.orEmpty()
             )
         }.getOrNull()
     }
