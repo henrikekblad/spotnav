@@ -63,7 +63,7 @@ class ChargerConnectionTest {
     @Test
     fun `a car at its target or maximum, or a need of zero, shows nothing`() {
         assertFalse(advisory { getJSONObject("soc").put("value", 80.0) })
-        assertFalse(advisory { getJSONObject("soc").put("value", 85.0).put("target_percent", 90.0).put("vehicle_max_percent", 85.0) })
+        assertFalse(advisory { getJSONObject("soc").put("value", 85.0).put("target_percent", 90.0).put("vehicle_max_percent", 85.0).put("target_max_percent", 85.0) })
         assertFalse(advisory { getJSONObject("soc").put("need_kwh", 0.0) })
     }
 

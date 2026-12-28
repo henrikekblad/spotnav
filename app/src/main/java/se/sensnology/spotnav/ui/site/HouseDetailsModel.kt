@@ -660,6 +660,7 @@ internal object HouseDetails {
             facts += if (left == null || left <= 0) words.say("house.sources.solar", "names" to names)
             else words.say("house.sources.solarLearning", "names" to names, "left" to HouseNowModel.daysLeft(text, left))
         }
+        if (sources.productionMissing.isNotEmpty()) facts += words.say("house.productionGap", "names" to sources.productionMissing.joinToString(", "))
         sources.heat?.let { heat ->
             val from = when (heat.source) { "energy_dashboard" -> "house.sources.heatFromDashboard"; "integration" -> "house.sources.heatFromIntegration"; else -> "house.sources.heatFromSetting" }
             facts += words.say(from, "name" to (heat.name ?: heat.entityId))

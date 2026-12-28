@@ -1,6 +1,7 @@
 package se.sensnology.spotnav.vehicles
 
 import se.sensnology.spotnav.ha.dashboard.Dashboard
+import se.sensnology.spotnav.ha.dashboard.DashboardDepartureCalendar
 import se.sensnology.spotnav.ha.dashboard.DashboardGuest
 import se.sensnology.spotnav.ha.settings.HaSettingsDriver
 import java.util.Locale
@@ -19,8 +20,9 @@ internal object PairedCarLine {
         val soc = dashboard.soc?.takeIf { it.vehicleId == vehicleId }
         val row = dashboard.vehicles.firstOrNull { it.id == vehicleId }
         val now = soc?.value ?: row?.socPercent
+        // The departure calendar's event's level goes before the stored target, as its departure goes before the stored time.
         val target = if (soc != null) {
-            dashboard.settings?.target?.targetPercent ?: soc.targetPercent ?: row?.targetPercent
+            calendarTarget(dashboard) ?: dashboard.settings?.target?.targetPercent ?: soc.targetPercent ?: row?.targetPercent
         } else {
             row?.targetPercent
         }
@@ -32,6 +34,13 @@ internal object PairedCarLine {
             target = target?.let { TargetNeed.effectiveTarget(it, limit) },
             targetMode = dashboard.settings?.driver == HaSettingsDriver.TARGET_SOC
         )
+    }
+
+    /** The level the departure calendar's event gives the plan (`target_used: percent`), while the calendar's departure is the plan's. */
+    private fun calendarTarget(dashboard: Dashboard): Double? {
+        val block = dashboard.departureCalendar ?: return null
+        if (block.state != DashboardDepartureCalendar.USED || block.departure == null || dashboard.settings?.departureEnabled != true) return null
+        return block.targetPercent?.takeIf { block.targetUsed == "percent" && it.isFinite() }
     }
 
     /**

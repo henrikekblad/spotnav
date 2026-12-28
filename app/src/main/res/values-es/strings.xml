@@ -2191,8 +2191,8 @@
   <string name="card_battery_need_grid_setpoint_selling" formatted="false">El punto de ajuste de red (grid setpoint) del GX de Victron está muy por debajo de 0, así que la batería sigue vendiendo a la red, planifique lo que planifique SpotNav. Vuelve a ponerlo en un valor pequeño (el valor por defecto del GX es 50 W) en los ajustes ESS si no es lo que quieres; SpotNav no lo cambia.</string>
   <string name="card_battery_needs_heading_one" formatted="false">Queda una cosa antes de que SpotNav pueda controlar la batería</string>
   <string name="card_battery_needs_heading_other" formatted="false">Quedan {countWord} cosas antes de que SpotNav pueda controlar la batería</string>
-  <string name="card_battery_need_controls_disabled_one" formatted="false">Activa el ajuste desactivado {names} en el dispositivo de la batería en Home Assistant.</string>
-  <string name="card_battery_need_controls_disabled_other" formatted="false">Activa {countWord} ajustes desactivados en el dispositivo de la batería en Home Assistant: {names}.</string>
+  <string name="card_battery_need_controls_disabled_one" formatted="false">Habilita la entidad deshabilitada {names} en el dispositivo de la batería en Home Assistant. Solo habilítala: SpotNav fija su valor cuando controla la batería.</string>
+  <string name="card_battery_need_controls_disabled_other" formatted="false">Habilita {countWord} entidades deshabilitadas en el dispositivo de la batería en Home Assistant: {names}. Solo habilítalas: SpotNav fija sus valores cuando controla la batería.</string>
   <string name="ha_price_provider_omie">Precios de OMIE (a través de Home Assistant)</string>
   <string name="ha_price_provider_energyzero">Precios de EnergyZero (a través de Home Assistant)</string>
   <string name="ha_price_provider_easyenergy">Precios de easyEnergy (tu tarifa, impuesto e IVA incluidos)</string>
@@ -2216,4 +2216,15 @@
   <string name="card_house_heat_day_past" formatted="false">Calefacción ese día: {heat} de los {house} de la casa ({share})</string>
   <string name="card_house_heat_ambiguous" formatted="false">Más de un medidor podría ser el de la bomba de calor ({names}): elígelo en Ajustes, Instalación.</string>
   <string name="card_house_heat_unusable" formatted="false">El medidor de bomba de calor elegido no es un sensor de potencia ni de energía: elige otro en Ajustes, Instalación.</string>
+  <string name="card_battery_need_ecoflow_battery_hold" formatted="false">En EF-PowerOcean-TcpModbus → Configurar, pon Battery Hold en Emulated. Con Native este PowerOcean puede ignorar la retención, y el inversor la mantiene si Home Assistant se detiene. SpotNav sigue leyendo la batería y muestra lo que haría.</string>
+  <string name="card_battery_need_ecoflow_poll_interval" formatted="false">En EF-PowerOcean-TcpModbus → Configurar, pon Poll Interval en 10 s o menos (5 es su valor predeterminado). Con un intervalo más largo el inversor corta la conexión entre lecturas y los comandos de SpotNav nunca llegan. SpotNav sigue leyendo la batería y muestra lo que haría.</string>
+  <string name="card_battery_need_self_managed_by" formatted="false">Un ajuste de la batería impide que SpotNav la controle: {settings}. Cámbialo en la app o la integración de la batería si SpotNav debe controlarla.</string>
+  <string name="card_settings_vehicle_limit_own" formatted="false">El límite propio del coche, el que está ajustado en el coche</string>
+  <string name="card_settings_vehicle_target_unused" formatted="false">No se usa ahora: este cargador planifica por energía (kWh)</string>
+  <string name="card_heat_test_explain_zones" formatted="false">SpotNav calcula lo que haría con la calefacción y lo muestra aquí. Todavía no se envía nada a la bomba de calor. Los termostatos de Zonas los ajusta SpotNav de todos modos.</string>
+  <string name="card_heat_control_off_zones" formatted="false">Apagado: SpotNav solo muestra lo que haría con la bomba de calor. Los termostatos de Zonas los ajusta SpotNav de todos modos.</string>
+  <string name="card_house_production_gap" formatted="false">No se puede calcular el consumo de la casa: la fuente solar {names} del panel de Energía no tiene estadísticas por hora. Quítala en Ajustes → Paneles → Energía, o corrígela para que guarde estadísticas.</string>
+  <string name="card_house_no_plan_production_gap" formatted="false">Sin plan de batería: no se puede calcular el consumo de la casa porque la fuente solar {names} del panel de Energía no tiene estadísticas por hora. Quítala en Ajustes → Paneles → Energía, o corrígela para que guarde estadísticas.</string>
+  <string name="card_settings_soc_raise_limit" formatted="false">Por encima del límite del vehículo de {limit}: SpotNav lo sube a {value} para esta carga y lo restablece al desenchufar el coche</string>
+  <string name="card_settings_soc_limit_caps" formatted="false">El límite propio del vehículo de {limit} limita este objetivo</string>
 </resources>

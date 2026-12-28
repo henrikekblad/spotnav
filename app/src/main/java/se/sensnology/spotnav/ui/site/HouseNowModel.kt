@@ -522,6 +522,22 @@ internal object HouseNowModel {
         }
     }
 
+    /** Whether the missing solar hours are why the battery has no plan: the gap's line then stands in for the plan's. */
+    private fun gapIsWhyNoPlan(house: House): Boolean =
+        house.battery?.let { it.status == "no_plan" && it.reason == "no_house_forecast" } == true
+
+    /** Why the house has no figure when an Energy dashboard solar source lacks its hours, naming it and the fix (the card's `productionGapLine`); `null` while none does. */
+    fun productionGapLine(text: SiteText, house: House): String? {
+        val missing = house.sources?.productionMissing.orEmpty()
+        if (missing.isEmpty()) return null
+        val key = if (gapIsWhyNoPlan(house)) "house.noPlan.productionGap" else "house.productionGap"
+        return text.words.say(key, "names" to missing.joinToString(", "))
+    }
+
+    /** The plan's sentence under the gap's line: none when that line already says why there is no plan. */
+    fun planSentenceBesideGap(text: SiteText, house: House, now: Instant): String? =
+        if (productionGapLine(text, house) != null && gapIsWhyNoPlan(house)) null else planSentence(text, house, now)
+
     /**
      * The Now tab's sentence: what the battery does now and until when, then what comes next; while SpotNav does not
      * control the battery, who does and what SpotNav would do. `null` without a battery or anything to say.

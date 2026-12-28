@@ -1,0 +1,7 @@
+Novedades en 3.8:
+- Sigue a SpotNav para Home Assistant 3.4
+- Dice cuándo SpotNav sube el límite del coche, o el límite limita el objetivo
+- Aviso del fusible en una instalación sin equilibrado de carga
+- Dice cuándo el control del cargador no está disponible, falta o está desactivado
+- Nombra una fuente solar sin estadísticas horarias
+- Líneas de ayuda más claras sobre el límite y el objetivo del coche

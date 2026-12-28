@@ -1,0 +1,7 @@
+Neu in 3.8:
+- Passend zu SpotNav für Home Assistant 3.4
+- Sagt, wenn SpotNav das Limit des Autos anhebt oder das Limit das Ziel begrenzt
+- Sicherungswarnung bei einer Anlage ohne Lastmanagement
+- Sagt, wenn die Steuerung der Ladestation nicht verfügbar, fehlend oder deaktiviert ist
+- Nennt eine Solarquelle ohne Stundenstatistik
+- Klarere Hilfezeilen zu Limit und Ziel des Autos

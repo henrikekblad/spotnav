@@ -35,6 +35,15 @@ internal object TargetNeed {
         maxPercent != null && pythonRound(targetPercent) > chargeCeiling(maxPercent)
 
     /**
+     * The limit [targetPercent] is planned to, as Home Assistant works it out (`vehicle_limit_raise.ceiling_for`):
+     * the car's own, or, for a target above it SpotNav raises it to, the target up to [raiseMaxPercent].
+     */
+    fun targetCeiling(targetPercent: Double, maxPercent: Double?, raiseMaxPercent: Double?): Double? {
+        if (raiseMaxPercent == null || maxPercent == null || !roundedAbove(targetPercent, maxPercent)) return maxPercent
+        return maxOf(maxPercent, minOf(pythonRound(targetPercent).toDouble(), raiseMaxPercent))
+    }
+
+    /**
      * The wall energy the target needs, in kWh, or `null` when it cannot be said (no battery size,
      * no reading, no efficiency). Zero when the target is at or below the current level.
      */
@@ -43,17 +52,25 @@ internal object TargetNeed {
         capacityKwh: Double?,
         targetPercent: Double,
         maxPercent: Double?,
-        efficiency: Double?
+        efficiency: Double?,
+        raiseMaxPercent: Double? = null
     ): Double? {
         if (soc == null || capacityKwh == null || !(capacityKwh > 0.0) || !targetPercent.isFinite()) return null
         if (efficiency == null || !(efficiency > 0.0)) return null
-        val needed = maxOf(0.0, (effectiveTarget(targetPercent, maxPercent) - soc) / 100.0 * capacityKwh)
+        val ceiling = targetCeiling(targetPercent, maxPercent, raiseMaxPercent)
+        val needed = maxOf(0.0, (effectiveTarget(targetPercent, ceiling) - soc) / 100.0 * capacityKwh)
         return if (needed == 0.0) 0.0 else needed / efficiency
     }
 }
 
 /** What the sentence under the target slider says, if anything. */
-internal enum class TargetVerdict { NONE, NO_NEED, TO_LIMIT }
+internal enum class TargetVerdict {
+    NONE, NO_NEED, TO_LIMIT,
+    /** Above the car's own limit, which SpotNav raises for this charge. */
+    RAISE,
+    /** Above the car's own limit, which SpotNav cannot write: the limit caps the target. */
+    CAPPED
+}
 
 /**
  * The facts a paired target editor states for one vehicle: the charge now, the vehicle's own limit,
@@ -74,7 +91,9 @@ internal data class PairedTargetFacts(
     /** Whether [now] is Home Assistant's estimate between readings ("≈"). */
     val estimated: Boolean = false,
     /** The picked car's own minimum charge level, `null` when it is off or not stated. */
-    val minPercent: Int? = null
+    val minPercent: Int? = null,
+    /** The highest SpotNav raises [limit] to for a target above it; `null` when it cannot write it. */
+    val raiseMax: Double? = null
 )
 
 /** The paired plan editor's rules, from the dashboard, as the card's settings editor states them. */
@@ -101,7 +120,8 @@ internal object PairedTarget {
             statedNeedKwh = soc.needKwh,
             other = other,
             estimated = !other && soc.value != null && soc.estimated,
-            minPercent = (own ?: vehicles.firstOrNull { it.id == soc.vehicleId })?.minPercent
+            minPercent = (own ?: vehicles.firstOrNull { it.id == soc.vehicleId })?.minPercent,
+            raiseMax = if (other) own?.chargeLimitRange?.max else soc.raiseMaxPercent
         )
     }
 
@@ -124,8 +144,12 @@ internal object PairedTarget {
 
     fun verdict(facts: PairedTargetFacts, target: Double): TargetVerdict {
         val now = facts.now
+        val ceiling = TargetNeed.targetCeiling(target, facts.limit, facts.raiseMax)
         return when {
-            now != null && TargetNeed.effectiveTarget(target, facts.limit) <= now -> TargetVerdict.NO_NEED
+            now != null && TargetNeed.effectiveTarget(target, ceiling) <= now -> TargetVerdict.NO_NEED
+            // Above the car's own limit: SpotNav raises it for this charge, or the limit caps the target.
+            facts.limit != null && TargetNeed.roundedAbove(target, facts.limit) ->
+                if (facts.raiseMax != null) TargetVerdict.RAISE else TargetVerdict.CAPPED
             // At or above the car's own limit the charge ends there: said once, as the limit line.
             facts.limit != null && TargetNeed.effectiveTarget(target, facts.limit) == TargetNeed.chargeCeiling(facts.limit) ->
                 TargetVerdict.TO_LIMIT
@@ -142,7 +166,7 @@ internal object PairedTarget {
         if (facts.other) return null
         val stated = facts.statedNeedKwh
         if (stated != null && facts.statedTarget != null && facts.statedTarget == target) return stated
-        return TargetNeed.needKwh(facts.now, facts.capacityKwh, target, facts.limit, facts.efficiency)
+        return TargetNeed.needKwh(facts.now, facts.capacityKwh, target, facts.limit, facts.efficiency, facts.raiseMax)
     }
 
     /** The vehicles the picker offers: only when there is a choice to make. */

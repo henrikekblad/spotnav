@@ -53,7 +53,10 @@ class DashboardChartTest {
 
     @Test fun theSitesForecastChoicesAreDecoded() {
         val site = fixture("hybrid_derived_site_with_forecast").site!!
-        assertEquals(listOf(DashboardForecastChoice("roof_hybrid", "Roof (hybrid)")), site.solarForecastChoices)
+        assertEquals(
+            listOf(DashboardForecastChoice("roof_hybrid", "Roof (hybrid)"), DashboardForecastChoice("spotnav_own", "SpotNav (own)")),
+            site.solarForecastChoices
+        )
         assertEquals(listOf("roof_hybrid"), site.solarForecastSelected)
         assertTrue(fixture("cheapest_direct_site_admin").site!!.solarForecastChoices.isEmpty())
     }

@@ -120,7 +120,7 @@ internal object WebhookReads {
         "import_target_status", "grid_tariff", "if_not_ready", "effective_target", "guest", "stop_unplug_unseen",
         "sun", "power_charger", "supplier_fees", "departure_calendar", "plug_in_saving", "power_level", "does_not_fit",
         "charging_after_departure", "car_start", "car_ended_done", "fee_bands", "car_planned",
-        "demand_plans"
+        "demand_plans", "own_solar_regulation", "stop_rests"
     )
 
     fun put(body: JSONObject): JSONObject = body.put("reads", JSONArray(FIELDS))

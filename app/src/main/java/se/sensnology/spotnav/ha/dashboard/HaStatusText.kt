@@ -254,14 +254,36 @@ internal object HaStatusText {
             "plan_saving" -> say(key, mapOf("amount" to money(p, 1)))
             "charger_own_mode" -> {
                 // The charger's own mode as Home Assistant names it (`entity_name`, `state_name`), else as the
-                // profile does (`label`, `state`); the hint says where the setting is changed.
-                val name = (p["entity_name"] as? String)?.takeIf { it.isNotBlank() }
+                // profile does (`label`, `state`); the hint says where the setting is changed. A mode read from a
+                // sensor (a zappi's boost, from its status) is not a setting: its label names it, and no hint.
+                val sensor = (p["entity"] as? String)?.startsWith("sensor.") == true
+                val name = (p["entity_name"] as? String)?.takeIf { it.isNotBlank() && !sensor }
                 val label = name?.let { inSentence(language, it) } ?: (p["label"] as? String).orEmpty()
                 val state = (p["state_name"] as? String)?.takeIf { it.isNotBlank() } ?: (p["state"] as? String).orEmpty()
                 val sentence = say(key, mapOf("label" to label, "state" to state))
-                if (format.ownModeButton) sentence else sentence + " " + say("issue.ownMode.where")
+                if (format.ownModeButton || sensor) sentence else sentence + " " + say("issue.ownMode.where")
             }
-            "sun_past_target" -> say(key, mapOf("percent" to number(format.locale, num(p["percent"]) ?: 100.0, 0)))
+            "sun_past_target" -> {
+                // 100 % is also a car whose limit cannot be read: the car ends the charge itself, so full, not a limit.
+                val percent = num(p["percent"]) ?: 100.0
+                if (percent >= 100.0) say("strategy.status.sunPastTargetFull")
+                else say(key, mapOf("percent" to number(format.locale, percent, 0)))
+            }
+            "fuse_exceeded_lb_off" -> {
+                // Every figure in amperes, as the card's `fuseExceededParams`.
+                fun amps(value: Any?) = "${number(format.locale, num(value) ?: 0.0, 1)} A"
+                say(key, mapOf("phase" to (p["phase"] as? String).orEmpty(), "peak" to amps(p["peak_a"]), "fuse" to amps(p["fuse_a"])))
+            }
+            "charger_unavailable" -> {
+                // What is wrong with the charge control, as the card's `chargerProblemKey`; else the general sentence.
+                val problem = when (p["problem"]) {
+                    "control_missing" -> "issue.chargeControlMissing"
+                    "control_unavailable" -> "issue.chargeControlUnavailable"
+                    "control_disabled" -> "issue.chargeControlDisabled"
+                    else -> null
+                }
+                if (problem == null) say(key) else say(problem, mapOf("entity" to (p["entity"] as? String).orEmpty()))
+            }
             "guest_planned" -> {
                 // A guest car's amount, by the departure when it has one: "Guest car · 10 kWh by 07:00".
                 val kwh = number(format.locale, num(p["kwh"]) ?: 0.0, 1)

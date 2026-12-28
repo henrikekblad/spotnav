@@ -1,0 +1,7 @@
+Uutta versiossa 3.8:
+- Seuraa SpotNav for Home Assistant 3.4 -versiota
+- Kertoo, kun SpotNav nostaa auton rajaa tai raja rajoittaa tavoitetta
+- Sulakevaroitus kohteessa ilman kuormanhallintaa
+- Kertoo, kun laturin ohjaus ei ole käytettävissä, puuttuu tai on poistettu käytöstä
+- Nimeää aurinkolähteen, jolta puuttuu tuntitilasto
+- Selkeämmät ohjerivit auton rajasta ja tavoitteesta

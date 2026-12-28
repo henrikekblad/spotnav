@@ -382,7 +382,9 @@ internal class HeatPage(
         testExplain.visibility = if (test && testOpen) View.VISIBLE else View.GONE
         if (test) {
             val lead = words.say("header.testExplain")
-            testExplain.text = SpannableString("$lead ${words.say("heat.test.explain")}").apply {
+            // A zone's thermostat SpotNav sets (its own opt-in) is set whatever the heat pump's control: said so.
+            val explain = if (heat.zoneList.any { it.control?.enabled == true }) "heat.test.explainZones" else "heat.test.explain"
+            testExplain.text = SpannableString("$lead ${words.say(explain)}").apply {
                 setSpan(StyleSpan(Typeface.BOLD), 0, lead.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             }
         }

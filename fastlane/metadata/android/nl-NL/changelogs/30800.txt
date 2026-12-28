@@ -1,0 +1,7 @@
+Nieuw in 3.8:
+- Volgt SpotNav voor Home Assistant 3.4
+- Zegt wanneer SpotNav de limiet van de auto verhoogt, of de limiet het doel begrenst
+- Zekeringwaarschuwing op een installatie zonder load balancing
+- Zegt wanneer de bediening van de laadpaal niet beschikbaar, ontbrekend of uitgeschakeld is
+- Noemt een zonnebron zonder uurstatistieken
+- Duidelijkere hulpregels voor de limiet en het doel van de auto

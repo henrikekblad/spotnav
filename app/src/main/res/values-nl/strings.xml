@@ -2183,8 +2183,8 @@
   <string name="card_battery_need_grid_setpoint_selling" formatted="false">Het netsetpoint (grid setpoint) van de Victron GX staat ver onder 0, dus de batterij blijft aan het net verkopen, wat SpotNav ook plant. Zet het in de ESS-instellingen terug op een kleine waarde (de standaard van de GX is 50 W) als je dat niet wilt; SpotNav wijzigt het niet.</string>
   <string name="card_battery_needs_heading_one" formatted="false">Nog één ding voordat SpotNav de batterij kan aansturen</string>
   <string name="card_battery_needs_heading_other" formatted="false">Nog {countWord} dingen voordat SpotNav de batterij kan aansturen</string>
-  <string name="card_battery_need_controls_disabled_one" formatted="false">Schakel de uitgeschakelde instelling {names} in op het apparaat van de batterij in Home Assistant.</string>
-  <string name="card_battery_need_controls_disabled_other" formatted="false">Schakel {countWord} uitgeschakelde instellingen in op het apparaat van de batterij in Home Assistant: {names}.</string>
+  <string name="card_battery_need_controls_disabled_one" formatted="false">Schakel de uitgeschakelde entiteit {names} in op het apparaat van de batterij in Home Assistant. Alleen inschakelen: SpotNav zet de waarde zelf wanneer het de batterij stuurt.</string>
+  <string name="card_battery_need_controls_disabled_other" formatted="false">Schakel {countWord} uitgeschakelde entiteiten in op het apparaat van de batterij in Home Assistant: {names}. Alleen inschakelen: SpotNav zet de waarden zelf wanneer het de batterij stuurt.</string>
   <string name="ha_price_provider_omie">Prijzen van OMIE (via Home Assistant)</string>
   <string name="ha_price_provider_energyzero">Prijzen van EnergyZero (via Home Assistant)</string>
   <string name="ha_price_provider_easyenergy">Prijzen van easyEnergy (je tarief, belasting en btw inbegrepen)</string>
@@ -2208,4 +2208,15 @@
   <string name="card_house_heat_day_past" formatted="false">Warmte die dag: {heat} van {house} van het huis ({share})</string>
   <string name="card_house_heat_ambiguous" formatted="false">Meer dan één meter kan die van de warmtepomp zijn ({names}): kies hem bij Instellingen, Locatie.</string>
   <string name="card_house_heat_unusable" formatted="false">De gekozen warmtepompmeter is geen vermogens- of energiesensor: kies een andere bij Instellingen, Locatie.</string>
+  <string name="card_battery_need_ecoflow_battery_hold" formatted="false">Zet in EF-PowerOcean-TcpModbus → Configureren Battery Hold op Emulated. Met Native kan deze PowerOcean het vasthouden negeren, en de omvormer houdt het vast als Home Assistant stopt. SpotNav leest de batterij nog steeds en toont wat het zou doen.</string>
+  <string name="card_battery_need_ecoflow_poll_interval" formatted="false">Zet in EF-PowerOcean-TcpModbus → Configureren Poll Interval op 10 s of minder (5 is de standaard). Bij een langer interval verbreekt de omvormer de verbinding tussen de uitlezingen en komen de opdrachten van SpotNav nooit aan. SpotNav leest de batterij nog steeds en toont wat het zou doen.</string>
+  <string name="card_battery_need_self_managed_by" formatted="false">Een instelling van de batterij houdt SpotNav tegen om haar te sturen: {settings}. Wijzig die in de app of integratie van de batterij als SpotNav haar moet sturen.</string>
+  <string name="card_settings_vehicle_limit_own" formatted="false">De eigen limiet van de auto, ingesteld in de auto</string>
+  <string name="card_settings_vehicle_target_unused" formatted="false">Nu niet gebruikt: deze laadpaal plant op energie (kWh)</string>
+  <string name="card_heat_test_explain_zones" formatted="false">SpotNav berekent wat het met de verwarming zou doen en laat dat hier zien. Er wordt nog niets naar de warmtepomp gestuurd. De thermostaten onder Zones stelt SpotNav wel in.</string>
+  <string name="card_heat_control_off_zones" formatted="false">Uit: SpotNav laat alleen zien wat het met de warmtepomp zou doen. De thermostaten onder Zones stelt SpotNav wel in.</string>
+  <string name="card_house_production_gap" formatted="false">Het verbruik van het huis is niet te berekenen: de zonnebron {names} in het energiedashboard heeft geen uurstatistieken. Verwijder hem onder Instellingen → Dashboards → Energie, of herstel hem zodat hij statistieken bijhoudt.</string>
+  <string name="card_house_no_plan_production_gap" formatted="false">Geen batterijplan: het verbruik van het huis is niet te berekenen, omdat de zonnebron {names} in het energiedashboard geen uurstatistieken heeft. Verwijder hem onder Instellingen → Dashboards → Energie, of herstel hem zodat hij statistieken bijhoudt.</string>
+  <string name="card_settings_soc_raise_limit" formatted="false">Boven de limiet van de auto van {limit}: SpotNav verhoogt die naar {value} voor deze lading en zet hem terug als de auto wordt losgekoppeld</string>
+  <string name="card_settings_soc_limit_caps" formatted="false">De eigen limiet van de auto van {limit} begrenst dit doel</string>
 </resources>
