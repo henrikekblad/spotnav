@@ -1,0 +1,7 @@
+New in 3.8:
+- Follows SpotNav for Home Assistant 3.4
+- Says when SpotNav raises the car's limit, or the limit caps the target
+- Fuse warning on a site without load balancing
+- Says when a charger's control is unavailable, missing or disabled
+- Names a solar source without hourly statistics
+- Clearer help lines for the car's limit and target

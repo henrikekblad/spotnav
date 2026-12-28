@@ -1,0 +1,7 @@
+Nouveautés de la 3.8 :
+- Suit SpotNav pour Home Assistant 3.4
+- Indique quand SpotNav relève la limite de la voiture, ou quand la limite plafonne l'objectif
+- Alerte fusible sur un site sans équilibrage de charge
+- Indique quand la commande de la borne est indisponible, absente ou désactivée
+- Nomme une source solaire sans statistiques horaires
+- Lignes d'aide plus claires sur la limite et l'objectif de la voiture

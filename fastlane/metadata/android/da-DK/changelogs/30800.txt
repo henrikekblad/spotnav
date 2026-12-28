@@ -1,0 +1,7 @@
+Nyt i 3.8:
+- Følger SpotNav til Home Assistant 3.4
+- Fortæller, når SpotNav hæver bilens grænse, eller grænsen begrænser målet
+- Sikringsadvarsel på et anlæg uden lastbalancering
+- Fortæller, når laderens styring er utilgængelig, mangler eller er slået fra
+- Nævner en solkilde uden timestatistik
+- Tydeligere hjælpelinjer for bilens grænse og mål
